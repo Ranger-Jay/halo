@@ -158,25 +158,22 @@ def _reject_fully_masked_labels(tokenized: Dataset, split_name: str) -> None:
         )
 
 
-# Rows per batched text-tokenization map call (``HALO_TEXT_TOKENIZE_BATCHED`` set).
+# Rows per batched text-tokenization map call.
 _TEXT_BATCH_SIZE = 1000
-# ``HALO_TEXT_TOKENIZE_BATCHED`` values: "batch" encodes each batch in one ``tokenizer(list)`` call, "per-string"
-# keeps one ``tokenizer(text)`` call per string inside the batch. Unset means the per-row map, as today.
-_TEXT_BATCH_MODES = ("batch", "per-string")
+# ``HALO_TEXT_TOKENIZE_BATCHED`` values: unset means "batch"; "per-string" keeps one ``tokenizer(text)`` call per
+# string inside the batch; "row" runs the per-row map. An unknown value raises.
+_TEXT_BATCH_MODES = ("batch", "per-string", "row")
 
 
-def _text_batch_mode() -> str | None:
-    """The batched text-tokenization mode ``HALO_TEXT_TOKENIZE_BATCHED`` names, or None for the per-row map. An
-    unknown value raises: a typo must not silently measure the old path."""
+def _text_batch_mode() -> str:
+    """The batched text-tokenization mode ``HALO_TEXT_TOKENIZE_BATCHED`` names, defaulting to ``"batch"``. An unknown
+    value raises: a typo must not silently measure the old path."""
     raw = env_str("HALO_TEXT_TOKENIZE_BATCHED")
     if raw is None or not raw.strip():
-        return None
+        return "batch"
     mode = raw.strip().lower()
     if mode not in _TEXT_BATCH_MODES:
-        raise ValueError(
-            f"HALO_TEXT_TOKENIZE_BATCHED={raw!r} is invalid: one of {sorted(_TEXT_BATCH_MODES)}, "
-            "or unset for per-row tokenization."
-        )
+        raise ValueError(f"HALO_TEXT_TOKENIZE_BATCHED={raw!r} is invalid: one of {sorted(_TEXT_BATCH_MODES)}.")
     return mode
 
 
@@ -259,7 +256,8 @@ def tokenize_dataset(
         eos_token_ids = resolve_label_eos_token_ids(config, tokenizer)
 
     logger.info(f"Tokenizing {split_name} split ({len(dataset)} examples)...")
-    if config.mode == "text" and (batch_mode := _text_batch_mode()) is not None:
+    batch_mode = _text_batch_mode() if config.mode == "text" else "row"
+    if batch_mode != "row":
         # The batched map keys on ``batched``/``batch_size`` and on the processor's source, so it never serves a
         # per-row artifact.
         processor = build_text_row_batch_processor(

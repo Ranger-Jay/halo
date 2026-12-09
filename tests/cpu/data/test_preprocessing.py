@@ -162,7 +162,8 @@ def test_batched_text_rows_match_the_per_row_map():
 
 
 def test_tokenize_dataset_batched_matches_per_row(monkeypatch):
-    """``HALO_TEXT_TOKENIZE_BATCHED`` changes only how the map runs, not the baked rows, in either mode."""
+    """``HALO_TEXT_TOKENIZE_BATCHED`` changes only how the map runs, not the baked rows, in either mode; unset
+    batches, as the default."""
     dataset = Dataset.from_dict({"text": ["Hello, how are you?", "What is 2+2? " * 20, "A short one."]})
     tokenizer = load_cached_tokenizer("Qwen/Qwen3-0.6B")
 
@@ -180,8 +181,8 @@ def test_tokenize_dataset_batched_matches_per_row(monkeypatch):
         )
         return tokenize_dataset(dataset, tokenizer, config)
 
-    base = baked(None)
-    for mode in ("batch", "per-string"):
+    base = baked("row")
+    for mode in (None, "batch", "per-string"):
         batched = baked(mode)
         assert batched["input_ids"] == base["input_ids"], mode
         assert batched["attention_mask"] == base["attention_mask"], mode
