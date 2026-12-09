@@ -11,6 +11,7 @@ from datasets import Dataset, load_from_disk
 from huggingface_hub.errors import EntryNotFoundError
 
 from halo.data.chat_render import resolve_final_turn_closers
+from halo.data.pipeline.text_rows import build_text_row_batch_processor, build_text_row_processor
 from halo.data.preprocessed import metadata as mod
 from halo.data.preprocessed.metadata import (
     _RENDER_CHECKED_FIELDS,
@@ -139,6 +140,51 @@ def test_the_bake_refuses_a_level_column_under_a_template_rendering_no_level():
         ValueError, match="reasoning_effort_field='effort' .* renders a conversation alike at no level"
     ):
         preprocess_dataset(dataset, load_cached_tokenizer("Qwen/Qwen3-0.6B"), config)
+
+
+def test_batched_text_rows_match_the_per_row_map():
+    """The batched text map returns the per-row map's ids, both ways of encoding the batch: empty text is rejected,
+    over-long text is truncated to the same cap, EOS is appended the same way."""
+    tokenizer = load_cached_tokenizer("Qwen/Qwen3-0.6B")
+    texts = ["Hello, how are you?", "", "What is 2+2? " * 40, "A short one.", "   "]
+    for truncate in (True, False):
+        per_row = build_text_row_processor(tokenizer, 16, truncate=truncate)
+        expected = [per_row({"text": text}) for text in texts]
+        for batch_encode in (True, False):
+            batched = build_text_row_batch_processor(tokenizer, 16, truncate=truncate, batch_encode=batch_encode)
+            got = batched({"text": texts})
+            assert len(got["input_ids"]) == len(texts) and len(got["attention_mask"]) == len(texts)
+            for text, want, have_ids, have_mask in zip(
+                texts, expected, got["input_ids"], got["attention_mask"], strict=True
+            ):
+                assert have_ids == want["input_ids"], (text[:20], batch_encode, truncate)
+                assert have_mask == want["attention_mask"], (text[:20], batch_encode, truncate)
+
+
+def test_tokenize_dataset_batched_matches_per_row(monkeypatch):
+    """``HALO_TEXT_TOKENIZE_BATCHED`` changes only how the map runs, not the baked rows, in either mode."""
+    dataset = Dataset.from_dict({"text": ["Hello, how are you?", "What is 2+2? " * 20, "A short one."]})
+    tokenizer = load_cached_tokenizer("Qwen/Qwen3-0.6B")
+
+    def baked(mode):
+        if mode is None:
+            monkeypatch.delenv("HALO_TEXT_TOKENIZE_BATCHED", raising=False)
+        else:
+            monkeypatch.setenv("HALO_TEXT_TOKENIZE_BATCHED", mode)
+        config = PreprocessingConfig(
+            model_name_or_path="Qwen/Qwen3-0.6B",
+            max_length=512,
+            mode="text",
+            pack_sequences=True,
+            num_proc=1,
+        )
+        return tokenize_dataset(dataset, tokenizer, config)
+
+    base = baked(None)
+    for mode in ("batch", "per-string"):
+        batched = baked(mode)
+        assert batched["input_ids"] == base["input_ids"], mode
+        assert batched["attention_mask"] == base["attention_mask"], mode
 
 
 def test_tokenize_dataset_completion_only():

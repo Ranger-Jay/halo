@@ -152,6 +152,21 @@ def build_chat_row_processor(
     return process_row
 
 
+def _finish_text_ids(
+    ids: list[int], max_length: int, eos_id: int | None, append_eos: bool, truncate: bool
+) -> list[int]:
+    """A text row's ids through the truncation and EOS-append the text row maps apply: the last slot is reserved for
+    EOS before appending, so an at/over-max_length doc keeps its EOS."""
+    add_eos = append_eos and eos_id is not None
+    if truncate:
+        cap = max_length - 1 if add_eos else max_length
+        if len(ids) > cap:
+            ids = ids[:cap]
+    if add_eos:
+        ids = ids + [eos_id]
+    return ids
+
+
 def build_text_row_processor(
     tokenizer: PreTrainedTokenizer,
     max_length: int,
@@ -169,14 +184,55 @@ def build_text_row_processor(
         if not isinstance(text, str) or not text:
             return build_rejection_row()
         ids = tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"]
-        add_eos = append_eos and eos_id is not None
-        # Reserve the last slot for EOS before appending, so an at/over-max_length doc keeps its EOS.
-        if truncate:
-            cap = max_length - 1 if add_eos else max_length
-            if len(ids) > cap:
-                ids = ids[:cap]
-        if add_eos:
-            ids = ids + [eos_id]
-        return {"input_ids": ids, "attention_mask": [1] * len(ids)}
+        finished = _finish_text_ids(ids, max_length, eos_id, append_eos, truncate)
+        return {"input_ids": finished, "attention_mask": [1] * len(finished)}
 
     return process_row
+
+
+def build_text_row_batch_processor(
+    tokenizer: PreTrainedTokenizer,
+    max_length: int,
+    text_field: str = "text",
+    append_eos: bool = True,
+    truncate: bool = True,
+    *,
+    batch_encode: bool = True,
+) -> Callable[[dict[str, Any]], dict[str, Any]]:
+    """Batched variant of :func:`build_text_row_processor` for a ``datasets`` batched map: one call per batch of rows,
+    returning the same ids per row as the per-row map (the fast tokenizer is deterministic per string, so batch
+    encoding returns byte-identical ids). ``batch_encode=True`` encodes the batch in one ``tokenizer(list)`` call (the
+    fast tokenizer's Rust ``encode_batch``); ``False`` keeps one ``tokenizer(text)`` call per string inside the batch
+    and removes only the map's per-row dispatch. Empty or non-string text becomes the rejection row, as per row."""
+    eos_id = tokenizer.eos_token_id
+
+    def process_batch(batch: dict[str, Any]) -> dict[str, Any]:
+        texts = batch[text_field]
+        if batch_encode:
+            # Non-string or empty text encodes as "" here and is rejected below, so the batch call never sees it.
+            encoded = tokenizer(
+                [text if isinstance(text, str) else "" for text in texts],
+                add_special_tokens=False,
+                truncation=False,
+            )["input_ids"]
+        else:
+            encoded = [
+                tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"]
+                if isinstance(text, str) and text
+                else []
+                for text in texts
+            ]
+        input_ids: list[list[int]] = []
+        attention_mask: list[list[int]] = []
+        for text, ids in zip(texts, encoded, strict=True):
+            if not isinstance(text, str) or not text:
+                rejected = build_rejection_row()
+                input_ids.append(rejected["input_ids"])
+                attention_mask.append(rejected["attention_mask"])
+                continue
+            finished = _finish_text_ids(list(ids), max_length, eos_id, append_eos, truncate)
+            input_ids.append(finished)
+            attention_mask.append([1] * len(finished))
+        return {"input_ids": input_ids, "attention_mask": attention_mask}
+
+    return process_batch
