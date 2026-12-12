@@ -29,3 +29,8 @@ Writeup is live at the URL above. X post URL is filled in after posting, before 
 
 Both fresh scores shown, never conflated: raw scorer v3 output 8/12 (8/8/8 seeds), diagnostic-corrected claim 7/12 (Bed protocol-diagnostic 0/3). Filed value is the diagnostic-corrected 7/12.
 Writeup: https://mouse-cosmic-home.lovable.app/ft-writeup (verified live). final_review false, not filed.
+
+## V6 evidence/code in branch
+
+Judge code and both-scores evidence in branch: tracks/ft-meta/judge_ft_meta.py and tracks/ft-meta/score-matrix-corrected.md. Raw scorer v3 output 8/12 (8/8/8 seeds), diagnostic-corrected filed claim 7/12 (Bed protocol-diagnostic 0/3); both shown, never conflated. Live receipts: tracks/ft-meta/judge-receipts/live/ft-meta-merged-live/judge-report.md.
+final_review false, not filed. X post URL still TBD.
