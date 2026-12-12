@@ -27,5 +27,10 @@ Writeup is live at the URL above. X post URL is filled in after posting, before 
 
 ## Buddy v5 fixes
 
-H100 log: judge-receipts/modal-recovered-ft-gemma-h100.log in the v5 package (fresh 6/12 x3 seeds, held-out 6/9 x3; claimed held-out stays conservative 5,6,6). A100 live fresh 5/12 disclosed.
+H100 log: tracks/ft-gemma/judge-receipts/modal-recovered-ft-gemma-h100.log in this branch (fresh 6/12 x3 seeds, held-out 6/9 x3; claimed held-out stays conservative 5,6,6). A100 live fresh 5/12 disclosed.
 Writeup: https://mouse-cosmic-home.lovable.app/ft-writeup (verified live). final_review false, not filed.
+
+## V6 evidence/code in branch
+
+Evidence in branch: tracks/ft-gemma/judge-receipts/modal-recovered-ft-gemma-h100.log (fresh 6/12 x3 seeds, held-out 6/9 x3; claimed held-out stays conservative 5,6,6). A100 live fresh 5/12 disclosed.
+final_review false, not filed. X post URL still TBD.

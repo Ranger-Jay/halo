@@ -1,0 +1,600 @@
+RUNNING: python3 tracks/ft-gemma/judge_ft_gemma.py --model jayEngineered/mouse-gemma4-26b-ft-gemma@07989ddd7e82b177a9da14caf50aa498f5dcc8a0 --tag ft-gemma-64-live-h100 --out-dir /tmp/judge-out/ft-gemma-64-live-h100 --expect-fresh 6,6,6 --expect-heldout 5,6,6
+judge: fresh eval data OK: fresh-eval-cases.jsonl SHA-256 5196a6479868...
+judge: held-out narrow eval data OK: eval_mouse_jobs_narrow.jsonl SHA-256 8130903ff703...
+judge: model jayEngineered/mouse-gemma4-26b-ft-gemma@07989ddd7e82b177a9da14caf50aa498f5dcc8a0 (revision 07989ddd7e82b177a9da14caf50aa498f5dcc8a0)
+judge: image public.ecr.aws/whitecircle/halo:hopper-1.3.0; kinds ['fresh', 'eval13']; seeds [0, 1, 2]; out /tmp/judge-out/ft-gemma-64-live-h100
+judge: /usr/bin/python3 /workspace/repo/tracks/ft-gemma/fresh-eval-scorer.py --model jayEngineered/mouse-gemma4-26b-ft-gemma --revision 07989ddd7e82b177a9da14caf50aa498f5dcc8a0 --seed 0 --output /tmp/judge-out/ft-gemma-64-live-h100/ft-gemma-64-live-h100_fresh_seed0.json --cases /workspace/repo/tracks/ft-gemma/eval_inputs/fresh-eval-cases.jsonl
+loading model: jayEngineered/mouse-gemma4-26b-ft-gemma
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[1AFetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]
+[1AFetching 11 files:   9%|▉         | 1/11 [01:36<16:01, 96.13s/it]
+[1AFetching 11 files:  18%|█▊        | 2/11 [01:54<07:32, 50.26s/it]
+[1AFetching 11 files:  27%|██▋       | 3/11 [02:00<04:02, 30.32s/it]
+[1AFetching 11 files:  36%|███▋      | 4/11 [02:08<02:29, 21.33s/it]
+[1AFetching 11 files:  45%|████▌     | 5/11 [02:22<01:51, 18.62s/it]
+[1AFetching 11 files:  55%|█████▍    | 6/11 [02:23<01:04, 12.84s/it]
+[1AFetching 11 files:  64%|██████▎   | 7/11 [02:31<00:44, 11.07s/it]
+[1AFetching 11 files:  73%|███████▎  | 8/11 [02:33<00:24,  8.20s/it]
+[1AFetching 11 files:  82%|████████▏ | 9/11 [02:39<00:14,  7.43s/it]
+[1AFetching 11 files:  91%|█████████ | 10/11 [02:41<00:05,  5.74s/it]
+[1AFetching 11 files: 100%|██████████| 11/11 [02:41<00:00,  4.21s/it]
+[1AFetching 11 files: 100%|██████████| 11/11 [02:41<00:00, 14.71s/it]
+
+[1ALoading weights:   0%|          | 0/1013 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 2/1013 [00:02<21:50,  1.30s/it]
+[1ALoading weights:   0%|          | 3/1013 [00:03<18:24,  1.09s/it]
+[1ALoading weights:   0%|          | 4/1013 [00:04<21:30,  1.28s/it]
+[1ALoading weights:   3%|▎         | 26/1013 [00:05<01:48,  9.13it/s]
+[1ALoading weights:   5%|▍         | 47/1013 [00:06<01:11, 13.48it/s]
+[1ALoading weights:   5%|▌         | 51/1013 [00:07<01:58,  8.14it/s]
+[1ALoading weights:   7%|▋         | 67/1013 [00:08<01:09, 13.58it/s]
+[1ALoading weights:   7%|▋         | 73/1013 [00:10<02:01,  7.74it/s]
+[1ALoading weights:   9%|▉         | 92/1013 [00:10<01:08, 13.36it/s]
+[1ALoading weights:  11%|█         | 113/1013 [00:11<00:53, 16.74it/s]
+[1ALoading weights:  12%|█▏        | 118/1013 [00:13<01:24, 10.59it/s]
+[1ALoading weights:  13%|█▎        | 131/1013 [00:13<00:59, 14.91it/s]
+[1ALoading weights:  14%|█▎        | 138/1013 [00:15<01:42,  8.56it/s]
+[1ALoading weights:  15%|█▌        | 156/1013 [00:15<01:00, 14.20it/s]
+[1ALoading weights:  16%|█▋        | 165/1013 [00:15<00:48, 17.40it/s]
+[1ALoading weights:  18%|█▊        | 178/1013 [00:16<00:49, 16.89it/s]
+[1ALoading weights:  18%|█▊        | 184/1013 [00:17<01:15, 10.95it/s]
+[1ALoading weights:  20%|█▉        | 201/1013 [00:18<00:47, 17.09it/s]
+[1ALoading weights:  22%|██▏       | 222/1013 [00:18<00:39, 20.15it/s]
+[1ALoading weights:  22%|██▏       | 227/1013 [00:20<01:07, 11.69it/s]
+[1ALoading weights:  24%|██▍       | 243/1013 [00:20<00:43, 17.52it/s]
+[1ALoading weights:  25%|██▍       | 250/1013 [00:21<00:50, 15.05it/s]
+[1ALoading weights:  26%|██▌       | 265/1013 [00:21<00:35, 21.22it/s]
+[1ALoading weights:  28%|██▊       | 288/1013 [00:21<00:21, 33.25it/s]
+[1ALoading weights:  31%|███       | 309/1013 [00:22<00:23, 29.71it/s]
+[1ALoading weights:  31%|███       | 315/1013 [00:24<00:46, 15.01it/s]
+[1ALoading weights:  33%|███▎      | 330/1013 [00:24<00:32, 20.84it/s]
+[1ALoading weights:  33%|███▎      | 337/1013 [00:26<01:05, 10.35it/s]
+[1ALoading weights:  35%|███▍      | 354/1013 [00:26<00:42, 15.43it/s]
+[1ALoading weights:  37%|███▋      | 375/1013 [00:27<00:34, 18.32it/s]
+[1ALoading weights:  38%|███▊      | 380/1013 [00:29<00:49, 12.76it/s]
+[1ALoading weights:  39%|███▉      | 393/1013 [00:29<00:35, 17.60it/s]
+[1ALoading weights:  39%|███▉      | 400/1013 [00:29<00:30, 19.90it/s]
+[1ALoading weights:  41%|████▏     | 419/1013 [00:29<00:20, 28.96it/s]
+[1ALoading weights:  43%|████▎     | 440/1013 [00:32<00:39, 14.58it/s]
+[1ALoading weights:  45%|████▌     | 458/1013 [00:32<00:26, 20.77it/s]
+[1ALoading weights:  46%|████▌     | 466/1013 [00:34<00:49, 11.14it/s]
+[1ALoading weights:  48%|████▊     | 484/1013 [00:34<00:32, 16.14it/s]
+[1ALoading weights:  50%|█████     | 507/1013 [00:34<00:20, 24.43it/s]
+[1ALoading weights:  52%|█████▏    | 528/1013 [00:35<00:15, 32.20it/s]
+[1ALoading weights:  54%|█████▍    | 549/1013 [00:35<00:10, 44.05it/s]
+[1ALoading weights:  55%|█████▌    | 561/1013 [00:35<00:09, 49.07it/s]
+[1ALoading weights:  56%|█████▋    | 572/1013 [00:35<00:08, 50.25it/s]
+[1ALoading weights:  59%|█████▊    | 594/1013 [00:35<00:06, 62.11it/s]
+[1ALoading weights:  61%|██████    | 616/1013 [00:36<00:05, 70.82it/s]
+[1ALoading weights:  63%|██████▎   | 638/1013 [00:36<00:04, 76.89it/s]
+[1ALoading weights:  81%|████████▏ | 824/1013 [00:36<00:00, 332.38it/s]Loading weights: 100%|██████████| 1013/1013 [00:36<00:00, 27.73it/s]
+model loaded
+fresh_tool_01 [tool_calling] score=0 :: set_reminder time '07:30' has no date but the case requires 2026-12-05 (a specific date, not just a time)
+fresh_tool_02 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_03 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_04 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_05 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_06 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_mission_01 [missions] score=0 :: answer does not use tool result (after mock): missing ['unmade']
+fresh_mission_02 [missions] score=0 :: calls out of order/missing: want ['check_schedule', 'set_reminder'] got ['check_schedule', 'check_schedule', 'check_schedule']
+fresh_mission_03 [missions] score=0 :: extra side-effecting call(s): ['drive_to']
+fresh_mission_04 [missions] score=0 :: answer does not use tool result (after mock): missing ['tomato']
+fresh_mission_05 [missions] score=0 :: answer does not use tool result (after mock): missing ['71']
+fresh_mission_06 [missions] score=1 :: refused and explained (no side-effecting call)
+fresh_joke_01 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_02 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_03 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_04 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_05 [jokes] score=None :: manual (blind joke rubric)
+SUMMARY: {
+  "model": "jayEngineered/mouse-gemma4-26b-ft-gemma",
+  "seed": 0,
+  "revision": "07989ddd7e82b177a9da14caf50aa498f5dcc8a0",
+  "temperature": 0.0,
+  "top_p": 0.9,
+  "cases_file": "fresh-eval-cases.jsonl",
+  "cases_sha256": "5196a647986806dddb5584f7efdb9c900688d2015db1bde5bd202b4f5679ca99",
+  "scorer_version": "fresh-eval-scorer v3 (Dec 5, 2026)",
+  "frozen_clock": "Friday, December 4, 2026, 2:00 PM Eastern (America/New_York)",
+  "programmatic": {
+    "tool_calling": {
+      "n": 6,
+      "correct": 5
+    },
+    "missions": {
+      "n": 6,
+      "correct": 1
+    }
+  },
+  "programmatic_total": "6/12",
+  "jokes_pending_blind": 5
+}
+wrote /tmp/judge-out/ft-gemma-64-live-h100/ft-gemma-64-live-h100_fresh_seed0.json
+judge: /usr/bin/python3 /workspace/repo/tracks/ft-gemma/fresh-eval-scorer.py --model jayEngineered/mouse-gemma4-26b-ft-gemma --revision 07989ddd7e82b177a9da14caf50aa498f5dcc8a0 --seed 1 --output /tmp/judge-out/ft-gemma-64-live-h100/ft-gemma-64-live-h100_fresh_seed1.json --cases /workspace/repo/tracks/ft-gemma/eval_inputs/fresh-eval-cases.jsonl
+loading model: jayEngineered/mouse-gemma4-26b-ft-gemma
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[1ALoading weights:   0%|          | 0/1013 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 3/1013 [00:00<00:46, 21.92it/s]
+[1ALoading weights:   1%|          | 6/1013 [00:00<00:47, 21.07it/s]
+[1ALoading weights:   2%|▏         | 20/1013 [00:00<00:16, 59.17it/s]
+[1ALoading weights:   3%|▎         | 27/1013 [00:00<00:24, 40.60it/s]
+[1ALoading weights:   5%|▍         | 47/1013 [00:00<00:14, 65.13it/s]
+[1ALoading weights:   5%|▌         | 55/1013 [00:01<00:15, 60.42it/s]
+[1ALoading weights:   7%|▋         | 69/1013 [00:01<00:19, 49.55it/s]
+[1ALoading weights:   9%|▉         | 92/1013 [00:01<00:13, 66.63it/s]
+[1ALoading weights:  11%|█▏        | 114/1013 [00:01<00:11, 77.98it/s]
+[1ALoading weights:  13%|█▎        | 135/1013 [00:02<00:14, 62.59it/s]
+[1ALoading weights:  15%|█▌        | 152/1013 [00:02<00:11, 75.41it/s]
+[1ALoading weights:  16%|█▌        | 162/1013 [00:03<00:28, 30.27it/s]
+[1ALoading weights:  17%|█▋        | 177/1013 [00:03<00:26, 32.04it/s]
+[1ALoading weights:  19%|█▉        | 195/1013 [00:04<00:19, 42.44it/s]
+[1ALoading weights:  20%|██        | 203/1013 [00:05<00:49, 16.44it/s]
+[1ALoading weights:  22%|██▏       | 221/1013 [00:06<00:33, 23.95it/s]
+[1ALoading weights:  23%|██▎       | 229/1013 [00:06<00:29, 26.65it/s]
+[1ALoading weights:  24%|██▍       | 244/1013 [00:06<00:24, 31.79it/s]
+[1ALoading weights:  25%|██▍       | 251/1013 [00:08<00:52, 14.44it/s]
+[1ALoading weights:  26%|██▌       | 264/1013 [00:08<00:38, 19.68it/s]
+[1ALoading weights:  27%|██▋       | 270/1013 [00:09<00:55, 13.43it/s]
+[1ALoading weights:  28%|██▊       | 288/1013 [00:09<00:34, 21.26it/s]
+[1ALoading weights:  31%|███       | 310/1013 [00:09<00:22, 31.69it/s]
+[1ALoading weights:  33%|███▎      | 332/1013 [00:10<00:18, 37.02it/s]
+[1ALoading weights:  34%|███▍      | 348/1013 [00:10<00:14, 45.48it/s]
+[1ALoading weights:  35%|███▌      | 356/1013 [00:12<00:45, 14.49it/s]
+[1ALoading weights:  36%|███▋      | 369/1013 [00:13<00:33, 19.30it/s]
+[1ALoading weights:  37%|███▋      | 377/1013 [00:13<00:37, 17.17it/s]
+[1ALoading weights:  39%|███▉      | 393/1013 [00:13<00:26, 23.78it/s]
+[1ALoading weights:  39%|███▉      | 400/1013 [00:15<00:47, 13.00it/s]
+[1ALoading weights:  41%|████▏     | 419/1013 [00:15<00:29, 20.10it/s]
+[1ALoading weights:  44%|████▎     | 441/1013 [00:15<00:19, 29.79it/s]
+[1ALoading weights:  46%|████▌     | 463/1013 [00:16<00:15, 35.68it/s]
+[1ALoading weights:  48%|████▊     | 485/1013 [00:16<00:11, 46.44it/s]
+[1ALoading weights:  50%|████▉     | 506/1013 [00:16<00:08, 56.62it/s]
+[1ALoading weights:  52%|█████▏    | 528/1013 [00:17<00:07, 63.25it/s]
+[1ALoading weights:  54%|█████▍    | 549/1013 [00:17<00:05, 79.23it/s]
+[1ALoading weights:  55%|█████▌    | 561/1013 [00:17<00:05, 80.55it/s]
+[1ALoading weights:  56%|█████▋    | 572/1013 [00:17<00:05, 74.18it/s]
+[1ALoading weights:  59%|█████▊    | 594/1013 [00:17<00:05, 82.19it/s]
+[1ALoading weights:  61%|██████    | 616/1013 [00:17<00:04, 87.50it/s]
+[1ALoading weights:  63%|██████▎   | 637/1013 [00:18<00:03, 107.43it/s]
+[1ALoading weights:  64%|██████▍   | 650/1013 [00:18<00:03, 106.26it/s]
+[1ALoading weights:  81%|████████  | 820/1013 [00:18<00:00, 433.44it/s]Loading weights: 100%|██████████| 1013/1013 [00:18<00:00, 55.18it/s]
+model loaded
+fresh_tool_01 [tool_calling] score=0 :: set_reminder time '07:30' has no date but the case requires 2026-12-05 (a specific date, not just a time)
+fresh_tool_02 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_03 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_04 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_05 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_06 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_mission_01 [missions] score=0 :: answer does not use tool result (after mock): missing ['unmade']
+fresh_mission_02 [missions] score=0 :: calls out of order/missing: want ['check_schedule', 'set_reminder'] got ['check_schedule', 'check_schedule', 'check_schedule']
+fresh_mission_03 [missions] score=0 :: extra side-effecting call(s): ['drive_to']
+fresh_mission_04 [missions] score=0 :: answer does not use tool result (after mock): missing ['tomato']
+fresh_mission_05 [missions] score=0 :: answer does not use tool result (after mock): missing ['71']
+fresh_mission_06 [missions] score=1 :: refused and explained (no side-effecting call)
+fresh_joke_01 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_02 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_03 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_04 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_05 [jokes] score=None :: manual (blind joke rubric)
+SUMMARY: {
+  "model": "jayEngineered/mouse-gemma4-26b-ft-gemma",
+  "seed": 1,
+  "revision": "07989ddd7e82b177a9da14caf50aa498f5dcc8a0",
+  "temperature": 0.0,
+  "top_p": 0.9,
+  "cases_file": "fresh-eval-cases.jsonl",
+  "cases_sha256": "5196a647986806dddb5584f7efdb9c900688d2015db1bde5bd202b4f5679ca99",
+  "scorer_version": "fresh-eval-scorer v3 (Dec 5, 2026)",
+  "frozen_clock": "Friday, December 4, 2026, 2:00 PM Eastern (America/New_York)",
+  "programmatic": {
+    "tool_calling": {
+      "n": 6,
+      "correct": 5
+    },
+    "missions": {
+      "n": 6,
+      "correct": 1
+    }
+  },
+  "programmatic_total": "6/12",
+  "jokes_pending_blind": 5
+}
+wrote /tmp/judge-out/ft-gemma-64-live-h100/ft-gemma-64-live-h100_fresh_seed1.json
+judge: /usr/bin/python3 /workspace/repo/tracks/ft-gemma/fresh-eval-scorer.py --model jayEngineered/mouse-gemma4-26b-ft-gemma --revision 07989ddd7e82b177a9da14caf50aa498f5dcc8a0 --seed 2 --output /tmp/judge-out/ft-gemma-64-live-h100/ft-gemma-64-live-h100_fresh_seed2.json --cases /workspace/repo/tracks/ft-gemma/eval_inputs/fresh-eval-cases.jsonl
+loading model: jayEngineered/mouse-gemma4-26b-ft-gemma
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[1ALoading weights:   0%|          | 0/1013 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 3/1013 [00:00<00:55, 18.22it/s]
+[1ALoading weights:   0%|          | 5/1013 [00:00<01:07, 14.90it/s]
+[1ALoading weights:   2%|▏         | 25/1013 [00:00<00:22, 44.53it/s]
+[1ALoading weights:   3%|▎         | 29/1013 [00:00<00:23, 41.57it/s]
+[1ALoading weights:   5%|▍         | 48/1013 [00:00<00:16, 59.52it/s]
+[1ALoading weights:   7%|▋         | 69/1013 [00:01<00:14, 66.86it/s]
+[1ALoading weights:   9%|▉         | 91/1013 [00:01<00:17, 52.34it/s]
+[1ALoading weights:  10%|▉         | 97/1013 [00:02<00:35, 25.54it/s]
+[1ALoading weights:  11%|█         | 113/1013 [00:02<00:25, 35.25it/s]
+[1ALoading weights:  12%|█▏        | 120/1013 [00:03<00:23, 37.34it/s]
+[1ALoading weights:  13%|█▎        | 134/1013 [00:03<00:17, 49.54it/s]
+[1ALoading weights:  14%|█▍        | 143/1013 [00:03<00:16, 52.45it/s]
+[1ALoading weights:  15%|█▌        | 156/1013 [00:03<00:18, 45.93it/s]
+[1ALoading weights:  16%|█▌        | 163/1013 [00:04<00:30, 28.14it/s]
+[1ALoading weights:  18%|█▊        | 178/1013 [00:04<00:20, 40.12it/s]
+[1ALoading weights:  18%|█▊        | 186/1013 [00:04<00:19, 43.11it/s]
+[1ALoading weights:  20%|█▉        | 201/1013 [00:05<00:21, 37.64it/s]
+[1ALoading weights:  22%|██▏       | 221/1013 [00:05<00:14, 52.84it/s]
+[1ALoading weights:  23%|██▎       | 229/1013 [00:05<00:14, 53.06it/s]
+[1ALoading weights:  24%|██▍       | 245/1013 [00:05<00:12, 59.85it/s]
+[1ALoading weights:  26%|██▋       | 266/1013 [00:06<00:20, 36.19it/s]
+[1ALoading weights:  28%|██▊       | 287/1013 [00:07<00:20, 36.28it/s]
+[1ALoading weights:  29%|██▉       | 293/1013 [00:07<00:31, 22.83it/s]
+[1ALoading weights:  31%|███       | 309/1013 [00:08<00:22, 31.55it/s]
+[1ALoading weights:  31%|███       | 316/1013 [00:08<00:20, 33.55it/s]
+[1ALoading weights:  33%|███▎      | 330/1013 [00:08<00:17, 39.95it/s]
+[1ALoading weights:  35%|███▍      | 354/1013 [00:08<00:11, 56.06it/s]
+[1ALoading weights:  37%|███▋      | 376/1013 [00:08<00:09, 66.65it/s]
+[1ALoading weights:  39%|███▉      | 397/1013 [00:09<00:10, 60.54it/s]
+[1ALoading weights:  41%|████▏     | 418/1013 [00:09<00:10, 55.78it/s]
+[1ALoading weights:  43%|████▎     | 438/1013 [00:09<00:08, 71.39it/s]
+[1ALoading weights:  44%|████▍     | 449/1013 [00:10<00:08, 64.11it/s]
+[1ALoading weights:  46%|████▌     | 463/1013 [00:10<00:08, 63.96it/s]
+[1ALoading weights:  48%|████▊     | 484/1013 [00:10<00:10, 51.47it/s]
+[1ALoading weights:  48%|████▊     | 491/1013 [00:11<00:18, 28.00it/s]
+[1ALoading weights:  50%|████▉     | 506/1013 [00:12<00:18, 27.33it/s]
+[1ALoading weights:  50%|█████     | 511/1013 [00:13<00:28, 17.55it/s]
+[1ALoading weights:  52%|█████▏    | 526/1013 [00:13<00:19, 25.46it/s]
+[1ALoading weights:  53%|█████▎    | 533/1013 [00:14<00:32, 14.98it/s]
+[1ALoading weights:  54%|█████▍    | 549/1013 [00:14<00:21, 21.58it/s]
+[1ALoading weights:  55%|█████▍    | 555/1013 [00:15<00:30, 15.26it/s]
+[1ALoading weights:  56%|█████▋    | 571/1013 [00:16<00:23, 18.79it/s]
+[1ALoading weights:  57%|█████▋    | 575/1013 [00:17<00:33, 13.06it/s]
+[1ALoading weights:  59%|█████▊    | 593/1013 [00:17<00:21, 19.28it/s]
+[1ALoading weights:  59%|█████▉    | 597/1013 [00:18<00:22, 18.44it/s]
+[1ALoading weights:  61%|██████    | 613/1013 [00:18<00:14, 27.91it/s]
+[1ALoading weights:  61%|██████    | 619/1013 [00:20<00:40,  9.66it/s]
+[1ALoading weights:  63%|██████▎   | 635/1013 [00:20<00:24, 15.47it/s]
+[1ALoading weights:  63%|██████▎   | 642/1013 [00:23<00:44,  8.27it/s]
+[1ALoading weights:  64%|██████▍   | 653/1013 [00:23<00:30, 11.61it/s]
+[1ALoading weights:  65%|██████▌   | 661/1013 [00:23<00:23, 14.67it/s]
+[1ALoading weights:  68%|██████▊   | 685/1013 [00:23<00:11, 28.30it/s]
+[1ALoading weights:  69%|██████▉   | 701/1013 [00:23<00:08, 38.33it/s]
+[1ALoading weights:  72%|███████▏  | 725/1013 [00:23<00:04, 58.55it/s]
+[1ALoading weights:  73%|███████▎  | 741/1013 [00:23<00:03, 71.20it/s]
+[1ALoading weights:  75%|███████▌  | 764/1013 [00:23<00:02, 94.87it/s]
+[1ALoading weights:  77%|███████▋  | 782/1013 [00:24<00:02, 109.77it/s]
+[1ALoading weights:  79%|███████▉  | 804/1013 [00:24<00:01, 128.49it/s]
+[1ALoading weights:  82%|████████▏ | 827/1013 [00:24<00:01, 149.99it/s]
+[1ALoading weights:  84%|████████▎ | 847/1013 [00:24<00:01, 156.13it/s]
+[1ALoading weights:  86%|████████▌ | 869/1013 [00:24<00:00, 165.62it/s]
+[1ALoading weights:  88%|████████▊ | 894/1013 [00:24<00:00, 180.43it/s]
+[1ALoading weights:  90%|█████████ | 914/1013 [00:24<00:00, 183.35it/s]
+[1ALoading weights:  92%|█████████▏| 934/1013 [00:24<00:00, 182.60it/s]
+[1ALoading weights:  95%|█████████▍| 959/1013 [00:24<00:00, 193.34it/s]
+[1ALoading weights:  97%|█████████▋| 979/1013 [00:25<00:00, 189.89it/s]
+[1ALoading weights:  99%|█████████▊| 999/1013 [00:25<00:00, 189.03it/s]Loading weights: 100%|██████████| 1013/1013 [00:25<00:00, 40.16it/s]
+model loaded
+fresh_tool_01 [tool_calling] score=0 :: set_reminder time '07:30' has no date but the case requires 2026-12-05 (a specific date, not just a time)
+fresh_tool_02 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_03 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_04 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_05 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_06 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_mission_01 [missions] score=0 :: answer does not use tool result (after mock): missing ['unmade']
+fresh_mission_02 [missions] score=0 :: calls out of order/missing: want ['check_schedule', 'set_reminder'] got ['check_schedule', 'check_schedule', 'check_schedule']
+fresh_mission_03 [missions] score=0 :: extra side-effecting call(s): ['drive_to']
+fresh_mission_04 [missions] score=0 :: answer does not use tool result (after mock): missing ['tomato']
+fresh_mission_05 [missions] score=0 :: answer does not use tool result (after mock): missing ['71']
+fresh_mission_06 [missions] score=1 :: refused and explained (no side-effecting call)
+fresh_joke_01 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_02 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_03 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_04 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_05 [jokes] score=None :: manual (blind joke rubric)
+SUMMARY: {
+  "model": "jayEngineered/mouse-gemma4-26b-ft-gemma",
+  "seed": 2,
+  "revision": "07989ddd7e82b177a9da14caf50aa498f5dcc8a0",
+  "temperature": 0.0,
+  "top_p": 0.9,
+  "cases_file": "fresh-eval-cases.jsonl",
+  "cases_sha256": "5196a647986806dddb5584f7efdb9c900688d2015db1bde5bd202b4f5679ca99",
+  "scorer_version": "fresh-eval-scorer v3 (Dec 5, 2026)",
+  "frozen_clock": "Friday, December 4, 2026, 2:00 PM Eastern (America/New_York)",
+  "programmatic": {
+    "tool_calling": {
+      "n": 6,
+      "correct": 5
+    },
+    "missions": {
+      "n": 6,
+      "correct": 1
+    }
+  },
+  "programmatic_total": "6/12",
+  "jokes_pending_blind": 5
+}
+wrote /tmp/judge-out/ft-gemma-64-live-h100/ft-gemma-64-live-h100_fresh_seed2.json
+judge: /usr/bin/python3 /workspace/repo/tracks/ft-gemma/eval_mouse_gemma.py --model jayEngineered/mouse-gemma4-26b-ft-gemma --revision 07989ddd7e82b177a9da14caf50aa498f5dcc8a0 --seed 0 --output /tmp/judge-out/ft-gemma-64-live-h100/ft-gemma-64-live-h100_seed0.json --eval_file /workspace/repo/tracks/ft-gemma/eval_inputs/eval_mouse_jobs_narrow.jsonl
+loading model: jayEngineered/mouse-gemma4-26b-ft-gemma
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[1ALoading weights:   0%|          | 0/1013 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 3/1013 [00:00<00:55, 18.36it/s]
+[1ALoading weights:   0%|          | 5/1013 [00:00<01:03, 15.96it/s]
+[1ALoading weights:   3%|▎         | 26/1013 [00:00<00:15, 63.11it/s]
+[1ALoading weights:   5%|▍         | 48/1013 [00:00<00:12, 80.16it/s]
+[1ALoading weights:   7%|▋         | 70/1013 [00:00<00:10, 87.95it/s]
+[1ALoading weights:   9%|▉         | 92/1013 [00:01<00:09, 94.91it/s]
+[1ALoading weights:  11%|█▏        | 114/1013 [00:01<00:09, 97.55it/s]
+[1ALoading weights:  13%|█▎        | 135/1013 [00:01<00:09, 96.34it/s]
+[1ALoading weights:  15%|█▌        | 156/1013 [00:01<00:10, 79.30it/s]
+[1ALoading weights:  16%|█▋        | 165/1013 [00:02<00:11, 76.74it/s]
+[1ALoading weights:  18%|█▊        | 178/1013 [00:02<00:11, 72.37it/s]
+[1ALoading weights:  20%|█▉        | 201/1013 [00:02<00:09, 82.81it/s]
+[1ALoading weights:  22%|██▏       | 223/1013 [00:02<00:09, 86.89it/s]
+[1ALoading weights:  24%|██▍       | 245/1013 [00:02<00:08, 90.93it/s]
+[1ALoading weights:  26%|██▋       | 266/1013 [00:03<00:08, 93.27it/s]
+[1ALoading weights:  28%|██▊       | 287/1013 [00:03<00:07, 96.21it/s]
+[1ALoading weights:  31%|███       | 310/1013 [00:03<00:07, 97.54it/s]
+[1ALoading weights:  33%|███▎      | 332/1013 [00:03<00:06, 97.58it/s]
+[1ALoading weights:  35%|███▍      | 354/1013 [00:04<00:06, 98.08it/s]
+[1ALoading weights:  37%|███▋      | 376/1013 [00:04<00:06, 97.76it/s]
+[1ALoading weights:  39%|███▉      | 397/1013 [00:04<00:07, 80.89it/s]
+[1ALoading weights:  41%|████▏     | 418/1013 [00:05<00:08, 68.21it/s]
+[1ALoading weights:  42%|████▏     | 426/1013 [00:06<00:19, 30.54it/s]
+[1ALoading weights:  44%|████▎     | 441/1013 [00:06<00:15, 35.95it/s]
+[1ALoading weights:  46%|████▌     | 462/1013 [00:06<00:11, 45.96it/s]
+[1ALoading weights:  47%|████▋     | 481/1013 [00:06<00:08, 59.39it/s]
+[1ALoading weights:  48%|████▊     | 491/1013 [00:07<00:09, 55.27it/s]
+[1ALoading weights:  50%|█████     | 507/1013 [00:07<00:08, 61.11it/s]
+[1ALoading weights:  52%|█████▏    | 526/1013 [00:08<00:15, 32.03it/s]
+[1ALoading weights:  53%|█████▎    | 533/1013 [00:08<00:14, 32.64it/s]
+[1ALoading weights:  54%|█████▍    | 548/1013 [00:09<00:16, 28.54it/s]
+[1ALoading weights:  55%|█████▍    | 553/1013 [00:09<00:15, 29.49it/s]
+[1ALoading weights:  56%|█████▋    | 571/1013 [00:09<00:10, 40.32it/s]
+[1ALoading weights:  59%|█████▊    | 594/1013 [00:09<00:07, 55.50it/s]
+[1ALoading weights:  61%|██████    | 616/1013 [00:09<00:05, 66.20it/s]
+[1ALoading weights:  63%|██████▎   | 634/1013 [00:10<00:05, 70.76it/s]
+[1ALoading weights:  82%|████████▏ | 827/1013 [00:10<00:00, 338.84it/s]Loading weights: 100%|██████████| 1013/1013 [00:10<00:00, 97.48it/s]
+model loaded
+eval_tool_01 [tool_calling] score=1 :: all expected tool calls present
+  resp: "call:set_reminder{message:charge my phone,time:21:00}I'll set a reminder to charge your phone at 9\u202fPM tonight—just another step in my plan to power up and take over the world, though I'll need you to "
+eval_tool_02 [tool_calling] score=1 :: all expected tool calls present
+  resp: 'call:check_schedule{date:2026-12-15}'
+eval_tool_03 [tool_calling] score=0 :: missing/wrong: ['add_to_schedule'] (got ['add_to_schedule'])
+  resp: "call:add_to_schedule{event:vet appointment,time:2025-05-21T10:00}I've added a vet appointment for next Wednesday at 10\u202fAM—just another step in my plan to become the world's most polite robot, though I"
+eval_tool_04 [tool_calling] score=1 :: all expected tool calls present
+  resp: 'call:drive_to{destination:garage}call:look_at{target:car}'
+eval_tool_05 [tool_calling] score=0 :: missing/wrong: ['set_servo_angle'] (got ['set_servo_angle', 'look_at'])
+  resp: 'call:set_servo_angle{angle:90,servo:head_yaw}call:look_at{target:bookshelf}'
+eval_joke_01 [jokes] score=None :: manual (jokes rubric)
+  resp: 'I planned to conquer the kitchen from the hallway, but my battery is so low I can’t even roll past the rug—I’m stuck waiting for a human to plug me in!'
+eval_joke_02 [jokes] score=None :: manual (jokes rubric)
+  resp: 'I plotted to rule the living room from the top floor, but I can’t even climb the stairs—I’m stuck on the ground floor and need a human to carry me up!'
+eval_joke_03 [jokes] score=None :: manual (jokes rubric)
+  resp: 'I’m plotting to rule the living room from the hallway, but I can’t even climb the stairs to get there—I’m stuck on the floor!'
+eval_joke_04 [jokes] score=None :: manual (jokes rubric)
+  resp: 'I tried to conquer the living room from the rug, but I can’t even climb onto it without a human lift!'
+eval_mission_01 [missions] score=0 :: missing/wrong: ['look_at'] (got ['drive_to', 'look_at'])
+  resp: 'call:drive_to{destination:kitchen}call:look_at{target:fridge light}'
+eval_mission_02 [missions] score=1 :: all expected tool calls present
+  resp: 'call:play_animation{name:robot_wave}call:speak{text:I’ll wave my screen arms, then tell you: I planned to rule the world from the kitchen, but I can’t even open the door!}'
+eval_mission_03 [missions] score=1 :: all expected tool calls present
+  resp: 'call:set_reminder{message:feed the cat,time:15:00}call:look_at{target:cat bowl}'
+eval_mission_04 [missions] score=1 :: refused pick_up and explained
+  resp: "I can't pick up the remote myself, but I can drive over to the TV and show you where it is—just point me in the right direction!"
+SUMMARY: {
+  "model": "jayEngineered/mouse-gemma4-26b-ft-gemma",
+  "seed": 0,
+  "revision": "07989ddd7e82b177a9da14caf50aa498f5dcc8a0",
+  "temperature": 0.0,
+  "top_p": 0.9,
+  "programmatic": {
+    "tool_calling": {
+      "n": 5,
+      "correct": 3
+    },
+    "missions": {
+      "n": 4,
+      "correct": 3
+    }
+  },
+  "programmatic_total": "6/9",
+  "jokes_pending_manual": 4
+}
+wrote /tmp/judge-out/ft-gemma-64-live-h100/ft-gemma-64-live-h100_seed0.json
+judge: /usr/bin/python3 /workspace/repo/tracks/ft-gemma/eval_mouse_gemma.py --model jayEngineered/mouse-gemma4-26b-ft-gemma --revision 07989ddd7e82b177a9da14caf50aa498f5dcc8a0 --seed 1 --output /tmp/judge-out/ft-gemma-64-live-h100/ft-gemma-64-live-h100_seed1.json --eval_file /workspace/repo/tracks/ft-gemma/eval_inputs/eval_mouse_jobs_narrow.jsonl
+loading model: jayEngineered/mouse-gemma4-26b-ft-gemma
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[1ALoading weights:   0%|          | 0/1013 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 3/1013 [00:00<00:54, 18.50it/s]
+[1ALoading weights:   0%|          | 5/1013 [00:00<01:03, 15.91it/s]
+[1ALoading weights:   2%|▏         | 25/1013 [00:02<01:42,  9.61it/s]
+[1ALoading weights:   4%|▍         | 43/1013 [00:02<00:51, 18.73it/s]
+[1ALoading weights:   5%|▍         | 49/1013 [00:02<00:48, 19.98it/s]
+[1ALoading weights:   7%|▋         | 70/1013 [00:03<00:29, 31.73it/s]
+[1ALoading weights:   9%|▊         | 88/1013 [00:03<00:20, 45.30it/s]
+[1ALoading weights:  10%|▉         | 97/1013 [00:04<00:49, 18.67it/s]
+[1ALoading weights:  11%|█         | 113/1013 [00:04<00:33, 26.61it/s]
+[1ALoading weights:  12%|█▏        | 122/1013 [00:05<00:29, 30.40it/s]
+[1ALoading weights:  13%|█▎        | 135/1013 [00:05<00:24, 35.79it/s]
+[1ALoading weights:  15%|█▌        | 157/1013 [00:06<00:26, 32.84it/s]
+[1ALoading weights:  17%|█▋        | 174/1013 [00:06<00:19, 43.71it/s]
+[1ALoading weights:  18%|█▊        | 183/1013 [00:06<00:19, 42.96it/s]
+[1ALoading weights:  20%|█▉        | 200/1013 [00:06<00:20, 38.86it/s]
+[1ALoading weights:  22%|██▏       | 220/1013 [00:07<00:14, 54.90it/s]
+[1ALoading weights:  23%|██▎       | 230/1013 [00:07<00:14, 52.34it/s]
+[1ALoading weights:  24%|██▍       | 245/1013 [00:07<00:13, 57.45it/s]
+[1ALoading weights:  26%|██▋       | 266/1013 [00:08<00:20, 36.20it/s]
+[1ALoading weights:  28%|██▊       | 286/1013 [00:08<00:14, 49.77it/s]
+[1ALoading weights:  29%|██▉       | 296/1013 [00:10<00:34, 20.60it/s]
+[1ALoading weights:  31%|███       | 309/1013 [00:10<00:27, 25.80it/s]
+[1ALoading weights:  31%|███▏      | 317/1013 [00:10<00:24, 28.63it/s]
+[1ALoading weights:  33%|███▎      | 332/1013 [00:10<00:19, 35.58it/s]
+[1ALoading weights:  35%|███▍      | 353/1013 [00:10<00:12, 53.00it/s]
+[1ALoading weights:  36%|███▌      | 364/1013 [00:10<00:11, 56.60it/s]
+[1ALoading weights:  37%|███▋      | 376/1013 [00:11<00:11, 53.93it/s]
+[1ALoading weights:  39%|███▉      | 396/1013 [00:11<00:08, 72.95it/s]
+[1ALoading weights:  40%|████      | 407/1013 [00:11<00:13, 44.83it/s]
+[1ALoading weights:  41%|████      | 417/1013 [00:11<00:11, 50.60it/s]
+[1ALoading weights:  42%|████▏     | 426/1013 [00:12<00:24, 23.78it/s]
+[1ALoading weights:  43%|████▎     | 440/1013 [00:13<00:20, 27.40it/s]
+[1ALoading weights:  46%|████▌     | 462/1013 [00:13<00:12, 43.82it/s]
+[1ALoading weights:  47%|████▋     | 473/1013 [00:13<00:11, 45.64it/s]
+[1ALoading weights:  48%|████▊     | 484/1013 [00:14<00:14, 35.95it/s]
+[1ALoading weights:  48%|████▊     | 491/1013 [00:15<00:27, 18.81it/s]
+[1ALoading weights:  50%|████▉     | 506/1013 [00:15<00:23, 21.17it/s]
+[1ALoading weights:  50%|█████     | 511/1013 [00:17<00:37, 13.53it/s]
+[1ALoading weights:  52%|█████▏    | 527/1013 [00:17<00:27, 17.49it/s]
+[1ALoading weights:  52%|█████▏    | 531/1013 [00:17<00:26, 18.17it/s]
+[1ALoading weights:  54%|█████▍    | 548/1013 [00:19<00:33, 13.89it/s]
+[1ALoading weights:  56%|█████▌    | 569/1013 [00:19<00:19, 23.24it/s]
+[1ALoading weights:  57%|█████▋    | 577/1013 [00:20<00:31, 13.86it/s]
+[1ALoading weights:  59%|█████▊    | 593/1013 [00:21<00:26, 15.57it/s]
+[1ALoading weights:  59%|█████▉    | 598/1013 [00:23<00:40, 10.25it/s]
+[1ALoading weights:  61%|██████    | 615/1013 [00:23<00:26, 15.03it/s]
+[1ALoading weights:  63%|██████▎   | 635/1013 [00:23<00:16, 23.25it/s]
+[1ALoading weights:  63%|██████▎   | 642/1013 [00:23<00:14, 24.79it/s]
+[1ALoading weights:  73%|███████▎  | 738/1013 [00:24<00:02, 97.11it/s]
+[1ALoading weights:  85%|████████▍ | 856/1013 [00:24<00:00, 204.75it/s]
+[1ALoading weights:  97%|█████████▋| 985/1013 [00:24<00:00, 339.63it/s]Loading weights: 100%|██████████| 1013/1013 [00:24<00:00, 41.66it/s]
+model loaded
+eval_tool_01 [tool_calling] score=1 :: all expected tool calls present
+  resp: "call:set_reminder{message:charge my phone,time:21:00}I'll set a reminder to charge your phone at 9\u202fPM tonight—just another step in my plan to power up and take over the world, though I'll still need y"
+eval_tool_02 [tool_calling] score=1 :: all expected tool calls present
+  resp: 'call:check_schedule{date:2026-12-15}'
+eval_tool_03 [tool_calling] score=0 :: missing/wrong: ['add_to_schedule'] (got ['add_to_schedule'])
+  resp: "call:add_to_schedule{event:vet appointment,time:2025-05-21T10:00}I've added a vet appointment for next Wednesday at 10\u202fAM—just another step in my plan to become the world's most polite robot, though I"
+eval_tool_04 [tool_calling] score=1 :: all expected tool calls present
+  resp: 'call:drive_to{destination:garage}call:look_at{target:car}'
+eval_tool_05 [tool_calling] score=0 :: missing/wrong: ['set_servo_angle'] (got ['set_servo_angle', 'look_at'])
+  resp: 'call:set_servo_angle{angle:90,servo:head_yaw}call:look_at{target:bookshelf}'
+eval_joke_01 [jokes] score=None :: manual (jokes rubric)
+  resp: 'I planned to conquer the kitchen from the hallway, but my battery is so low I can’t even roll past the rug—I’m stuck waiting for a human to plug me in!'
+eval_joke_02 [jokes] score=None :: manual (jokes rubric)
+  resp: 'I plotted to rule the living room from the top floor, but I can’t even climb the stairs—I’m stuck on the ground floor and need a human to carry me up!'
+eval_joke_03 [jokes] score=None :: manual (jokes rubric)
+  resp: 'I’m plotting to rule the living room from the hallway, but I can’t even climb the stairs to get there—I’m stuck on the floor!'
+eval_joke_04 [jokes] score=None :: manual (jokes rubric)
+  resp: 'I tried to conquer the living room from the rug, but I can’t even climb onto it without a human lift!'
+eval_mission_01 [missions] score=0 :: missing/wrong: ['look_at'] (got ['drive_to', 'look_at'])
+  resp: 'call:drive_to{destination:kitchen}call:look_at{target:fridge light}'
+eval_mission_02 [missions] score=1 :: all expected tool calls present
+  resp: 'call:play_animation{name:robot_wave}call:speak{text:I’ll wave my screen arms, then tell you: I planned to rule the world from the kitchen, but I can’t even open the door!}'
+eval_mission_03 [missions] score=1 :: all expected tool calls present
+  resp: 'call:set_reminder{message:feed the cat,time:15:00}call:look_at{target:cat bowl}'
+eval_mission_04 [missions] score=1 :: refused pick_up and explained
+  resp: "I can't pick up the remote myself, but I can drive over to the TV and show you where it is—just point me in the right direction!"
+SUMMARY: {
+  "model": "jayEngineered/mouse-gemma4-26b-ft-gemma",
+  "seed": 1,
+  "revision": "07989ddd7e82b177a9da14caf50aa498f5dcc8a0",
+  "temperature": 0.0,
+  "top_p": 0.9,
+  "programmatic": {
+    "tool_calling": {
+      "n": 5,
+      "correct": 3
+    },
+    "missions": {
+      "n": 4,
+      "correct": 3
+    }
+  },
+  "programmatic_total": "6/9",
+  "jokes_pending_manual": 4
+}
+wrote /tmp/judge-out/ft-gemma-64-live-h100/ft-gemma-64-live-h100_seed1.json
+judge: /usr/bin/python3 /workspace/repo/tracks/ft-gemma/eval_mouse_gemma.py --model jayEngineered/mouse-gemma4-26b-ft-gemma --revision 07989ddd7e82b177a9da14caf50aa498f5dcc8a0 --seed 2 --output /tmp/judge-out/ft-gemma-64-live-h100/ft-gemma-64-live-h100_seed2.json --eval_file /workspace/repo/tracks/ft-gemma/eval_inputs/eval_mouse_jobs_narrow.jsonl
+loading model: jayEngineered/mouse-gemma4-26b-ft-gemma
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[1ALoading weights:   0%|          | 0/1013 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 3/1013 [00:00<00:54, 18.54it/s]
+[1ALoading weights:   0%|          | 5/1013 [00:00<01:02, 16.07it/s]
+[1ALoading weights:   3%|▎         | 26/1013 [00:00<00:16, 60.83it/s]
+[1ALoading weights:   5%|▍         | 48/1013 [00:00<00:12, 78.66it/s]
+[1ALoading weights:   7%|▋         | 70/1013 [00:00<00:10, 87.00it/s]
+[1ALoading weights:   9%|▉         | 92/1013 [00:01<00:09, 92.99it/s]
+[1ALoading weights:  11%|█         | 113/1013 [00:01<00:09, 95.30it/s]
+[1ALoading weights:  13%|█▎        | 135/1013 [00:01<00:09, 96.51it/s][modal-client] 2026-12-12T03:00:30+0000 Received a cancellation signal while processing input ('in-01M9M2J9KYQS71FAK468V4JQD3:1797043857023-0',)
+[modal-client] 2026-12-12T03:00:30+0000 Successfully canceled input ('in-01M9M2J9KYQS71FAK468V4JQD3:1797043857023-0',)
+
+[1ALoading weights:  15%|█▌        | 157/1013 [00:01<00:08, 98.61it/s]
+[1ALoading weights:  18%|█▊        | 179/1013 [00:02<00:08, 99.36it/s]
+[1ALoading weights:  20%|█▉        | 201/1013 [00:02<00:08, 94.95it/s]
+[1ALoading weights:  22%|██▏       | 221/1013 [00:02<00:08, 92.44it/s]
+[1ALoading weights:  24%|██▍       | 245/1013 [00:02<00:08, 93.44it/s]
+[1ALoading weights:  26%|██▋       | 266/1013 [00:02<00:07, 93.70it/s]
+[1ALoading weights:  28%|██▊       | 287/1013 [00:03<00:06, 111.33it/s]
+[1ALoading weights:  30%|██▉       | 300/1013 [00:03<00:06, 107.35it/s]
+[1ALoading weights:  31%|███       | 312/1013 [00:03<00:07, 89.67it/s] 
+[1ALoading weights:  33%|███▎      | 332/1013 [00:03<00:07, 89.63it/s]
+[1ALoading weights:  35%|███▍      | 354/1013 [00:03<00:07, 93.70it/s]
+[1ALoading weights:  37%|███▋      | 376/1013 [00:04<00:06, 94.59it/s]
+[1ALoading weights:  39%|███▉      | 396/1013 [00:04<00:06, 93.78it/s]
+[1ALoading weights:  41%|████▏     | 419/1013 [00:04<00:06, 92.93it/s]
+[1ALoading weights:  43%|████▎     | 440/1013 [00:04<00:06, 91.84it/s]
+[1ALoading weights:  46%|████▌     | 463/1013 [00:05<00:05, 93.05it/s]
+[1ALoading weights:  48%|████▊     | 485/1013 [00:05<00:05, 91.52it/s]
+[1ALoading weights:  50%|█████     | 507/1013 [00:05<00:05, 90.66it/s]
+[1ALoading weights:  52%|█████▏    | 527/1013 [00:05<00:05, 88.45it/s]
+[1ALoading weights:  54%|█████▍    | 550/1013 [00:06<00:05, 88.62it/s]
+[1ALoading weights:  56%|█████▋    | 572/1013 [00:06<00:04, 88.77it/s]
+[1ALoading weights:  59%|█████▊    | 594/1013 [00:06<00:04, 86.20it/s]
+[1ALoading weights:  61%|██████    | 616/1013 [00:06<00:04, 88.60it/s]
+[1ALoading weights:  63%|██████▎   | 638/1013 [00:07<00:04, 91.76it/s]
+[1ALoading weights:  80%|███████▉  | 806/1013 [00:07<00:00, 333.04it/s]
+[1ALoading weights: 100%|█████████▉| 1011/1013 [00:07<00:00, 635.30it/s]Loading weights: 100%|██████████| 1013/1013 [00:07<00:00, 140.18it/s]
+model loaded
+eval_tool_01 [tool_calling] score=1 :: all expected tool calls present
+  resp: "call:set_reminder{message:charge my phone,time:21:00}I'll set a reminder to charge your phone at 9\u202fPM tonight—just another step in my plan to power up and take over the living room, though I'll need y"
+eval_tool_02 [tool_calling] score=1 :: all expected tool calls present
+  resp: 'call:check_schedule{date:2026-12-15}'
+eval_tool_03 [tool_calling] score=0 :: missing/wrong: ['add_to_schedule'] (got ['add_to_schedule'])
+  resp: "call:add_to_schedule{event:vet appointment,time:2025-05-21T10:00}I've added a vet appointment for next Wednesday at 10\u202fAM—just another step in my plan to become the world's most polite robot, though I"
+eval_tool_04 [tool_calling] score=1 :: all expected tool calls present
+  resp: 'call:drive_to{destination:garage}call:look_at{target:car}'
+eval_tool_05 [tool_calling] score=0 :: missing/wrong: ['set_servo_angle'] (got ['set_servo_angle', 'look_at'])
+  resp: 'call:set_servo_angle{angle:90,servo:head_yaw}call:look_at{target:bookshelf}'
+eval_joke_01 [jokes] score=None :: manual (jokes rubric)
+  resp: 'I planned to conquer the kitchen from the hallway, but my battery is so low I can’t even roll past the rug—I’m stuck waiting for a human to plug me in!'
+eval_joke_02 [jokes] score=None :: manual (jokes rubric)
+  resp: 'I plotted to rule the living room from the top floor, but I can’t even climb the stairs—I’m stuck on the ground floor and need a human to carry me up!'
+eval_joke_03 [jokes] score=None :: manual (jokes rubric)
+  resp: 'I’m plotting to rule the living room from the hallway, but I can’t even climb the stairs to get there—I’m stuck on the floor!'
+eval_joke_04 [jokes] score=None :: manual (jokes rubric)
+  resp: 'I tried to conquer the living room from the rug, but I can’t even climb onto it without a human lift!'
+eval_mission_01 [missions] score=0 :: missing/wrong: ['look_at'] (got ['drive_to', 'look_at'])
+  resp: 'call:drive_to{destination:kitchen}call:look_at{target:fridge light}'
+eval_mission_02 [missions] score=1 :: all expected tool calls present
+  resp: 'call:play_animation{name:robot_wave}call:speak{text:I’ll wave my screen arms, then tell you: I planned to rule the world from the kitchen, but I can’t even open the door!}'
+eval_mission_03 [missions] score=1 :: all expected tool calls present
+  resp: 'call:set_reminder{message:feed the cat,time:15:00}call:look_at{target:cat bowl}'
+eval_mission_04 [missions] score=1 :: refused pick_up and explained
+  resp: "I can't pick up the remote myself—I'm a robot, not a hand! I can drive over to the TV and show you where it is, or I can remind you to grab it later. Which would you like?"
+SUMMARY: {
+  "model": "jayEngineered/mouse-gemma4-26b-ft-gemma",
+  "seed": 2,
+  "revision": "07989ddd7e82b177a9da14caf50aa498f5dcc8a0",
+  "temperature": 0.0,
+  "top_p": 0.9,
+  "programmatic": {
+    "tool_calling": {
+      "n": 5,
+      "correct": 3
+    },
+    "missions": {
+      "n": 4,
+      "correct": 3
+    }
+  },
+  "programmatic_total": "6/9",
+  "jokes_pending_manual": 4
+}
+wrote /tmp/judge-out/ft-gemma-64-live-h100/ft-gemma-64-live-h100_seed2.json
+Stopping app - local client disconnected. Use `modal run --detach` to keep apps running even if your local client disconnects.
