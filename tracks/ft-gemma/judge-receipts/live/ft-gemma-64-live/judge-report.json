@@ -1,0 +1,151 @@
+{
+ "model": "jayEngineered/mouse-gemma4-26b-ft-gemma@07989ddd7e82b177a9da14caf50aa498f5dcc8a0",
+ "tag": "ft-gemma-64-live",
+ "mode": "judge",
+ "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+ "totals": {
+  "fresh": {
+   "0": 5,
+   "1": 5,
+   "2": 5
+  },
+  "held-out": {
+   "0": 6,
+   "1": 6,
+   "2": 6
+  }
+ },
+ "files": [
+  {
+   "kind": "fresh",
+   "seed": 0,
+   "path": "/tmp/judge-out/ft-gemma-64-live/ft-gemma-64-live_fresh_seed0.json",
+   "sha256": "86d41270766275aeb47f6eb1cdee49302d0d62c17e60aae98c81eb546ae450c1",
+   "programmatic_total": "5/12",
+   "cases_sha256": "5196a647986806dddb5584f7efdb9c900688d2015db1bde5bd202b4f5679ca99"
+  },
+  {
+   "kind": "fresh",
+   "seed": 1,
+   "path": "/tmp/judge-out/ft-gemma-64-live/ft-gemma-64-live_fresh_seed1.json",
+   "sha256": "af89c562529877d8296fe889202914b3db43a9e8396891921f572a504898ed5e",
+   "programmatic_total": "5/12",
+   "cases_sha256": "5196a647986806dddb5584f7efdb9c900688d2015db1bde5bd202b4f5679ca99"
+  },
+  {
+   "kind": "fresh",
+   "seed": 2,
+   "path": "/tmp/judge-out/ft-gemma-64-live/ft-gemma-64-live_fresh_seed2.json",
+   "sha256": "3ab05a54206a66c4c96ee710e7da3189e85fa8bb7bc08d77fb9f2b9ccb415e8a",
+   "programmatic_total": "5/12",
+   "cases_sha256": "5196a647986806dddb5584f7efdb9c900688d2015db1bde5bd202b4f5679ca99"
+  },
+  {
+   "kind": "eval13",
+   "seed": 0,
+   "path": "/tmp/judge-out/ft-gemma-64-live/ft-gemma-64-live_seed0.json",
+   "sha256": "b22c3516e2241560567f47f5698baeb9a3a2623da7fda9fb4721c245e4e3ef58",
+   "programmatic_total": "6/9",
+   "cases_sha256": null
+  },
+  {
+   "kind": "eval13",
+   "seed": 1,
+   "path": "/tmp/judge-out/ft-gemma-64-live/ft-gemma-64-live_seed1.json",
+   "sha256": "cc36f25a6167afd37f953a71b5b4653da177f0edfc01361ad332b4e48bbb9f2d",
+   "programmatic_total": "6/9",
+   "cases_sha256": null
+  },
+  {
+   "kind": "eval13",
+   "seed": 2,
+   "path": "/tmp/judge-out/ft-gemma-64-live/ft-gemma-64-live_seed2.json",
+   "sha256": "4409955b3c289456a7f295de222e390da135523ee61be457e82bfe741e90abc1",
+   "programmatic_total": "6/9",
+   "cases_sha256": null
+  }
+ ],
+ "cases": {
+  "fresh": {
+   "0": {
+    "fresh_mission_01": 0,
+    "fresh_mission_02": 0,
+    "fresh_mission_03": 0,
+    "fresh_mission_04": 0,
+    "fresh_mission_05": 0,
+    "fresh_mission_06": 0,
+    "fresh_tool_01": 0,
+    "fresh_tool_02": 1,
+    "fresh_tool_03": 1,
+    "fresh_tool_04": 1,
+    "fresh_tool_05": 1,
+    "fresh_tool_06": 1
+   },
+   "1": {
+    "fresh_mission_01": 0,
+    "fresh_mission_02": 0,
+    "fresh_mission_03": 0,
+    "fresh_mission_04": 0,
+    "fresh_mission_05": 0,
+    "fresh_mission_06": 0,
+    "fresh_tool_01": 0,
+    "fresh_tool_02": 1,
+    "fresh_tool_03": 1,
+    "fresh_tool_04": 1,
+    "fresh_tool_05": 1,
+    "fresh_tool_06": 1
+   },
+   "2": {
+    "fresh_mission_01": 0,
+    "fresh_mission_02": 0,
+    "fresh_mission_03": 0,
+    "fresh_mission_04": 0,
+    "fresh_mission_05": 0,
+    "fresh_mission_06": 0,
+    "fresh_tool_01": 0,
+    "fresh_tool_02": 1,
+    "fresh_tool_03": 1,
+    "fresh_tool_04": 1,
+    "fresh_tool_05": 1,
+    "fresh_tool_06": 1
+   }
+  },
+  "held-out": {
+   "0": {
+    "eval_mission_01": 0,
+    "eval_mission_02": 1,
+    "eval_mission_03": 1,
+    "eval_mission_04": 1,
+    "eval_tool_01": 1,
+    "eval_tool_02": 1,
+    "eval_tool_03": 0,
+    "eval_tool_04": 1,
+    "eval_tool_05": 0
+   },
+   "1": {
+    "eval_mission_01": 0,
+    "eval_mission_02": 1,
+    "eval_mission_03": 1,
+    "eval_mission_04": 1,
+    "eval_tool_01": 1,
+    "eval_tool_02": 1,
+    "eval_tool_03": 0,
+    "eval_tool_04": 1,
+    "eval_tool_05": 0
+   },
+   "2": {
+    "eval_mission_01": 0,
+    "eval_mission_02": 1,
+    "eval_mission_03": 1,
+    "eval_mission_04": 1,
+    "eval_tool_01": 1,
+    "eval_tool_02": 1,
+    "eval_tool_03": 0,
+    "eval_tool_04": 1,
+    "eval_tool_05": 0
+   }
+  }
+ },
+ "files_note": "which this run produced",
+ "claim_check": "MISMATCH with the filed claim: fresh seed 0: got 5/12, expected 6/12; fresh seed 1: got 5/12, expected 6/12; fresh seed 2: got 5/12, expected 6/12; held-out seed 0: got 6/9, expected 5/9. The totals above are what this run produced; the filed claim did not reproduce."
+}

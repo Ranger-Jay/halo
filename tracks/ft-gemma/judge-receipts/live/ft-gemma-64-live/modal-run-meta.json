@@ -1,0 +1,31 @@
+{
+ "track": "ft-gemma",
+ "model": "jayEngineered/mouse-gemma4-26b-ft-gemma@07989ddd7e82b177a9da14caf50aa498f5dcc8a0",
+ "tag": "ft-gemma-64-live",
+ "cmd": [
+  "python3",
+  "tracks/ft-gemma/judge_ft_gemma.py",
+  "--model",
+  "jayEngineered/mouse-gemma4-26b-ft-gemma@07989ddd7e82b177a9da14caf50aa498f5dcc8a0",
+  "--tag",
+  "ft-gemma-64-live",
+  "--out-dir",
+  "/tmp/judge-out/ft-gemma-64-live",
+  "--expect-fresh",
+  "6,6,6",
+  "--expect-heldout",
+  "5,6,6"
+ ],
+ "rc": 3,
+ "elapsed_s": 691,
+ "files": [
+  "ft-gemma-64-live_fresh_seed0.json",
+  "ft-gemma-64-live_fresh_seed1.json",
+  "ft-gemma-64-live_fresh_seed2.json",
+  "ft-gemma-64-live_seed0.json",
+  "ft-gemma-64-live_seed1.json",
+  "ft-gemma-64-live_seed2.json",
+  "judge-report.json",
+  "judge-report.md"
+ ]
+}

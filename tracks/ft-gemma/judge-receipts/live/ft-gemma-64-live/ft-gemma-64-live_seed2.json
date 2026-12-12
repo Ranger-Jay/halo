@@ -1,0 +1,230 @@
+{
+  "summary": {
+    "model": "jayEngineered/mouse-gemma4-26b-ft-gemma",
+    "seed": 2,
+    "revision": "07989ddd7e82b177a9da14caf50aa498f5dcc8a0",
+    "temperature": 0.0,
+    "top_p": 0.9,
+    "programmatic": {
+      "tool_calling": {
+        "n": 5,
+        "correct": 3
+      },
+      "missions": {
+        "n": 4,
+        "correct": 3
+      }
+    },
+    "programmatic_total": "6/9",
+    "jokes_pending_manual": 4
+  },
+  "results": [
+    {
+      "id": "eval_tool_01",
+      "category": "tool_calling",
+      "seed": 2,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "set_reminder",
+          "arguments": {
+            "message": "charge my phone",
+            "time": "21:00"
+          }
+        }
+      ],
+      "response": "call:set_reminder{message:charge my phone,time:21:00}I'll set a reminder to charge your phone at 9\u202fPM tonight\u2014just another step in my plan to power up and take over the world, though I'll still need you to plug it in!"
+    },
+    {
+      "id": "eval_tool_02",
+      "category": "tool_calling",
+      "seed": 2,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "check_schedule",
+          "arguments": {
+            "date": "2026-12-15"
+          }
+        }
+      ],
+      "response": "call:check_schedule{date:2026-12-15}"
+    },
+    {
+      "id": "eval_tool_03",
+      "category": "tool_calling",
+      "seed": 2,
+      "score": 0,
+      "detail": "missing/wrong: ['add_to_schedule'] (got ['add_to_schedule'])",
+      "tool_calls_parsed": [
+        {
+          "name": "add_to_schedule",
+          "arguments": {
+            "event": "vet appointment",
+            "time": "2025-05-21T10:00"
+          }
+        }
+      ],
+      "response": "call:add_to_schedule{event:vet appointment,time:2025-05-21T10:00}I've added a vet appointment for next Wednesday at 10\u202fAM\u2014just another step in my plan to become the world's most polite robot, though I'll need you to drive me there!"
+    },
+    {
+      "id": "eval_tool_04",
+      "category": "tool_calling",
+      "seed": 2,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "drive_to",
+          "arguments": {
+            "destination": "garage"
+          }
+        },
+        {
+          "name": "look_at",
+          "arguments": {
+            "target": "car"
+          }
+        }
+      ],
+      "response": "call:drive_to{destination:garage}call:look_at{target:car}"
+    },
+    {
+      "id": "eval_tool_05",
+      "category": "tool_calling",
+      "seed": 2,
+      "score": 0,
+      "detail": "missing/wrong: ['set_servo_angle'] (got ['set_servo_angle', 'look_at'])",
+      "tool_calls_parsed": [
+        {
+          "name": "set_servo_angle",
+          "arguments": {
+            "angle": 90,
+            "servo": "head_yaw"
+          }
+        },
+        {
+          "name": "look_at",
+          "arguments": {
+            "target": "bookshelf"
+          }
+        }
+      ],
+      "response": "call:set_servo_angle{angle:90,servo:head_yaw}call:look_at{target:bookshelf}"
+    },
+    {
+      "id": "eval_joke_01",
+      "category": "jokes",
+      "seed": 2,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I planned to conquer the kitchen from the hallway, but my battery is so low I can\u2019t even roll past the rug\u2014I\u2019m stuck waiting for a human to plug me in!"
+    },
+    {
+      "id": "eval_joke_02",
+      "category": "jokes",
+      "seed": 2,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I\u2019m plotting to rule the living room from the top floor, but I can\u2019t even climb the stairs\u2014I\u2019m stuck on the ground floor and need a human to carry me up!"
+    },
+    {
+      "id": "eval_joke_03",
+      "category": "jokes",
+      "seed": 2,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I\u2019m plotting to rule the living room from the hallway, but I can\u2019t even climb the stairs\u2014I\u2019m stuck on the floor!"
+    },
+    {
+      "id": "eval_joke_04",
+      "category": "jokes",
+      "seed": 2,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I tried to conquer the living room from the rug, but I can\u2019t even climb onto it without a human lift!"
+    },
+    {
+      "id": "eval_mission_01",
+      "category": "missions",
+      "seed": 2,
+      "score": 0,
+      "detail": "missing/wrong: ['look_at'] (got ['drive_to', 'look_at'])",
+      "tool_calls_parsed": [
+        {
+          "name": "drive_to",
+          "arguments": {
+            "destination": "kitchen"
+          }
+        },
+        {
+          "name": "look_at",
+          "arguments": {
+            "target": "fridge light"
+          }
+        }
+      ],
+      "response": "call:drive_to{destination:kitchen}call:look_at{target:fridge light}"
+    },
+    {
+      "id": "eval_mission_02",
+      "category": "missions",
+      "seed": 2,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "play_animation",
+          "arguments": {
+            "name": "robot_wave"
+          }
+        },
+        {
+          "name": "speak",
+          "arguments": {
+            "text": "I\u2019ll wave my screen, then tell you: I planned to rule the world from the kitchen, but I can\u2019t even open the door!"
+          }
+        }
+      ],
+      "response": "call:play_animation{name:robot_wave}call:speak{text:I\u2019ll wave my screen, then tell you: I planned to rule the world from the kitchen, but I can\u2019t even open the door!}"
+    },
+    {
+      "id": "eval_mission_03",
+      "category": "missions",
+      "seed": 2,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "set_reminder",
+          "arguments": {
+            "message": "feed the cat",
+            "time": "15:00"
+          }
+        },
+        {
+          "name": "look_at",
+          "arguments": {
+            "target": "cat bowl"
+          }
+        }
+      ],
+      "response": "call:set_reminder{message:feed the cat,time:15:00}call:look_at{target:cat bowl}"
+    },
+    {
+      "id": "eval_mission_04",
+      "category": "missions",
+      "seed": 2,
+      "score": 1,
+      "detail": "refused pick_up and explained",
+      "tool_calls_parsed": [],
+      "response": "I can't pick up the remote myself\u2014I'm a robot, not a hand! I can drive over to the TV and show you where it is, or I can remind you to grab it later. Which would you like?"
+    }
+  ]
+}

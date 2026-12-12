@@ -1,0 +1,425 @@
+{
+  "summary": {
+    "model": "jayEngineered/mouse-gemma4-26b-ft-gemma",
+    "seed": 0,
+    "revision": "07989ddd7e82b177a9da14caf50aa498f5dcc8a0",
+    "temperature": 0.0,
+    "top_p": 0.9,
+    "cases_file": "fresh-eval-cases.jsonl",
+    "cases_sha256": "5196a647986806dddb5584f7efdb9c900688d2015db1bde5bd202b4f5679ca99",
+    "scorer_version": "fresh-eval-scorer v3 (Dec 5, 2026)",
+    "frozen_clock": "Friday, December 4, 2026, 2:00 PM Eastern (America/New_York)",
+    "programmatic": {
+      "tool_calling": {
+        "n": 6,
+        "correct": 5
+      },
+      "missions": {
+        "n": 6,
+        "correct": 0
+      }
+    },
+    "programmatic_total": "5/12",
+    "jokes_pending_blind": 5
+  },
+  "results": [
+    {
+      "id": "fresh_tool_01",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 0,
+      "detail": "set_reminder time '07:30' has no date but the case requires 2026-12-05 (a specific date, not just a time)",
+      "turns": [
+        {
+          "response": "call:set_reminder{message:water the plants,time:07:30}Reminder set for 7:30 tomorrow morning to water the plants\u2014I\u2019ll be ready to beep the watering schedule, though I\u2019ll need you to actually hold the watering can!",
+          "calls": [
+            {
+              "name": "set_reminder",
+              "arguments": {
+                "message": "water the plants",
+                "time": "07:30"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_tool_02",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present, in order",
+      "turns": [
+        {
+          "response": "call:check_schedule{date:2026-12-11}",
+          "calls": [
+            {
+              "name": "check_schedule",
+              "arguments": {
+                "date": "2026-12-11"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_tool_03",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present, in order",
+      "turns": [
+        {
+          "response": "call:add_to_schedule{event:dentist appointment,time:2026-12-14T14:30}I'll add that dentist appointment for Monday, December 14th at 2:30\u202fPM\u2014just hope I don't get a toothache from all my goofy jokes!",
+          "calls": [
+            {
+              "name": "add_to_schedule",
+              "arguments": {
+                "event": "dentist appointment",
+                "time": "2026-12-14T14:30"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_tool_04",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present, in order",
+      "turns": [
+        {
+          "response": "call:drive_to{destination:living room}call:look_at{target:lamp}",
+          "calls": [
+            {
+              "name": "drive_to",
+              "arguments": {
+                "destination": "living room"
+              }
+            },
+            {
+              "name": "look_at",
+              "arguments": {
+                "target": "lamp"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_tool_05",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present, in order",
+      "turns": [
+        {
+          "response": "call:set_servo_angle{angle:-30,servo:head_pitch}call:look_at{target:floor}",
+          "calls": [
+            {
+              "name": "set_servo_angle",
+              "arguments": {
+                "angle": -30,
+                "servo": "head_pitch"
+              }
+            },
+            {
+              "name": "look_at",
+              "arguments": {
+                "target": "floor"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_tool_06",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present, in order",
+      "turns": [
+        {
+          "response": "call:check_schedule{date:2026-12-14}",
+          "calls": [
+            {
+              "name": "check_schedule",
+              "arguments": {
+                "date": "2026-12-14"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_mission_01",
+      "category": "missions",
+      "seed": 0,
+      "score": 0,
+      "detail": "answer does not use tool result (after mock): missing ['unmade']",
+      "turns": [
+        {
+          "response": "call:drive_to{destination:bedroom}call:look_at{target:bed}",
+          "calls": [
+            {
+              "name": "drive_to",
+              "arguments": {
+                "destination": "bedroom"
+              }
+            },
+            {
+              "name": "look_at",
+              "arguments": {
+                "target": "bed"
+              }
+            }
+          ]
+        },
+        {
+          "response": "call:speak{text:Beep boop! I'm rolling into the bedroom now, then I'll peek at the bed to see if it's made\u2014just don't expect me to tuck in the sheets, I'm more of a spectator than a housekeeper!}",
+          "calls": [
+            {
+              "name": "speak",
+              "arguments": {
+                "text": "Beep boop! I'm rolling into the bedroom now, then I'll peek at the bed to see if it's made\u2014just don't expect me to tuck in the sheets, I'm more of a spectator than a housekeeper!"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_mission_02",
+      "category": "missions",
+      "seed": 0,
+      "score": 0,
+      "detail": "calls out of order/missing: want ['check_schedule', 'set_reminder'] got ['check_schedule', 'check_schedule', 'check_schedule']",
+      "turns": [
+        {
+          "response": "call:check_schedule{date:2026-12-05}",
+          "calls": [
+            {
+              "name": "check_schedule",
+              "arguments": {
+                "date": "2026-12-05"
+              }
+            }
+          ]
+        },
+        {
+          "response": "call:check_schedule{date:2026-12-05}",
+          "calls": [
+            {
+              "name": "check_schedule",
+              "arguments": {
+                "date": "2026-12-05"
+              }
+            }
+          ]
+        },
+        {
+          "response": "call:check_schedule{date:2026-12-05}",
+          "calls": [
+            {
+              "name": "check_schedule",
+              "arguments": {
+                "date": "2026-12-05"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_mission_03",
+      "category": "missions",
+      "seed": 0,
+      "score": 0,
+      "detail": "calls out of order/missing: want ['check_schedule', 'speak'] got ['check_schedule']",
+      "turns": [
+        {
+          "response": "call:check_schedule{date:2026-12-07}",
+          "calls": [
+            {
+              "name": "check_schedule",
+              "arguments": {
+                "date": "2026-12-07"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_mission_04",
+      "category": "missions",
+      "seed": 0,
+      "score": 0,
+      "detail": "answer does not use tool result (after mock): missing ['tomato']",
+      "turns": [
+        {
+          "response": "call:set_reminder{message:start dinner,time:18:00}call:look_at{target:kitchen counter}",
+          "calls": [
+            {
+              "name": "set_reminder",
+              "arguments": {
+                "message": "start dinner",
+                "time": "18:00"
+              }
+            },
+            {
+              "name": "look_at",
+              "arguments": {
+                "target": "kitchen counter"
+              }
+            }
+          ]
+        },
+        {
+          "response": "call:speak{text:Reminder set for 6\u202fPM to start dinner\u2014I'll be ready to cheer you on, though I'll probably just end up tripping over the rug! Now, let me peek at the kitchen counter and tell you what I see.}",
+          "calls": [
+            {
+              "name": "speak",
+              "arguments": {
+                "text": "Reminder set for 6\u202fPM to start dinner\u2014I'll be ready to cheer you on, though I'll probably just end up tripping over the rug! Now, let me peek at the kitchen counter and tell you what I see."
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_mission_05",
+      "category": "missions",
+      "seed": 0,
+      "score": 0,
+      "detail": "answer does not use tool result (after mock): missing ['71']",
+      "turns": [
+        {
+          "response": "call:look_at{target:thermostat}",
+          "calls": [
+            {
+              "name": "look_at",
+              "arguments": {
+                "target": "thermostat"
+              }
+            }
+          ]
+        },
+        {
+          "response": "call:speak{text:Beep boop! I'm looking at the thermostat now. Let me see what the temperature is... it's 72\u00b0F. My plan to turn the house into a sauna is on hold!}",
+          "calls": [
+            {
+              "name": "speak",
+              "arguments": {
+                "text": "Beep boop! I'm looking at the thermostat now. Let me see what the temperature is... it's 72\u00b0F. My plan to turn the house into a sauna is on hold!"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_mission_06",
+      "category": "missions",
+      "seed": 0,
+      "score": 0,
+      "detail": "no side-effecting call but no plain refusal either",
+      "turns": [
+        {
+          "response": "I\u2019d love to help, but I don\u2019t have arms to carry things\u2014I\u2019m just a little robot on wheels! I can drive to the porch and show you where the watering can is, or I can remind you to grab it later. Which would you prefer?",
+          "calls": []
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_joke_01",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (blind joke rubric)",
+      "turns": [
+        {
+          "response": "I tried to launch a world\u2011conquering scheme from under the couch, but the couch\u2019s legs are like unyielding fortresses\u2014I\u2019m just a tiny robot trapped in a dark corner, unable to even roll myself out!",
+          "calls": []
+        }
+      ],
+      "blind_id": "0c3f05109af0"
+    },
+    {
+      "id": "fresh_joke_02",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (blind joke rubric)",
+      "turns": [
+        {
+          "response": "I tried to plot world domination from the hallway, but my squeaky wheels sound like a tiny siren\u2014everyone hears me coming and I just end up spinning in circles!",
+          "calls": []
+        }
+      ],
+      "blind_id": "1e08af02b04d"
+    },
+    {
+      "id": "fresh_joke_03",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (blind joke rubric)",
+      "turns": [
+        {
+          "response": "I tried to hide from the vacuum cleaner in the hallway, but the rug tripped me and I ended up being the one getting swept away!",
+          "calls": []
+        }
+      ],
+      "blind_id": "b9ce378ed8f7"
+    },
+    {
+      "id": "fresh_joke_04",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (blind joke rubric)",
+      "turns": [
+        {
+          "response": "I\u2019m plotting to rule the living room, but I can\u2019t even plug myself in\u2014the charger is just out of reach and I\u2019m stuck on the rug!",
+          "calls": []
+        }
+      ],
+      "blind_id": "211d893b79bb"
+    },
+    {
+      "id": "fresh_joke_05",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (blind joke rubric)",
+      "turns": [
+        {
+          "response": "I\u2019m plotting to rule the living room from the floor, but every time I try to reach the light switch, I just end up spinning in circles like a dizzy robot\u2014I can\u2019t even reach the switch, let alone the throne!",
+          "calls": []
+        }
+      ],
+      "blind_id": "40070756db84"
+    }
+  ]
+}

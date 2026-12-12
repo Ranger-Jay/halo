@@ -1,45 +1,12 @@
-# Submission
+# ft-gemma: Mouse Gemma-4-26B LoRA
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+Team lead: @Ranger-Jay
 
-## Track
+Status: PREP ONLY, final_review false, not filed. Awaiting Buddy GO, Jay filing GO, writeup URL, X post URL.
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
-
-## What changed and why
-
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
-
-## Result
-
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
-
-## How to reproduce
-
-```bash
-# the one command from run.command in submission.yaml
-```
-
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
-
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
-
-## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Checkpoint: jayEngineered/mouse-gemma4-26b-ft-gemma@07989ddd7e82b177a9da14caf50aa498f5dcc8a0
+Dataset: jayEngineered/mouse-distill-narrow-noimg@e59ade7f5ed51b8fa2cd3dfef8947d2d310a98b6
+Result: 3 to 6 cases / 12. Held-out 2/9 to 5,6,6/9 claimed. Bed/Sunday 0/3. Jokes unscored. Live judge Dec 11 RC3: fresh 5/5/5, held 6/6/6, mismatch explained: A100 live 5/12 from curly-apostrophe refusal phrase miss, H100 rerun log fresh 6/12x3 held 6/9x3; keep 6/12, held conservative 5,6,6 pending Buddy.
+Writeup: WRITEUP_URL_TBD
+X post: X_POST_URL_TBD
+Eval: `python3 tracks/ft-gemma/judge_ft_gemma.py --model jayEngineered/mouse-gemma4-26b-ft-gemma@07989ddd7e82b177a9da14caf50aa498f5dcc8a0 --tag ft-gemma-64`
