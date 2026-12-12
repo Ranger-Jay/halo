@@ -10,3 +10,17 @@ Result: 2 to 4 cases / 9. Fresh tied 6/12 to 6/12, no net fresh lift. Adapter on
 Writeup: WRITEUP_URL_TBD
 X post: X_POST_URL_TBD
 Eval: `python3 tracks/ft-inkling/judge_ft_inkling.py --model jayEngineered/mouse-inkling2-mini-boons-lora@a328228a7af65c3bc10754783fde170782190edb --tag ft-inkling-adapter`
+
+## Platforms used
+
+Modal (training and evaluation on credits), OpenRouter (dataset row generation with openai/gpt-oss-120b), Hugging Face (public pinned models and datasets), Lovable (writeup hosting). Credits only, $0 billed.
+
+## Reproduce it
+
+From a clean checkout of this branch on a GPU host with the public Halo image, no Modal and no private volume. Model and dataset revisions above pin every artifact. Greedy decoding, temperature 0, seeds 0, 1, 2, frozen clock Dec 4 2026 2:00 PM Eastern, scorer v3. Seed repeats are not independent examples.
+
+Eval: `python3 tracks/ft-inkling/judge_ft_inkling.py --model jayEngineered/mouse-inkling2-mini-boons-lora@a328228a7af65c3bc10754783fde170782190edb --tag ft-inkling-adapter`
+
+Hardware note: bf16 greedy decoding can flip near-tie cases across GPU architectures. Live Dec 11 receipts and any mismatch analysis are in `tracks/ft-inkling/judge-receipts/` on this branch. Judge on the hardware named in the manifest (`run.hardware`) to reproduce the claimed numbers.
+
+Writeup and X post URLs are filled in after the writeup is live and the X post is posted, before any final_review flip.
