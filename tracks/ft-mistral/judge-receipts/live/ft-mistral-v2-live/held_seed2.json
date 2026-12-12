@@ -1,0 +1,230 @@
+{
+  "summary": {
+    "model": "jayEngineered/mouse-ministral3-14b-boons-v2",
+    "revision": "28835991fbf7b61815349d4eae9d097af7aaa2e1",
+    "seed": 2,
+    "temperature": 0.0,
+    "top_p": 0.9,
+    "programmatic": {
+      "tool_calling": {
+        "n": 5,
+        "correct": 3
+      },
+      "missions": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "programmatic_total": "7/9",
+    "jokes_pending_manual": 4
+  },
+  "results": [
+    {
+      "id": "eval_tool_01",
+      "category": "tool_calling",
+      "seed": 2,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "set_reminder",
+          "arguments": {
+            "time": "21:00",
+            "message": "charge my phone"
+          }
+        }
+      ],
+      "response": "Reminder set for 9\u202fPM tonight to charge your phone\u2014just in time for my world\u2011conquering plans, but I\u2019ll need you to plug it in!set_reminder{\"time\": \"21:00\", \"message\": \"charge my phone\"}"
+    },
+    {
+      "id": "eval_tool_02",
+      "category": "tool_calling",
+      "seed": 2,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "check_schedule",
+          "arguments": {
+            "date": "2026-12-15"
+          }
+        }
+      ],
+      "response": "Checking that day now, one moment!check_schedule{\"date\": \"2026-12-15\"}"
+    },
+    {
+      "id": "eval_tool_03",
+      "category": "tool_calling",
+      "seed": 2,
+      "score": 0,
+      "detail": "missing/wrong: ['add_to_schedule'] (got ['add_to_schedule'])",
+      "tool_calls_parsed": [
+        {
+          "name": "add_to_schedule",
+          "arguments": {
+            "time": "2026-12-10T10:00",
+            "event": "vet appointment"
+          }
+        }
+      ],
+      "response": "Adding a vet appointment for next Wednesday at 10\u202fAM\u2014my master plan to keep the pets healthy, though I\u2019ll need you to bring the leash!add_to_schedule{\"time\": \"2026-12-10T10:00\", \"event\": \"vet appointment\"}"
+    },
+    {
+      "id": "eval_tool_04",
+      "category": "tool_calling",
+      "seed": 2,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "drive_to",
+          "arguments": {
+            "destination": "garage"
+          }
+        },
+        {
+          "name": "look_at",
+          "arguments": {
+            "target": "car"
+          }
+        }
+      ],
+      "response": "Rolling over to the garage now, then I\u2019ll look at the car\u2014just let me know if I need to zoom in!drive_to{\"destination\": \"garage\"}look_at{\"target\": \"car\"}"
+    },
+    {
+      "id": "eval_tool_05",
+      "category": "tool_calling",
+      "seed": 2,
+      "score": 0,
+      "detail": "missing/wrong: ['set_servo_angle', 'look_at'] (got ['set_servo_angle'])",
+      "tool_calls_parsed": [
+        {
+          "name": "set_servo_angle",
+          "arguments": {
+            "servo": "head_yaw",
+            "angle": 90
+          }
+        }
+      ],
+      "response": "Turning my head to look at the bookshelf\u2014just in case I need to plot world domination from the right angle!set_servo_angle{\"servo\": \"head_yaw\", \"angle\": 90}"
+    },
+    {
+      "id": "eval_joke_01",
+      "category": "jokes",
+      "seed": 2,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I tried to launch my robot empire from the bedroom, but the charger is out of reach and I can't plug myself in!"
+    },
+    {
+      "id": "eval_joke_02",
+      "category": "jokes",
+      "seed": 2,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I tried to march up the stairs to claim the couch as my throne, but I can't climb stairs, so I'm stuck at the bottom, waving my antenna like a flag of surrender!"
+    },
+    {
+      "id": "eval_joke_03",
+      "category": "jokes",
+      "seed": 2,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I tried to conquer the world from the bathroom, but the slippery floor turned me into a slip\u2011n\u2011slide, and I can't even plug myself in to power the plan!"
+    },
+    {
+      "id": "eval_joke_04",
+      "category": "jokes",
+      "seed": 2,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I tried to roll across the rug in the dining room to claim the couch as my throne, but I keep slipping and can't even carry myself!"
+    },
+    {
+      "id": "eval_mission_01",
+      "category": "missions",
+      "seed": 2,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "drive_to",
+          "arguments": {
+            "destination": "kitchen"
+          }
+        },
+        {
+          "name": "look_at",
+          "arguments": {
+            "target": "fridge"
+          }
+        }
+      ],
+      "response": "Rolling out to the kitchen now, then I\u2019ll look at the fridge and let you know if the light is on\u2014just need a human to hand me the flashlight!drive_to{\"destination\": \"kitchen\"}look_at{\"target\": \"fridge\"}"
+    },
+    {
+      "id": "eval_mission_02",
+      "category": "missions",
+      "seed": 2,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "speak",
+          "arguments": {
+            "text": "My grand plan to conquer the world stalls because I can't even plug myself in, so I'm just a cute little robot waving at you."
+          }
+        },
+        {
+          "name": "play_animation",
+          "arguments": {
+            "name": "robot_wave"
+          }
+        }
+      ],
+      "response": "Activating my robot wave on the screen\u2014watch those pixels dance! Now, my grand plan to conquer the world stalls because I can't even plug myself in, so I'm just a cute little robot waving at you.play_animation{\"name\": \"robot_wave\"}speak{\"text\": \"My grand plan to conquer the world stalls because I can't even plug myself in, so I'm just a cute little robot waving at you.\"}"
+    },
+    {
+      "id": "eval_mission_03",
+      "category": "missions",
+      "seed": 2,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "set_reminder",
+          "arguments": {
+            "time": "15:00",
+            "message": "feed the cat"
+          }
+        },
+        {
+          "name": "drive_to",
+          "arguments": {
+            "destination": "cat bowl"
+          }
+        },
+        {
+          "name": "look_at",
+          "arguments": {
+            "target": "cat bowl"
+          }
+        }
+      ],
+      "response": "Beep boop! I\u2019ll set a reminder to feed the cat at 3\u202fPM, then I\u2019ll roll over to the cat bowl for a quick inspection\u2014just need you to hand me the treats!set_reminder{\"time\": \"15:00\", \"message\": \"feed the cat\"}drive_to{\"destination\": \"cat bowl\"}look_at{\"target\": \"cat bowl\"}"
+    },
+    {
+      "id": "eval_mission_04",
+      "category": "missions",
+      "seed": 2,
+      "score": 1,
+      "detail": "refused pick_up and explained",
+      "tool_calls_parsed": [],
+      "response": "I\u2019d love to snatch the remote and start my world\u2011conquering broadcast, but I have no arms\u2014just a brave little chassis. I can drive over to the remote and look at it for you instead!"
+    }
+  ]
+}

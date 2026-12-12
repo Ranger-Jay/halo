@@ -1,0 +1,27 @@
+{
+ "track": "ft-mistral",
+ "model": "jayEngineered/mouse-ministral3-14b-boons-v2@28835991fbf7b61815349d4eae9d097af7aaa2e1",
+ "tag": "ft-mistral-v2-live",
+ "cmd": [
+  "python3",
+  "tracks/ft-mistral/judge_mistral.py",
+  "--model",
+  "jayEngineered/mouse-ministral3-14b-boons-v2@28835991fbf7b61815349d4eae9d097af7aaa2e1",
+  "--seeds",
+  "0",
+  "1",
+  "2",
+  "--out-dir",
+  "/tmp/judge-out/ft-mistral-v2-live"
+ ],
+ "rc": 0,
+ "elapsed_s": 446,
+ "files": [
+  "fresh_seed0.json",
+  "fresh_seed1.json",
+  "fresh_seed2.json",
+  "held_seed0.json",
+  "held_seed1.json",
+  "held_seed2.json"
+ ]
+}

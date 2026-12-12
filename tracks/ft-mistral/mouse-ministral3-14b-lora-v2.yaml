@@ -1,0 +1,81 @@
+# SFT — Ministral 3 14B LoRA on the narrowed Mouse data (Boons only).
+# Adapted from the shipped recipe
+# repo/examples/sft/ministral3/ministral3-14b-ultrachat-lora.yaml
+# (FSDP2, measured 2,808 tok/s/rank, 64.6 GiB reserved on 8x H200).
+# Changes for the Mouse job (per tracks/ft-mistral/ENTRY.md):
+# V2 REWORK (Dec 9): same recipe, dataset is the v2 file (8,258 base rows
+# + 355 supplement rows teaching ISO dates + multi-turn tool use; see
+# build_supplement.py and RESULTS.md "Rework" section).
+# - 1 GPU: per_device_train_batch_size 4, gradient_accumulation_steps 32
+#   (4 x 32 = 128 rows/step -> 68 steps ~= 1 epoch over 8,613 rows).
+# - Dataset: mouse-data/mouse-distill-narrow-mistral-v2.jsonl.
+# - warmup_steps 32 -> 10.
+# - report_to none; max_steps 68; save_steps 68 (68 guarantees exactly
+#   one final checkpoint, checkpoint-68).
+# - Everything else as shipped: LoRA r64/alpha128 on the language-model
+#   projections only, lr 1e-4 cosine, max_length 4096, packing false,
+#   use_liger_kernel false, assistant marker [/INST].
+#
+# Launch (from the Halo checkout root, 1 GPU):
+#   halo launch sft configs/mouse-ministral3-14b-lora.yaml --nproc 1 --report_to=none
+# On Modal via tracks/ft-mistral/train_ft_mistral.py (app halo-mouse-ft-mistral).
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-14B-Instruct-2512-BF16
+use_liger_kernel: false               # Liger has no applier for this class; on, the run only warns
+
+# --- Dataset ---
+# Track-local copy with tool calls in OpenAI wire form (see
+# convert_tool_calls.py): the Mistral template requires
+# tool['function']['name'] and raises on the flat Qwen-style calls in
+# the shared file. Same 8,258 rows, same names/arguments, envelope only.
+dataset: mouse-data/mouse-distill-narrow-mistral-v2.jsonl
+conversation_field: messages
+test_size: 0.01
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+# The language model's projections only. A name list (q_proj, ..., down_proj) also matches Pixtral's attention and
+# feed-forward, 168 more modules, and all-linear adapts the tower and the projector too.
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+num_train_epochs: 1.0
+gradient_accumulation_steps: 32        # 4 x 32 = a 128-conversation effective batch
+max_steps: 68
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+
+# --- Sequence Length & Packing ---
+max_length: 4096
+# Off until a flash isolation row shows packed documents stay apart on ministral3 (issue #225).
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/ft-mistral-ministral3-14b-lora-v2
+eval_strategy: steps
+eval_steps: 500
+save_steps: 68
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+run_name: ft-mistral-ministral3-14b-lora-v2
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+# [/INST] immediately precedes the assistant content, so it is the completions marker; the span ends at </s>.
+# The hub template adds its default system prompt to every conversation without one; Mouse rows all carry one.
+assistant_message_template: "[/INST]"

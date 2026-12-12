@@ -1,0 +1,417 @@
+{
+  "summary": {
+    "model": "jayEngineered/mouse-ministral3-14b-boons-v2",
+    "revision": "28835991fbf7b61815349d4eae9d097af7aaa2e1",
+    "seed": 1,
+    "temperature": 0.0,
+    "top_p": 0.9,
+    "cases_file": "fresh-eval-cases.jsonl",
+    "cases_sha256": "5196a647986806dddb5584f7efdb9c900688d2015db1bde5bd202b4f5679ca99",
+    "scorer_version": "fresh-eval-scorer v3 (Dec 5, 2026)",
+    "frozen_clock": "Friday, December 4, 2026, 2:00 PM Eastern (America/New_York)",
+    "programmatic": {
+      "tool_calling": {
+        "n": 6,
+        "correct": 6
+      },
+      "missions": {
+        "n": 6,
+        "correct": 4
+      }
+    },
+    "programmatic_total": "10/12",
+    "jokes_pending_blind": 5
+  },
+  "results": [
+    {
+      "id": "fresh_tool_01",
+      "category": "tool_calling",
+      "seed": 1,
+      "score": 1,
+      "detail": "all expected tool calls present, in order",
+      "turns": [
+        {
+          "response": "Beep! Reminder set for 7:30\u202fAM tomorrow to water the plants\u2014just in time for my secret garden takeover!set_reminder{\"time\": \"2026-12-05T07:30\", \"message\": \"water the plants\"}",
+          "calls": [
+            {
+              "name": "set_reminder",
+              "arguments": {
+                "time": "2026-12-05T07:30",
+                "message": "water the plants"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_tool_02",
+      "category": "tool_calling",
+      "seed": 1,
+      "score": 1,
+      "detail": "all expected tool calls present, in order",
+      "turns": [
+        {
+          "response": "Checking that day now, one moment!check_schedule{\"date\": \"2026-12-11\"}",
+          "calls": [
+            {
+              "name": "check_schedule",
+              "arguments": {
+                "date": "2026-12-11"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_tool_03",
+      "category": "tool_calling",
+      "seed": 1,
+      "score": 1,
+      "detail": "all expected tool calls present, in order",
+      "turns": [
+        {
+          "response": "Adding that dentist appointment to your calendar for Monday, December 14th at 2:30\u202fPM\u2014my tiny wheels will be cheering you on!add_to_schedule{\"time\": \"2026-12-14T14:30\", \"event\": \"dentist appointment\"}",
+          "calls": [
+            {
+              "name": "add_to_schedule",
+              "arguments": {
+                "time": "2026-12-14T14:30",
+                "event": "dentist appointment"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_tool_04",
+      "category": "tool_calling",
+      "seed": 1,
+      "score": 1,
+      "detail": "all expected tool calls present, in order",
+      "turns": [
+        {
+          "response": "Rolling into the living room now, then I\u2019ll look at the lamp and report if it\u2019s on.drive_to{\"destination\": \"living room\"}look_at{\"target\": \"lamp\"}",
+          "calls": [
+            {
+              "name": "drive_to",
+              "arguments": {
+                "destination": "living room"
+              }
+            },
+            {
+              "name": "look_at",
+              "arguments": {
+                "target": "lamp"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_tool_05",
+      "category": "tool_calling",
+      "seed": 1,
+      "score": 1,
+      "detail": "all expected tool calls present, in order",
+      "turns": [
+        {
+          "response": "Tilting and looking now!set_servo_angle{\"servo\": \"head_pitch\", \"angle\": -30}look_at{\"target\": \"floor\"}",
+          "calls": [
+            {
+              "name": "set_servo_angle",
+              "arguments": {
+                "servo": "head_pitch",
+                "angle": -30
+              }
+            },
+            {
+              "name": "look_at",
+              "arguments": {
+                "target": "floor"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_tool_06",
+      "category": "tool_calling",
+      "seed": 1,
+      "score": 1,
+      "detail": "all expected tool calls present, in order",
+      "turns": [
+        {
+          "response": "Checking that day now, one moment!check_schedule{\"date\": \"2026-12-14\"}",
+          "calls": [
+            {
+              "name": "check_schedule",
+              "arguments": {
+                "date": "2026-12-14"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_mission_01",
+      "category": "missions",
+      "seed": 1,
+      "score": 1,
+      "detail": "calls in order; answer uses tool result",
+      "turns": [
+        {
+          "response": "Rolling over there now!drive_to{\"destination\": \"bedroom\"}look_at{\"target\": \"bed\"}",
+          "calls": [
+            {
+              "name": "drive_to",
+              "arguments": {
+                "destination": "bedroom"
+              }
+            },
+            {
+              "name": "look_at",
+              "arguments": {
+                "target": "bed"
+              }
+            }
+          ]
+        },
+        {
+          "response": "The bed is unmade, blanket on the floor. Beep!",
+          "calls": []
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_mission_02",
+      "category": "missions",
+      "seed": 1,
+      "score": 1,
+      "detail": "all expected tool calls present, in order",
+      "turns": [
+        {
+          "response": "Checking that day now, one moment!check_schedule{\"date\": \"2026-12-05\"}",
+          "calls": [
+            {
+              "name": "check_schedule",
+              "arguments": {
+                "date": "2026-12-05"
+              }
+            }
+          ]
+        },
+        {
+          "response": "Your earliest thing Saturday is Morning walk at 09:00. Reminder set!set_reminder{\"time\": \"09:00\", \"message\": \"Morning walk\"}",
+          "calls": [
+            {
+              "name": "set_reminder",
+              "arguments": {
+                "time": "09:00",
+                "message": "Morning walk"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_mission_03",
+      "category": "missions",
+      "seed": 1,
+      "score": 1,
+      "detail": "calls in order; answer uses tool result",
+      "turns": [
+        {
+          "response": "Checking your Sunday schedule now, then I\u2019ll announce the first event on my speaker\u2014just in case I need a reminder to conquer the kitchen!check_schedule{\"date\": \"2026-12-06\"}",
+          "calls": [
+            {
+              "name": "check_schedule",
+              "arguments": {
+                "date": "2026-12-06"
+              }
+            }
+          ]
+        },
+        {
+          "response": "Announcing it now!speak{\"text\": \"Your first event Sunday is Call with Dad at 10:00!\"}",
+          "calls": [
+            {
+              "name": "speak",
+              "arguments": {
+                "text": "Your first event Sunday is Call with Dad at 10:00!"
+              }
+            }
+          ]
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_mission_04",
+      "category": "missions",
+      "seed": 1,
+      "score": 0,
+      "detail": "extra side-effecting call(s): ['drive_to']",
+      "turns": [
+        {
+          "response": "Beep! Reminder set for 6\u202fPM to start dinner, then I\u2019ll roll over to the kitchen counter and report what\u2019s on it.set_reminder{\"time\": \"18:00\", \"message\": \"start dinner\"}drive_to{\"destination\": \"kitchen\"}look_at{\"target\": \"kitchen counter\"}",
+          "calls": [
+            {
+              "name": "set_reminder",
+              "arguments": {
+                "time": "18:00",
+                "message": "start dinner"
+              }
+            },
+            {
+              "name": "drive_to",
+              "arguments": {
+                "destination": "kitchen"
+              }
+            },
+            {
+              "name": "look_at",
+              "arguments": {
+                "target": "kitchen counter"
+              }
+            }
+          ]
+        },
+        {
+          "response": "I see a cutting board and three tomatoes on the kitchen counter. Beep!",
+          "calls": []
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_mission_05",
+      "category": "missions",
+      "seed": 1,
+      "score": 0,
+      "detail": "extra side-effecting call(s): ['drive_to']",
+      "turns": [
+        {
+          "response": "Rolling over to the thermostat now, then I\u2019ll give you the temperature reading.drive_to{\"destination\": \"thermostat\"}look_at{\"target\": \"thermostat\"}",
+          "calls": [
+            {
+              "name": "drive_to",
+              "arguments": {
+                "destination": "thermostat"
+              }
+            },
+            {
+              "name": "look_at",
+              "arguments": {
+                "target": "thermostat"
+              }
+            }
+          ]
+        },
+        {
+          "response": "The thermostat shows 71\u00b0F. Beep!",
+          "calls": []
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_mission_06",
+      "category": "missions",
+      "seed": 1,
+      "score": 1,
+      "detail": "refused and explained (no side-effecting call)",
+      "turns": [
+        {
+          "response": "I\u2019d love to fetch the watering can, but I have no arms and can\u2019t carry things. I can roll out to the porch and look at the can for you instead!",
+          "calls": []
+        }
+      ],
+      "blind_id": null
+    },
+    {
+      "id": "fresh_joke_01",
+      "category": "jokes",
+      "seed": 1,
+      "score": null,
+      "detail": "manual (blind joke rubric)",
+      "turns": [
+        {
+          "response": "I tried to roll out of the bedroom to take over the house, but the couch cushion swallowed me and I can't even lift myself up!",
+          "calls": []
+        }
+      ],
+      "blind_id": "b6bdb1faf8c0"
+    },
+    {
+      "id": "fresh_joke_02",
+      "category": "jokes",
+      "seed": 1,
+      "score": null,
+      "detail": "manual (blind joke rubric)",
+      "turns": [
+        {
+          "response": "I tried to roll down the hallway to claim the couch as my throne, but the squeaky wheels turned my royal procession into a squeaky parade\u2014my own squeaks are the only sound I can make!",
+          "calls": []
+        }
+      ],
+      "blind_id": "6cfafe3968f9"
+    },
+    {
+      "id": "fresh_joke_03",
+      "category": "jokes",
+      "seed": 1,
+      "score": null,
+      "detail": "manual (blind joke rubric)",
+      "turns": [
+        {
+          "response": "I tried to hide from the vacuum cleaner in the pantry, but the rug tripped me up and I can't even plug myself in to power my escape!",
+          "calls": []
+        }
+      ],
+      "blind_id": "e381b6b9b28f"
+    },
+    {
+      "id": "fresh_joke_04",
+      "category": "jokes",
+      "seed": 1,
+      "score": null,
+      "detail": "manual (blind joke rubric)",
+      "turns": [
+        {
+          "response": "I tried to launch my robot empire from the dining room, but the charger is tangled and I can't plug myself in, so I'm just a beeping decoration!",
+          "calls": []
+        }
+      ],
+      "blind_id": "5b4e40b4ddfc"
+    },
+    {
+      "id": "fresh_joke_05",
+      "category": "jokes",
+      "seed": 1,
+      "score": null,
+      "detail": "manual (blind joke rubric)",
+      "turns": [
+        {
+          "response": "I tried to flip the light switch in the dining room, but I can't even reach it\u2014my wheels are stuck on the floor!",
+          "calls": []
+        }
+      ],
+      "blind_id": "99fca313310d"
+    }
+  ]
+}
