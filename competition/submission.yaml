@@ -46,5 +46,5 @@ writeup: "https://mouse-cosmic-home.lovable.app/ft-writeup"
 artifacts: []
 agents: []
 notes: "Credits only, $0 billed. Team lead: @Ranger-Jay. Update-aware smoke detector flags are triage only, no claim. Platforms and reproduction: see SUBMISSION.md. Writeup URL filled (live). X URL fills after post, before final_review."
-limitations: "Dataset code: tracks/ft-mistral/build_supplement.py (355-row v2 supplement, deterministic template, designed after eval failures, not an untouched benchmark) + configs/build_distill_dataset_narrow.py (8,258 base rows). Strict-Bed 9/12. Held-out 6/9 to 7/9. Jokes unscored. Live judge on pin RC0 matches claim Dec 11. Small eval sets."
+limitations: "Dataset builder code in branch: tracks/ft-mistral/build_supplement.py (355-row v2 supplement, deterministic template, designed after eval failures, not an untouched benchmark) + configs/build_distill_dataset_narrow.py (8,258 base rows). Dataset code: tracks/ft-mistral/build_supplement.py (355-row v2 supplement, deterministic template, designed after eval failures, not an untouched benchmark) + configs/build_distill_dataset_narrow.py (8,258 base rows). Strict-Bed 9/12. Held-out 6/9 to 7/9. Jokes unscored. Live judge on pin RC0 matches claim Dec 11. Small eval sets."
 extra: {model: "mistralai/Ministral-3-14B-Instruct-2512-BF16"}

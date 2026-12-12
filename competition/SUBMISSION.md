@@ -29,3 +29,8 @@ Writeup is live at the URL above. X post URL is filled in after posting, before 
 
 Dataset code: tracks/ft-mistral/build_supplement.py (355-row v2 supplement, deterministic template, designed after eval failures, not an untouched benchmark) + configs/build_distill_dataset_narrow.py (8,258 base rows).
 Writeup: https://mouse-cosmic-home.lovable.app/ft-writeup (verified live). final_review false, not filed.
+
+## V6 evidence/code in branch
+
+Dataset builder code in branch: tracks/ft-mistral/build_supplement.py (355-row v2 supplement, deterministic template, designed after eval failures, not an untouched benchmark) + configs/build_distill_dataset_narrow.py (8,258 base rows).
+final_review false, not filed. X post URL still TBD.
