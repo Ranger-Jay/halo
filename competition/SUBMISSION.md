@@ -10,3 +10,17 @@ Result: 4 to 7 cases / 12. Held-out mean 2.67/9 to 4.00/9. Bed 3/3 to 0/3. Jokes
 Writeup: WRITEUP_URL_TBD
 X post: X_POST_URL_TBD
 Eval: `python3 tracks/ft-meta/judge_ft_meta.py --model jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca --tag ft-meta-merged`
+
+## Platforms used
+
+Modal (training and evaluation on credits), OpenRouter (dataset row generation with openai/gpt-oss-120b), Hugging Face (public pinned models and datasets), Lovable (writeup hosting). Credits only, $0 billed.
+
+## Reproduce it
+
+From a clean checkout of this branch on a GPU host with the public Halo image, no Modal and no private volume. Model and dataset revisions above pin every artifact. Greedy decoding, temperature 0, seeds 0, 1, 2, frozen clock Dec 4 2026 2:00 PM Eastern, scorer v3. Seed repeats are not independent examples.
+
+Eval: `python3 tracks/ft-meta/judge_ft_meta.py --model jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca --tag ft-meta-merged`
+
+Hardware note: bf16 greedy decoding can flip near-tie cases across GPU architectures. Live Dec 11 receipts and any mismatch analysis are in `tracks/ft-meta/judge-receipts/` on this branch. Judge on the hardware named in the manifest (`run.hardware`) to reproduce the claimed numbers.
+
+Writeup and X post URLs are filled in after the writeup is live and the X post is posted, before any final_review flip.
