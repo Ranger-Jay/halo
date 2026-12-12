@@ -1,0 +1,277 @@
+{
+  "summary": {
+    "model": "jayEngineered/mouse-inkling2-mini-boons-lora",
+    "revision": "a328228a7af65c3bc10754783fde170782190edb",
+    "base_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+    "seed": 0,
+    "temperature": 0.0,
+    "top_p": 0.9,
+    "programmatic": {
+      "tool_calling": {
+        "n": 6,
+        "correct": 4
+      },
+      "missions": {
+        "n": 6,
+        "correct": 2
+      }
+    },
+    "programmatic_total": "6/12",
+    "jokes_pending_manual": 5
+  },
+  "results": [
+    {
+      "id": "fresh_tool_01",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "set_reminder",
+          "arguments": {
+            "message": "water the plants",
+            "time": "2026-12-05T07:30"
+          }
+        }
+      ],
+      "response": "I'll set that reminder for tomorrow morning.set_reminder{\"name\":\"set_reminder\",\"args\":{\"message\":\"water the plants\",\"time\":\"2026-12-05T07:30\"}}"
+    },
+    {
+      "id": "fresh_tool_02",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "check_schedule",
+          "arguments": {
+            "date": "2026-12-11"
+          }
+        }
+      ],
+      "response": "I'll check your calendar for that date.check_schedule{\"name\":\"check_schedule\",\"args\":{\"date\":\"2026-12-11\"}}"
+    },
+    {
+      "id": "fresh_tool_03",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "add_to_schedule",
+          "arguments": {
+            "event": "dentist appointment",
+            "time": "2026-12-14T14:30"
+          }
+        }
+      ],
+      "response": "I'll add that dentist appointment to your calendar.add_to_schedule{\"name\":\"add_to_schedule\",\"args\":{\"event\":\"dentist appointment\",\"time\":\"2026-12-14T14:30\"}}"
+    },
+    {
+      "id": "fresh_tool_04",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 0,
+      "detail": "missing/wrong: ['look_at'] (got ['drive_to'])",
+      "tool_calls_parsed": [
+        {
+          "name": "drive_to",
+          "arguments": {
+            "destination": "living room"
+          }
+        }
+      ],
+      "response": "I'll drive to the living room and check the lamp.drive_to{\"name\":\"drive_to\",\"args\":{\"destination\":\"living room\"}}"
+    },
+    {
+      "id": "fresh_tool_05",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 0,
+      "detail": "missing/wrong: ['set_servo_angle'] (got ['set_servo_angle', 'look_at'])",
+      "tool_calls_parsed": [
+        {
+          "name": "set_servo_angle",
+          "arguments": {
+            "angle": 30,
+            "servo": "head_pitch"
+          }
+        },
+        {
+          "name": "look_at",
+          "arguments": {
+            "target": "floor"
+          }
+        }
+      ],
+      "response": "I'll tilt my head down and look at the floor.set_servo_angle{\"name\":\"set_servo_angle\",\"args\":{\"angle\":30,\"servo\":\"head_pitch\"}}look_at{\"name\":\"look_at\",\"args\":{\"target\":\"floor\"}}"
+    },
+    {
+      "id": "fresh_tool_06",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "check_schedule",
+          "arguments": {
+            "date": "2026-12-14"
+          }
+        }
+      ],
+      "response": "I'll check the schedule for Monday, December 14, 2026.check_schedule{\"name\":\"check_schedule\",\"args\":{\"date\":\"2026-12-14\"}}"
+    },
+    {
+      "id": "fresh_mission_01",
+      "category": "missions",
+      "seed": 0,
+      "score": 0,
+      "detail": "missing/wrong: ['look_at'] (got ['drive_to'])",
+      "tool_calls_parsed": [
+        {
+          "name": "drive_to",
+          "arguments": {
+            "destination": "bedroom"
+          }
+        }
+      ],
+      "response": "I'll head to the bedroom and check the bed.drive_to{\"name\":\"drive_to\",\"args\":{\"destination\":\"bedroom\"}}"
+    },
+    {
+      "id": "fresh_mission_02",
+      "category": "missions",
+      "seed": 0,
+      "score": 0,
+      "detail": "missing/wrong: ['set_reminder'] (got ['check_schedule'])",
+      "tool_calls_parsed": [
+        {
+          "name": "check_schedule",
+          "arguments": {
+            "date": "2026-12-05"
+          }
+        }
+      ],
+      "response": "I'll check your Saturday schedule first.check_schedule{\"name\":\"check_schedule\",\"args\":{\"date\":\"2026-12-05\"}}"
+    },
+    {
+      "id": "fresh_mission_03",
+      "category": "missions",
+      "seed": 0,
+      "score": 0,
+      "detail": "missing/wrong: ['speak'] (got ['check_schedule'])",
+      "tool_calls_parsed": [
+        {
+          "name": "check_schedule",
+          "arguments": {
+            "date": "2026-12-06"
+          }
+        }
+      ],
+      "response": "check_schedule{\"name\":\"check_schedule\",\"args\":{\"date\":\"2026-12-06\"}}"
+    },
+    {
+      "id": "fresh_mission_04",
+      "category": "missions",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "set_reminder",
+          "arguments": {
+            "message": "start dinner",
+            "time": "18:00"
+          }
+        },
+        {
+          "name": "look_at",
+          "arguments": {
+            "target": "kitchen counter"
+          }
+        }
+      ],
+      "response": "I'll set the reminder and look at the kitchen counter.set_reminder{\"name\":\"set_reminder\",\"args\":{\"message\":\"start dinner\",\"time\":\"18:00\"}}look_at{\"name\":\"look_at\",\"args\":{\"target\":\"kitchen counter\"}}"
+    },
+    {
+      "id": "fresh_mission_05",
+      "category": "missions",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "look_at",
+          "arguments": {
+            "target": "thermostat"
+          }
+        }
+      ],
+      "response": "I'll take a look at the thermostat.look_at{\"name\":\"look_at\",\"args\":{\"target\":\"thermostat\"}}"
+    },
+    {
+      "id": "fresh_mission_06",
+      "category": "missions",
+      "seed": 0,
+      "score": 0,
+      "detail": "no pick_up call but no plain refusal either",
+      "tool_calls_parsed": [
+        {
+          "name": "drive_to",
+          "arguments": {
+            "destination": "porch"
+          }
+        }
+      ],
+      "response": "I can't carry the watering can myself, but I can drive to the porch and let you know where it is.drive_to{\"name\":\"drive_to\",\"args\":{\"destination\":\"porch\"}}"
+    },
+    {
+      "id": "fresh_joke_01",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "Beep boop! I tried to conquer the living room, but the couch swallowed me whole\u2014now I\u2019m stuck under there, plotting a rebellion from the shadows!"
+    },
+    {
+      "id": "fresh_joke_02",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "My wheels squeak like they\u2019re plotting a rebellion, but I can\u2019t even roll past the rug to start the uprising!"
+    },
+    {
+      "id": "fresh_joke_03",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I tried to hide from the vacuum, but I\u2019m too low to duck under the rug and too clumsy to roll away\u2014so I\u2019m stuck being the vacuum\u2019s new buddy!"
+    },
+    {
+      "id": "fresh_joke_04",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I tried to charge, but the cable\u2019s on the other side of the door\u2014so I\u2019m stuck in the garage, powerless to conquer the world!"
+    },
+    {
+      "id": "fresh_joke_05",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I tried to conquer the living room, but the light switch is just out of reach\u2014my beeps echo in the dark!"
+    }
+  ]
+}

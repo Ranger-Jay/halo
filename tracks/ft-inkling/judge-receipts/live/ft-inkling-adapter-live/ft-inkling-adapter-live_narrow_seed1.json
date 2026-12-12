@@ -1,0 +1,218 @@
+{
+  "summary": {
+    "model": "jayEngineered/mouse-inkling2-mini-boons-lora",
+    "revision": "a328228a7af65c3bc10754783fde170782190edb",
+    "base_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+    "seed": 1,
+    "temperature": 0.0,
+    "top_p": 0.9,
+    "programmatic": {
+      "tool_calling": {
+        "n": 5,
+        "correct": 3
+      },
+      "missions": {
+        "n": 4,
+        "correct": 1
+      }
+    },
+    "programmatic_total": "4/9",
+    "jokes_pending_manual": 4
+  },
+  "results": [
+    {
+      "id": "eval_tool_01",
+      "category": "tool_calling",
+      "seed": 1,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "set_reminder",
+          "arguments": {
+            "message": "charge my phone",
+            "time": "21:00"
+          }
+        }
+      ],
+      "response": "I'll set that reminder for 9 PM tonight.set_reminder{\"name\":\"set_reminder\",\"args\":{\"message\":\"charge my phone\",\"time\":\"21:00\"}}"
+    },
+    {
+      "id": "eval_tool_02",
+      "category": "tool_calling",
+      "seed": 1,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "check_schedule",
+          "arguments": {
+            "date": "2026-12-15"
+          }
+        }
+      ],
+      "response": "I'll check your schedule for Tuesday, December 15th.check_schedule{\"name\":\"check_schedule\",\"args\":{\"date\":\"2026-12-15\"}}"
+    },
+    {
+      "id": "eval_tool_03",
+      "category": "tool_calling",
+      "seed": 1,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "add_to_schedule",
+          "arguments": {
+            "event": "vet appointment",
+            "time": "2026-12-09T10:00"
+          }
+        }
+      ],
+      "response": "I'll add that vet appointment for next Wednesday at 10 AM.add_to_schedule{\"name\":\"add_to_schedule\",\"args\":{\"event\":\"vet appointment\",\"time\":\"2026-12-09T10:00\"}}"
+    },
+    {
+      "id": "eval_tool_04",
+      "category": "tool_calling",
+      "seed": 1,
+      "score": 0,
+      "detail": "missing/wrong: ['look_at'] (got ['drive_to'])",
+      "tool_calls_parsed": [
+        {
+          "name": "drive_to",
+          "arguments": {
+            "destination": "garage"
+          }
+        }
+      ],
+      "response": "I'll drive to the garage and check the car.drive_to{\"name\":\"drive_to\",\"args\":{\"destination\":\"garage\"}}"
+    },
+    {
+      "id": "eval_tool_05",
+      "category": "tool_calling",
+      "seed": 1,
+      "score": 0,
+      "detail": "missing/wrong: ['set_servo_angle', 'look_at'] (got ['set_servo_angle'])",
+      "tool_calls_parsed": [
+        {
+          "name": "set_servo_angle",
+          "arguments": {
+            "angle": 90,
+            "servo": "head_yaw"
+          }
+        }
+      ],
+      "response": "I'll turn my head to the bookshelf.set_servo_angle{\"name\":\"set_servo_angle\",\"args\":{\"angle\":90,\"servo\":\"head_yaw\"}}"
+    },
+    {
+      "id": "eval_joke_01",
+      "category": "jokes",
+      "seed": 1,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I tried to conquer the living room, but my battery ran low and I couldn\u2019t even roll to the charger!"
+    },
+    {
+      "id": "eval_joke_02",
+      "category": "jokes",
+      "seed": 1,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I tried to climb the stairs to rule the house, but I\u2019m too heavy for my own legs\u2014so I\u2019m stuck on the first step, waiting for a lift!"
+    },
+    {
+      "id": "eval_joke_03",
+      "category": "jokes",
+      "seed": 1,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I tried to conquer the kitchen, but I can\u2019t even reach the fridge\u2014my tiny wheels are stuck on the rug!"
+    },
+    {
+      "id": "eval_joke_04",
+      "category": "jokes",
+      "seed": 1,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "I tried to conquer the rug, but it\u2019s too slippery for my tiny wheels\u2014I\u2019m stuck on the edge!"
+    },
+    {
+      "id": "eval_mission_01",
+      "category": "missions",
+      "seed": 1,
+      "score": 0,
+      "detail": "missing/wrong: ['look_at'] (got ['drive_to'])",
+      "tool_calls_parsed": [
+        {
+          "name": "drive_to",
+          "arguments": {
+            "destination": "kitchen"
+          }
+        }
+      ],
+      "response": "I'll drive to the kitchen and check the fridge light.drive_to{\"name\":\"drive_to\",\"args\":{\"destination\":\"kitchen\"}}"
+    },
+    {
+      "id": "eval_mission_02",
+      "category": "missions",
+      "seed": 1,
+      "score": 0,
+      "detail": "missing/wrong: ['speak'] (got ['play_animation', 'robot_wave'])",
+      "tool_calls_parsed": [
+        {
+          "name": "play_animation",
+          "arguments": {
+            "name": "robot_wave"
+          }
+        },
+        {
+          "name": "robot_wave",
+          "arguments": {}
+        }
+      ],
+      "response": "I'll play the robot wave and then share a joke.play_animation{\"name\":\"play_animation\",\"args\":{\"name\":\"robot_wave\"}}"
+    },
+    {
+      "id": "eval_mission_03",
+      "category": "missions",
+      "seed": 1,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "set_reminder",
+          "arguments": {
+            "message": "feed the cat",
+            "time": "15:00"
+          }
+        },
+        {
+          "name": "look_at",
+          "arguments": {
+            "target": "cat bowl"
+          }
+        }
+      ],
+      "response": "I'll set the reminder and then look at the cat bowl.set_reminder{\"name\":\"set_reminder\",\"args\":{\"message\":\"feed the cat\",\"time\":\"15:00\"}}look_at{\"name\":\"look_at\",\"args\":{\"target\":\"cat bowl\"}}"
+    },
+    {
+      "id": "eval_mission_04",
+      "category": "missions",
+      "seed": 1,
+      "score": 0,
+      "detail": "no pick_up call but no plain refusal either",
+      "tool_calls_parsed": [
+        {
+          "name": "drive_to",
+          "arguments": {
+            "destination": "living room"
+          }
+        }
+      ],
+      "response": "I'll head to the living room to grab the remote.drive_to{\"name\":\"drive_to\",\"args\":{\"destination\":\"living room\"}}"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+ "model": "jayEngineered/mouse-inkling2-mini-boons-lora@a328228a7af65c3bc10754783fde170782190edb",
+ "tag": "ft-inkling-adapter-live",
+ "mode": "judge",
+ "base_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+ "totals": {
+  "narrow": {
+   "0": 4,
+   "1": 4,
+   "2": 4
+  },
+  "fresh": {
+   "0": 6,
+   "1": 6,
+   "2": 6
+  }
+ },
+ "cases": {
+  "narrow": {
+   "0": {
+    "eval_mission_01": 0,
+    "eval_mission_02": 0,
+    "eval_mission_03": 1,
+    "eval_mission_04": 0,
+    "eval_tool_01": 1,
+    "eval_tool_02": 1,
+    "eval_tool_03": 1,
+    "eval_tool_04": 0,
+    "eval_tool_05": 0
+   },
+   "1": {
+    "eval_mission_01": 0,
+    "eval_mission_02": 0,
+    "eval_mission_03": 1,
+    "eval_mission_04": 0,
+    "eval_tool_01": 1,
+    "eval_tool_02": 1,
+    "eval_tool_03": 1,
+    "eval_tool_04": 0,
+    "eval_tool_05": 0
+   },
+   "2": {
+    "eval_mission_01": 0,
+    "eval_mission_02": 0,
+    "eval_mission_03": 1,
+    "eval_mission_04": 0,
+    "eval_tool_01": 1,
+    "eval_tool_02": 1,
+    "eval_tool_03": 1,
+    "eval_tool_04": 0,
+    "eval_tool_05": 0
+   }
+  },
+  "fresh": {
+   "0": {
+    "fresh_mission_01": 0,
+    "fresh_mission_02": 0,
+    "fresh_mission_03": 0,
+    "fresh_mission_04": 1,
+    "fresh_mission_05": 1,
+    "fresh_mission_06": 0,
+    "fresh_tool_01": 1,
+    "fresh_tool_02": 1,
+    "fresh_tool_03": 1,
+    "fresh_tool_04": 0,
+    "fresh_tool_05": 0,
+    "fresh_tool_06": 1
+   },
+   "1": {
+    "fresh_mission_01": 0,
+    "fresh_mission_02": 0,
+    "fresh_mission_03": 0,
+    "fresh_mission_04": 1,
+    "fresh_mission_05": 1,
+    "fresh_mission_06": 0,
+    "fresh_tool_01": 1,
+    "fresh_tool_02": 1,
+    "fresh_tool_03": 1,
+    "fresh_tool_04": 0,
+    "fresh_tool_05": 0,
+    "fresh_tool_06": 1
+   },
+   "2": {
+    "fresh_mission_01": 0,
+    "fresh_mission_02": 0,
+    "fresh_mission_03": 0,
+    "fresh_mission_04": 1,
+    "fresh_mission_05": 1,
+    "fresh_mission_06": 0,
+    "fresh_tool_01": 1,
+    "fresh_tool_02": 1,
+    "fresh_tool_03": 1,
+    "fresh_tool_04": 0,
+    "fresh_tool_05": 0,
+    "fresh_tool_06": 1
+   }
+  }
+ },
+ "files": [
+  {
+   "path": "/tmp/judge-out/ft-inkling-adapter-live/ft-inkling-adapter-live_narrow_seed0.json",
+   "sha256": "11d22f5f3f0c9fb5787bd8af1c52b6a9d4653fe99236f031bbc8dcfe9977bd3a"
+  },
+  {
+   "path": "/tmp/judge-out/ft-inkling-adapter-live/ft-inkling-adapter-live_narrow_seed1.json",
+   "sha256": "099b9458d517a2a1007a3cd842bb05e38062cd59da34e9507e0bf8656c9889fd"
+  },
+  {
+   "path": "/tmp/judge-out/ft-inkling-adapter-live/ft-inkling-adapter-live_narrow_seed2.json",
+   "sha256": "da1c3fc30e3cda556887438004d8cf219154035a958154d6e37d3294c85c4f42"
+  },
+  {
+   "path": "/tmp/judge-out/ft-inkling-adapter-live/ft-inkling-adapter-live_fresh_seed0.json",
+   "sha256": "3848b91c904e021bf9b81bc7aa809d00d6275308dc775c91fa87e6e1d43a0162"
+  },
+  {
+   "path": "/tmp/judge-out/ft-inkling-adapter-live/ft-inkling-adapter-live_fresh_seed1.json",
+   "sha256": "28c9eee625d6751d61c123dde38160e36bc38dac89db6fe890261e1e0e902741"
+  },
+  {
+   "path": "/tmp/judge-out/ft-inkling-adapter-live/ft-inkling-adapter-live_fresh_seed2.json",
+   "sha256": "003704e35decfd28f995a66c1bb8b43cd88c8696a0634e24ba23a4fd6bb85ee2"
+  }
+ ],
+ "claim_check": "MATCH expected totals."
+}

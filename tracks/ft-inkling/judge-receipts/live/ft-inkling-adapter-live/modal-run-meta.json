@@ -1,0 +1,31 @@
+{
+ "track": "ft-inkling",
+ "model": "jayEngineered/mouse-inkling2-mini-boons-lora@a328228a7af65c3bc10754783fde170782190edb",
+ "tag": "ft-inkling-adapter-live",
+ "cmd": [
+  "python3",
+  "tracks/ft-inkling/judge_ft_inkling.py",
+  "--model",
+  "jayEngineered/mouse-inkling2-mini-boons-lora@a328228a7af65c3bc10754783fde170782190edb",
+  "--tag",
+  "ft-inkling-adapter-live",
+  "--out-dir",
+  "/tmp/judge-out/ft-inkling-adapter-live",
+  "--expect-narrow",
+  "4,4,4",
+  "--expect-fresh",
+  "6,6,6"
+ ],
+ "rc": 0,
+ "elapsed_s": 995,
+ "files": [
+  "ft-inkling-adapter-live_fresh_seed0.json",
+  "ft-inkling-adapter-live_fresh_seed1.json",
+  "ft-inkling-adapter-live_fresh_seed2.json",
+  "ft-inkling-adapter-live_narrow_seed0.json",
+  "ft-inkling-adapter-live_narrow_seed1.json",
+  "ft-inkling-adapter-live_narrow_seed2.json",
+  "judge-report.json",
+  "judge-report.md"
+ ]
+}
