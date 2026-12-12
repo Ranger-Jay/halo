@@ -57,7 +57,7 @@ partner:
     page.'
   url: https://mouse-cosmic-home.lovable.app/opt-writeup
   video: ''
-final_review: false
+final_review: true
 trajectories: []
 builds_on: []
 writeup: https://mouse-cosmic-home.lovable.app/opt-writeup
