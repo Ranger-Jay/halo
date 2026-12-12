@@ -2,12 +2,12 @@
 
 Team lead: @Ranger-Jay
 
-Status: PREP ONLY, final_review false, not filed. Awaiting Buddy GO, Jay filing GO, writeup URL, X post URL.
+Status: PREP ONLY, final_review false, not filed. Awaiting Buddy GO, Jay filing GO, X post URL. Writeup live.
 
 Checkpoint: jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca
 Dataset: jayEngineered/mouse-distill-narrow-glimmer@9f46c15a4986ab50be44955cf6e4dbb4e1e46605
-Result: 4 to 7 cases / 12. Held-out mean 2.67/9 to 4.00/9. Bed 3/3 to 0/3. Jokes unscored. No /17. Live judge raw scorer 8/8/8 of 12; diagnostic-corrected claim 7/12, Buddy to rule which files.
-Writeup: WRITEUP_URL_TBD
+Result: 4 to 7 cases / 12. Held-out mean 2.67/9 to 4.00/9. Bed 3/3 to 0/3. Jokes unscored. No /17. Live judge raw scorer 8/8/8 of 12; diagnostic-corrected filed claim 7/12; both scores shown.
+Writeup: https://mouse-cosmic-home.lovable.app/ft-writeup
 X post: X_POST_URL_TBD
 Eval: `python3 tracks/ft-meta/judge_ft_meta.py --model jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca --tag ft-meta-merged`
 
@@ -23,4 +23,9 @@ Eval: `python3 tracks/ft-meta/judge_ft_meta.py --model jayEngineered/mouse-glimm
 
 Hardware note: bf16 greedy decoding can flip near-tie cases across GPU architectures. Live Dec 11 receipts and any mismatch analysis are in `tracks/ft-meta/judge-receipts/` on this branch. Judge on the hardware named in the manifest (`run.hardware`) to reproduce the claimed numbers.
 
-Writeup and X post URLs are filled in after the writeup is live and the X post is posted, before any final_review flip.
+Writeup is live at the URL above. X post URL is filled in after posting, before any final_review flip.
+
+## Buddy v5 fixes
+
+Both fresh scores shown, never conflated: raw scorer v3 output 8/12 (8/8/8 seeds), diagnostic-corrected claim 7/12 (Bed protocol-diagnostic 0/3). Filed value is the diagnostic-corrected 7/12.
+Writeup: https://mouse-cosmic-home.lovable.app/ft-writeup (verified live). final_review false, not filed.
