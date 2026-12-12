@@ -37,14 +37,14 @@ finetune:
   post: "X_POST_URL_TBD"
 partner:
   used: "Modal (training and evaluation on credits), OpenRouter (dataset row generation with openai/gpt-oss-120b), Hugging Face (public pinned models and datasets), Lovable (writeup hosting). Credits only, $0 billed."
-  url: "WRITEUP_URL_TBD"
+  url: "https://mouse-cosmic-home.lovable.app/ft-writeup"
   video: ""
 final_review: false
 trajectories: []
 builds_on: []
-writeup: "WRITEUP_URL_TBD"
+writeup: "https://mouse-cosmic-home.lovable.app/ft-writeup"
 artifacts: []
 agents: []
-notes: "Credits only, $0 billed. Team lead: @Ranger-Jay. Update-aware smoke detector flags are triage only, no claim. Platforms and reproduction: see SUBMISSION.md. Writeup and X URLs fill after publish/post, before final_review."
-limitations: "Held-out 2/9 to 5,6,6/9 claimed. Bed/Sunday 0/3. Jokes unscored. Live judge Dec 11 RC3: fresh 5/5/5, held 6/6/6, mismatch explained: A100 live 5/12 from curly-apostrophe refusal phrase miss, H100 rerun log fresh 6/12x3 held 6/9x3; keep 6/12, held conservative 5,6,6 pending Buddy. Small eval sets."
+notes: "Credits only, $0 billed. Team lead: @Ranger-Jay. Update-aware smoke detector flags are triage only, no claim. Platforms and reproduction: see SUBMISSION.md. Writeup URL filled (live). X URL fills after post, before final_review."
+limitations: "H100 log: judge-receipts/modal-recovered-ft-gemma-h100.log in the v5 package (fresh 6/12 x3 seeds, held-out 6/9 x3; claimed held-out stays conservative 5,6,6). A100 live fresh 5/12 disclosed. Held-out 2/9 to 5,6,6/9 claimed. Bed/Sunday 0/3. Jokes unscored. Live judge Dec 11 RC3: fresh 5/5/5, held 6/6/6, mismatch explained: A100 live 5/12 from curly-apostrophe refusal phrase miss, H100 rerun log fresh 6/12x3 held 6/9x3; keep 6/12, held conservative 5,6,6 pending Buddy. Small eval sets."
 extra: {model: "google/gemma-4-26B-A4B-it"}
