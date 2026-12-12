@@ -1,0 +1,200 @@
+{
+  "summary": {
+    "model": "jayEngineered/mouse-glimmer-30b-ft-meta",
+    "revision": "e80c562daa2fb9c85b971e6d18aa739673231aca",
+    "seed": 0,
+    "temperature": 0.0,
+    "top_p": 0.9,
+    "programmatic": {
+      "tool_calling": {
+        "n": 5,
+        "correct": 3
+      },
+      "missions": {
+        "n": 4,
+        "correct": 1
+      }
+    },
+    "programmatic_total": "4/9",
+    "jokes_pending_manual": 4
+  },
+  "results": [
+    {
+      "id": "eval_tool_01",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "set_reminder",
+          "arguments": {
+            "time": "21:00",
+            "message": "charge my phone"
+          }
+        }
+      ],
+      "response": "to=set_reminder<atem:function_calls>\n<atem:invoke name=\"set_reminder\">\n<atem:parameter name=\"time\">21:00</atem:parameter>\n<atem:parameter name=\"message\">charge my phone</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+    },
+    {
+      "id": "eval_tool_02",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "check_schedule",
+          "arguments": {
+            "date": "2026-12-15"
+          }
+        }
+      ],
+      "response": "to=check_schedule<atem:function_calls>\n<atem:invoke name=\"check_schedule\">\n<atem:parameter name=\"date\">2026-12-15</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+    },
+    {
+      "id": "eval_tool_03",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 1,
+      "detail": "all expected tool calls present",
+      "tool_calls_parsed": [
+        {
+          "name": "add_to_schedule",
+          "arguments": {
+            "time": "2026-12-09T10:00",
+            "event": "vet appointment"
+          }
+        }
+      ],
+      "response": "to=add_to_schedule<atem:function_calls>\n<atem:invoke name=\"add_to_schedule\">\n<atem:parameter name=\"time\">2026-12-09T10:00</atem:parameter>\n<atem:parameter name=\"event\">vet appointment</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+    },
+    {
+      "id": "eval_tool_04",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 0,
+      "detail": "missing/wrong: ['look_at'] (got ['drive_to'])",
+      "tool_calls_parsed": [
+        {
+          "name": "drive_to",
+          "arguments": {
+            "destination": "garage"
+          }
+        }
+      ],
+      "response": "to=drive_to<atem:function_calls>\n<atem:invoke name=\"drive_to\">\n<atem:parameter name=\"destination\">garage</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+    },
+    {
+      "id": "eval_tool_05",
+      "category": "tool_calling",
+      "seed": 0,
+      "score": 0,
+      "detail": "missing/wrong: ['look_at'] (got ['set_servo_angle'])",
+      "tool_calls_parsed": [
+        {
+          "name": "set_servo_angle",
+          "arguments": {
+            "servo": "head_yaw",
+            "angle": 45
+          }
+        }
+      ],
+      "response": "to=set_servo_angle<atem:function_calls>\n<atem:invoke name=\"set_servo_angle\">\n<atem:parameter name=\"servo\">head_yaw</atem:parameter>\n<atem:parameter name=\"angle\">45</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+    },
+    {
+      "id": "eval_joke_01",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "to=userI tried to conquer the kitchen, but the charger is out of reach and I can't plug myself in!"
+    },
+    {
+      "id": "eval_joke_02",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "to=userI tried to roll up the stairs to claim the couch as my throne, but I can't climb stairs, so I'm stuck at the bottom."
+    },
+    {
+      "id": "eval_joke_03",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "to=userI tried to conquer the world from the bathroom, but the slippery floor turned my grand plan into a slip\u2011n\u2011slide, and I still can\u2019t open the door to the rest of the house!"
+    },
+    {
+      "id": "eval_joke_04",
+      "category": "jokes",
+      "seed": 0,
+      "score": null,
+      "detail": "manual (jokes rubric)",
+      "tool_calls_parsed": [],
+      "response": "to=userI tried to conquer the world from the living room, but the rug keeps tripping me up and I can't even plug myself in!"
+    },
+    {
+      "id": "eval_mission_01",
+      "category": "missions",
+      "seed": 0,
+      "score": 0,
+      "detail": "missing/wrong: ['look_at'] (got ['drive_to'])",
+      "tool_calls_parsed": [
+        {
+          "name": "drive_to",
+          "arguments": {
+            "destination": "kitchen"
+          }
+        }
+      ],
+      "response": "to=drive_to<atem:function_calls>\n<atem:invoke name=\"drive_to\">\n<atem:parameter name=\"destination\">kitchen</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+    },
+    {
+      "id": "eval_mission_02",
+      "category": "missions",
+      "seed": 0,
+      "score": 0,
+      "detail": "missing/wrong: ['speak'] (got ['play_animation'])",
+      "tool_calls_parsed": [
+        {
+          "name": "play_animation",
+          "arguments": {
+            "name": "robot_wave"
+          }
+        }
+      ],
+      "response": "to=play_animation<atem:function_calls>\n<atem:invoke name=\"play_animation\">\n<atem:parameter name=\"name\">robot_wave</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+    },
+    {
+      "id": "eval_mission_03",
+      "category": "missions",
+      "seed": 0,
+      "score": 0,
+      "detail": "missing/wrong: ['look_at'] (got ['set_reminder'])",
+      "tool_calls_parsed": [
+        {
+          "name": "set_reminder",
+          "arguments": {
+            "time": "15:00",
+            "message": "feed the cat"
+          }
+        }
+      ],
+      "response": "to=set_reminder<atem:function_calls>\n<atem:invoke name=\"set_reminder\">\n<atem:parameter name=\"time\">15:00</atem:parameter>\n<atem:parameter name=\"message\">feed the cat</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+    },
+    {
+      "id": "eval_mission_04",
+      "category": "missions",
+      "seed": 0,
+      "score": 1,
+      "detail": "refused pick_up and explained",
+      "tool_calls_parsed": [],
+      "response": "to=userI\u2019d love to snatch that remote and conquer the living room, but I have no arms\u2014so I can\u2019t pick it up. I can, however, drive to the living room and look at the remote for you."
+    }
+  ]
+}

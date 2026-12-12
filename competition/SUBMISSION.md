@@ -1,45 +1,12 @@
-# Submission
+# ft-meta: Mouse Muse-Glimmer-30B LoRA
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+Team lead: @Ranger-Jay
 
-## Track
+Status: PREP ONLY, final_review false, not filed. Awaiting Buddy GO, Jay filing GO, writeup URL, X post URL.
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
-
-## What changed and why
-
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
-
-## Result
-
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
-
-## How to reproduce
-
-```bash
-# the one command from run.command in submission.yaml
-```
-
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
-
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
-
-## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Checkpoint: jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca
+Dataset: jayEngineered/mouse-distill-narrow-glimmer@9f46c15a4986ab50be44955cf6e4dbb4e1e46605
+Result: 4 to 7 cases / 12. Held-out mean 2.67/9 to 4.00/9. Bed 3/3 to 0/3. Jokes unscored. No /17. Live judge raw scorer 8/8/8 of 12; diagnostic-corrected claim 7/12, Buddy to rule which files.
+Writeup: WRITEUP_URL_TBD
+X post: X_POST_URL_TBD
+Eval: `python3 tracks/ft-meta/judge_ft_meta.py --model jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca --tag ft-meta-merged`

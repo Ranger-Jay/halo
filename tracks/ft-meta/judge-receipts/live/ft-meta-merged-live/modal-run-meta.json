@@ -1,0 +1,31 @@
+{
+ "track": "ft-meta",
+ "model": "jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca",
+ "tag": "ft-meta-merged-live",
+ "cmd": [
+  "python3",
+  "tracks/ft-meta/judge_ft_meta.py",
+  "--model",
+  "jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca",
+  "--tag",
+  "ft-meta-merged-live",
+  "--out-dir",
+  "/tmp/judge-out/ft-meta-merged-live",
+  "--expect-fresh",
+  "8,8,8",
+  "--expect-heldout",
+  "4,4,4"
+ ],
+ "rc": 0,
+ "elapsed_s": 663,
+ "files": [
+  "ft-meta-merged-live_fresh_seed0.json",
+  "ft-meta-merged-live_fresh_seed1.json",
+  "ft-meta-merged-live_fresh_seed2.json",
+  "ft-meta-merged-live_seed0.json",
+  "ft-meta-merged-live_seed1.json",
+  "ft-meta-merged-live_seed2.json",
+  "judge-report.json",
+  "judge-report.md"
+ ]
+}
