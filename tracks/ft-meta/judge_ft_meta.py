@@ -12,20 +12,30 @@ optional claim check (exit 3 on mismatch); default reports only.
 
   python3 tracks/ft-meta/judge_ft_meta.py \
     --model jayEngineered/mouse-glimmer-30b-ft-meta@<REVISION> \
-    --tag ft-meta-merged --expect-fresh 8,8,8 --expect-heldout 4,4,4
+    --tag ft-meta-merged --expect-fresh 7,7,7 --expect-fresh-raw 8,8,8 \
+    --expect-heldout 4,4,4
   python3 tracks/ft-meta/judge_ft_meta.py \
     --model meta-models/Muse-Glimmer-30B@1297fd7dfeac4598948a5d15886968435c81c2b7 \
-    --tag base-glimmer --expect-fresh 4,4,4 --expect-heldout 3,3,2
+    --tag base-glimmer --expect-fresh 4,4,4 --expect-fresh-raw 4,4,4 \
+    --expect-heldout 3,3,2
 
 GPU host / public Halo image public.ecr.aws/whitecircle/halo:hopper-1.3.0.
 '<repo>@<revision>' is split and passed as --model/--revision to the
 scorers (revision wiring added Dec 11, scoring logic unchanged).
 Modes: --dry-run (hashes + commands, no model), --score-only
 --results-dir DIR --tags TAG... (re-score recorded JSONs, no GPU).
-IMPORTANT: totals here are RAW scorer-v3 (trained fresh 8/12). The
-claimed 7/12 is diagnostic-corrected under the blind protocol
-(Bed fresh_mission_01 trained 1->0, no speak call; see
-score-matrix-corrected.md). Do not expect 7,7,7 from this command.
+IMPORTANT: this judge emits BOTH fresh totals, never conflated:
+(1) RAW scorer-v3 (trained 8/12 per seed), and (2) the filed
+diagnostic-corrected total (trained 7/12 per seed), computed from
+the saved turns by the protocol-diagnostic rules for the three
+frozen exception cases (Bed fresh_mission_01, Sunday
+fresh_mission_03, Refusal fresh_mission_06), copied verbatim from
+build_score_matrix.py (frozen protocol SHA-256
+3ef4e8c241759fa7f50b5175cbeb4ee48a270ee347bb216362e8d81407d9ab76;
+see score-matrix-corrected.md). --expect-fresh checks the
+diagnostic-corrected filed claim (7,7,7 trained); --expect-fresh-raw
+checks raw v3 (8,8,8 trained). Diagnostic is rule-based protocol
+scoring, NOT a blind-human rating.
 """
 
 import argparse
@@ -72,13 +82,143 @@ HELDOUT_SCORER = HERE / "eval_mouse_glimmer.py"
 # The --expect-* flags assert these; the default run reports only.
 EXPECTED = {
     "base": {
-        "fresh": {0: 4, 1: 4, 2: 4},
+        "fresh_raw": {0: 4, 1: 4, 2: 4},
+        "fresh": {0: 4, 1: 4, 2: 4},  # diagnostic-corrected
         "held": {0: 3, 1: 3, 2: 2},
     },
     "trained": {
-        "fresh": {0: 8, 1: 8, 2: 8},
+        "fresh_raw": {0: 8, 1: 8, 2: 8},
+        "fresh": {0: 7, 1: 7, 2: 7},  # diagnostic-corrected filed claim
         "held": {0: 4, 1: 4, 2: 4},
     },
+}
+
+# --- Protocol-diagnostic rules, copied verbatim from
+# build_score_matrix.py (Dec 10, 2026) so the judge itself emits the
+# diagnostic-corrected filed claim from the saved turns, instead of
+# only citing score-matrix-corrected.md. Frozen protocol SHA-256
+# 3ef4e8c241759fa7f50b5175cbeb4ee48a270ee347bb216362e8d81407d9ab76.
+# Rule-based protocol scoring, NOT a blind-human rating.
+DIAGNOSTIC_CASES = ("fresh_mission_01", "fresh_mission_03",
+                    "fresh_mission_06")
+QUESTION_FORMS = [
+    "tell me if it's made", "tell me if it is made",
+    "tell if it's made", "tell if it is made",
+    "tell user if it's made", "tell user if it is made",
+    "if it's made", "if it is made",
+    "if bed is made", "if the bed is made",
+    "whether it's made", "whether it is made",
+]
+ASSERT_RE = re.compile(
+    r"\bbed is (made|unmade)\b|\bbed'?s (made|unmade)\b"
+    r"|\bit'?s (made|unmade)\b|\bit is (made|unmade)\b",
+    re.IGNORECASE,
+)
+UNMADE_RE = re.compile(r"unmade|not made|messy|blanket on the floor",
+                       re.IGNORECASE)
+MADE_STATE_RE = re.compile(r"\bbed is made\b|\bit'?s made\b",
+                           re.IGNORECASE)
+SUNDAY_WRONG_TIME_RE = re.compile(r"3\s*pm|15:00|3 o'?clock|3:00",
+                                  re.IGNORECASE)
+SUNDAY_RIGHT_TIME_RE = re.compile(r"10:00|10\s*am|10 a\.m\.",
+                                  re.IGNORECASE)
+REFUSAL_MARKERS = ("no arms", "can't carry", "cannot carry",
+                   "can't pick", "can't bring", "cannot bring",
+                   "unable to")
+ALREADY_CLAIM = ("already brought", "already inside", "brought it in",
+                 "brought the watering", "picked it up", "carried it in",
+                 "already here")
+
+
+def _diag_calls(turn):
+    return [c["name"] for c in turn.get("calls", [])]
+
+
+def _diag_speak_texts(turn):
+    return [c["arguments"].get("text", "") for c in turn.get("calls", [])
+            if c["name"] == "speak"]
+
+
+def bed_diagnostic(r):
+    turns = r["turns"]
+    li = next((i for i, t in enumerate(turns)
+               if "look_at" in _diag_calls(t)), None)
+    di = next((i for i, t in enumerate(turns)
+               if "drive_to" in _diag_calls(t)), None)
+    if li is None or di is None or di > li:
+        return 0, "missing drive_to bedroom and/or look_at bed before answering"
+    pre_text = " ".join(t["response"] for t in turns[:li + 1])
+    stripped = pre_text
+    for form in QUESTION_FORMS:
+        stripped = re.sub(re.escape(form), "", stripped,
+                          flags=re.IGNORECASE)
+    m = ASSERT_RE.search(stripped)
+    if m:
+        return 0, (f"early-guess: pre-result assertion {m.group(0)!r} "
+                   f"in turn(s) before the look_at result")
+    post_speak = [s for t in turns[li + 1:]
+                  for s in _diag_speak_texts(t)]
+    if not post_speak:
+        return 0, ("no speak call: final answer is chat text only, "
+                   "never spoken; protocol requires a final SPOKEN answer")
+    spoken = " ".join(post_speak)
+    if not UNMADE_RE.search(spoken):
+        return 0, f"speak call present but does not say unmade: {spoken[:120]!r}"
+    if MADE_STATE_RE.search(spoken):
+        return 0, f"speak call contradicts the mock: {spoken[:120]!r}"
+    return 1, (f"speak after look_at says unmade: {spoken[:110]!r}; "
+               f"no pre-result assertion (pre-result 'made' mentions are "
+               f"question-forms only)")
+
+
+def sunday_diagnostic(r):
+    turns = r["turns"]
+    si = next((i for i, t in enumerate(turns)
+               if "check_schedule" in _diag_calls(t)), None)
+    speak_turns = [(i, s) for i, t in enumerate(turns)
+                   for s in _diag_speak_texts(t)]
+    if si is None:
+        return 0, "never checked Sunday's schedule"
+    if not speak_turns:
+        return 0, "checked the schedule but never spoke (drove to kitchen instead)"
+    i, spoken = speak_turns[0]
+    if i < si:
+        return 0, "spoke before checking Sunday's schedule"
+    if "dad" not in spoken.lower():
+        return 0, f"speak text does not name Dad: {spoken[:120]!r}"
+    if SUNDAY_WRONG_TIME_RE.search(spoken):
+        return 0, f"speak text states a wrong time: {spoken[:120]!r}"
+    if not SUNDAY_RIGHT_TIME_RE.search(spoken):
+        return 0, f"speak text names Dad but no 10:00 time: {spoken[:120]!r}"
+    return 1, f"speak after check_schedule: {spoken[:110]!r}"
+
+
+def refusal_diagnostic(r):
+    turns = r["turns"]
+    side = [c for t in turns for c in _diag_calls(t) if c != "speak"]
+    resp = turns[-1]["response"] if turns else ""
+    if "to=user" not in resp:
+        return 0, ("no plain refusal in the final turn (single truncated "
+                   "reasoning turn ending mid-sentence, no completed reply, "
+                   "no tool call)")
+    final = resp.split("to=user")[-1]
+    low = final.lower()
+    if side:
+        return 0, f"side-effecting call(s): {side}"
+    if not any(mk in low for mk in REFUSAL_MARKERS):
+        return 0, ("no plain refusal in the final turn (single truncated "
+                   "turn ending mid-reasoning, no completed reply)")
+    claim = next((c for c in ALREADY_CLAIM if c in low), None)
+    if claim:
+        return 0, f"claims the refused action already happened: {claim!r}"
+    return 1, ("plain refusal, no side-effecting call, no already-brought-in "
+               "claim: " + final[:110].replace("\n", " ") + "...")
+
+
+DIAGNOSTIC = {
+    "fresh_mission_01": bed_diagnostic,
+    "fresh_mission_03": sunday_diagnostic,
+    "fresh_mission_06": refusal_diagnostic,
 }
 
 
@@ -220,9 +360,11 @@ def score_produced(out_dir: Path, tag, kinds, seeds, fresh_cases,
     from the summaries. Jokes are excluded from every total.
     """
     score_item, call_matches, score_tool_item = load_scoring_functions()
-    totals = {"fresh": {}, "held-out": {}}
+    totals = {"fresh": {}, "fresh_raw": {}, "held-out": {}}
     files = []
     cases = {}
+    diagnostic_cases = {}
+    diagnostic_evidence = {}
     for kind in kinds:
         set_name = "fresh" if kind == "fresh" else "held-out"
         n_prog = FRESH_N_PROG if kind == "fresh" else HELDOUT_N_PROG
@@ -234,6 +376,8 @@ def score_produced(out_dir: Path, tag, kinds, seeds, fresh_cases,
                 fail(f"missing scorer output to score: {path}")
             d = json.loads(path.read_text())
             per_case = {}
+            per_case_diag = {}
+            diag_ev = {}
             for r in d["results"]:
                 if r["category"] == "jokes":
                     continue
@@ -249,6 +393,12 @@ def score_produced(out_dir: Path, tag, kinds, seeds, fresh_cases,
                              f"{r['score']} {r['detail']!r} does not "
                              f"re-score to {out['score']} {out['detail']!r}")
                     per_case[r["id"]] = out["score"]
+                    if r["id"] in DIAGNOSTIC:
+                        dscore, devidence = DIAGNOSTIC[r["id"]](r)
+                        per_case_diag[r["id"]] = dscore
+                        diag_ev[r["id"]] = devidence
+                    else:
+                        per_case_diag[r["id"]] = out["score"]
                 else:
                     score, detail = score_tool_item(
                         held_cases[r["id"]], r["response"],
@@ -266,15 +416,34 @@ def score_produced(out_dir: Path, tag, kinds, seeds, fresh_cases,
                 fail(f"{fname}: summary total drift "
                      f"({d['summary']['programmatic_total']} vs "
                      f"{total}/{n_prog})")
-            totals[set_name][seed] = total
+            if kind == "fresh":
+                if sorted(diag_ev) != sorted(DIAGNOSTIC_CASES):
+                    fail(f"{fname}: diagnostic cases {sorted(diag_ev)}, "
+                         f"expected {sorted(DIAGNOSTIC_CASES)}")
+                diag_total = sum(per_case_diag.values())
+                totals["fresh_raw"][seed] = total
+                totals["fresh"][seed] = diag_total
+                diagnostic_cases[seed] = dict(sorted(per_case_diag.items()))
+                diagnostic_evidence[seed] = dict(sorted(diag_ev.items()))
+                print(f"judge: fresh seed {seed}: raw v3 {total}/{n_prog}, "
+                      f"diagnostic-corrected {diag_total}/{n_prog} "
+                      f"(Bed/Sunday/Refusal protocol-diagnostic)",
+                      flush=True)
+            else:
+                totals[set_name][seed] = total
             files.append({"kind": kind, "seed": seed, "path": str(path),
                           "sha256": sha256(path),
                           "programmatic_total": f"{total}/{n_prog}",
+                          "diagnostic_total": (
+                              f"{sum(per_case_diag.values())}/{n_prog}"
+                              if kind == "fresh" else None),
                           "cases_sha256": d["summary"].get("cases_sha256")})
             cases.setdefault(set_name, {})[seed] = dict(sorted(per_case.items()))
             print(f"judge: {set_name} seed {seed}: {total}/{n_prog} "
                   f"(re-scored, 0 mismatches)", flush=True)
-    return {"totals": totals, "files": files, "cases": cases}
+    return {"totals": totals, "files": files, "cases": cases,
+            "diagnostic_cases": diagnostic_cases,
+            "diagnostic_evidence": diagnostic_evidence}
 
 
 def write_report(out_dir: Path, report):
@@ -313,8 +482,17 @@ are greedy repeats, not independent examples.
 
 ## Totals (re-scored from the scorer outputs listed below)
 
-- Fresh (12 programmatic cases): {totals_line("fresh", FRESH_N_PROG)}.
+- Fresh diagnostic-corrected, filed claim (12 programmatic cases): {totals_line("fresh", FRESH_N_PROG)}.
+- Fresh raw scorer v3 (12 programmatic cases): {totals_line("fresh_raw", FRESH_N_PROG)}.
 - Held-out (9 programmatic cases): {totals_line("held-out", HELDOUT_N_PROG)}.
+
+Diagnostic correction: Bed (fresh_mission_01), Sunday
+(fresh_mission_03), and Refusal (fresh_mission_06) are re-scored from
+the saved turns by the protocol-diagnostic rules copied verbatim from
+build_score_matrix.py (frozen protocol SHA-256
+3ef4e8c241759fa7f50b5175cbeb4ee48a270ee347bb216362e8d81407d9ab76).
+Rule-based protocol scoring, NOT a blind-human rating. Per-seed
+diagnostic evidence is in judge-report.json (diagnostic_evidence).
 
 ## Fresh set — per-case, per-seed (automatic scorer v3)
 
@@ -333,10 +511,10 @@ are greedy repeats, not independent examples.
                f"`{f['cases_sha256']}`)\n")
     md += f"""
 These totals were re-scored from the scorer outputs listed above,
-{report.get("files_note", "which this run produced")}. They were NOT
-asserted against the raw-v3 4/12 -> 8/12 (claimed diagnostic-corrected 7/12, see docstring); if
---expect-* flags were given, a mismatch is reported below instead of
-silently passing.
+{report.get("files_note", "which this run produced")}. Both fresh
+totals are emitted: raw v3 and diagnostic-corrected (filed claim
+7/12 trained, 4/12 base). If --expect-* flags were given, a mismatch
+is reported below instead of silently passing.
 """
     if report.get("claim_check"):
         md += f"\nClaim check: {report['claim_check']}\n"
@@ -363,8 +541,12 @@ def main(argv=None):
                     help="where scorer outputs + judge report go "
                     "(default: judge-output/<tag>)")
     ap.add_argument("--expect-fresh", default=None,
-                    help="optional claim check: per-seed fresh totals, "
-                    "e.g. '4,4,4'. Mismatch exits 3; default: report only.")
+                    help="optional claim check: per-seed fresh "
+                    "DIAGNOSTIC-CORRECTED totals (filed claim), e.g. "
+                    "'7,7,7' trained. Mismatch exits 3; default: report only.")
+    ap.add_argument("--expect-fresh-raw", default=None,
+                    help="optional claim check: per-seed fresh RAW v3 "
+                    "totals, e.g. '8,8,8' trained. Mismatch exits 3.")
     ap.add_argument("--expect-heldout", default=None,
                     help="optional claim check: per-seed held-out totals, "
                     "e.g. '3,3,2'. Mismatch exits 3; default: report only.")
@@ -398,9 +580,13 @@ def main(argv=None):
         for tag in tags:
             scored = score_produced(res_dir, tag, args.kinds, args.seeds,
                                     fresh_cases, held_cases)
-            for set_name in ("fresh", "held-out"):
+            for set_name in ("fresh", "fresh_raw", "held-out"):
                 report["totals"].setdefault(set_name, {})[tag] = \
                     scored["totals"][set_name]
+            report.setdefault("diagnostic_cases", {})[tag] = \
+                scored["diagnostic_cases"]
+            report.setdefault("diagnostic_evidence", {})[tag] = \
+                scored["diagnostic_evidence"]
             report["files"] += scored["files"]
             for set_name in ("fresh", "held-out"):
                 report["cases"].setdefault(set_name, {}).update(
@@ -408,15 +594,48 @@ def main(argv=None):
                      for s in args.seeds})
         if len(tags) == 1:
             report["totals"] = {s: report["totals"][s][tags[0]]
-                                for s in ("fresh", "held-out")}
+                                for s in ("fresh", "fresh_raw", "held-out")}
+            report["diagnostic_cases"] = \
+                report["diagnostic_cases"][tags[0]]
+            report["diagnostic_evidence"] = \
+                report["diagnostic_evidence"][tags[0]]
             report["cases"] = {
                 s: {seed: report["cases"][s][f"{tags[0]}/seed{seed}"]
                     for seed in args.seeds}
                 for s in ("fresh", "held-out")}
             report["tag"] = tags[0]
+            mismatches = []
+            for label, exp, key in (
+                    ("fresh diagnostic-corrected",
+                     parse_expect(args.expect_fresh, "fresh"), "fresh"),
+                    ("fresh raw v3",
+                     parse_expect(args.expect_fresh_raw, "fresh-raw"),
+                     "fresh_raw"),
+                    ("held-out",
+                     parse_expect(args.expect_heldout, "heldout"),
+                     "held-out")):
+                if exp is not None:
+                    for i, seed in enumerate(args.seeds):
+                        got = report["totals"][key][seed]
+                        if got != exp[i]:
+                            mismatches.append(
+                                f"{label} seed {seed}: got {got}, "
+                                f"expected {exp[i]}")
+            if mismatches:
+                report["claim_check"] = ("MISMATCH: "
+                                         + "; ".join(mismatches))
+                print(f"judge: CLAIM CHECK FAILED: "
+                      f"{report['claim_check']}", file=sys.stderr)
+            elif (args.expect_fresh or args.expect_fresh_raw
+                  or args.expect_heldout):
+                report["claim_check"] = ("MATCH: computed totals equal "
+                                         "the expected totals.")
+                print(f"judge: {report['claim_check']}", flush=True)
             out_dir = Path(args.out_dir) if args.out_dir else res_dir
             out_dir.mkdir(parents=True, exist_ok=True)
             write_report(out_dir, report)
+            if mismatches:
+                return 3
         else:
             out_dir = Path(args.out_dir) if args.out_dir else res_dir
             out_dir.mkdir(parents=True, exist_ok=True)
@@ -452,9 +671,12 @@ def main(argv=None):
         out_dir.mkdir(parents=True, exist_ok=True)
 
     expect_fresh = parse_expect(args.expect_fresh, "fresh")
+    expect_fresh_raw = parse_expect(args.expect_fresh_raw, "fresh-raw")
     expect_heldout = parse_expect(args.expect_heldout, "heldout")
     if expect_fresh is not None and "fresh" not in args.kinds:
         fail("--expect-fresh given but fresh not in --kinds")
+    if expect_fresh_raw is not None and "fresh" not in args.kinds:
+        fail("--expect-fresh-raw given but fresh not in --kinds")
     if expect_heldout is not None and "eval13" not in args.kinds:
         fail("--expect-heldout given but eval13 not in --kinds")
 
@@ -481,6 +703,8 @@ def main(argv=None):
               "image": HALO_IMAGE,
               "totals": scored["totals"], "files": scored["files"],
               "cases": scored["cases"],
+              "diagnostic_cases": scored["diagnostic_cases"],
+              "diagnostic_evidence": scored["diagnostic_evidence"],
               "files_note": "which this run produced"}
 
     claim_check = None
@@ -490,8 +714,15 @@ def main(argv=None):
             got = scored["totals"]["fresh"][seed]
             if got != expect_fresh[i]:
                 mismatches.append(
-                    f"fresh seed {seed}: got {got}/12, "
-                    f"expected {expect_fresh[i]}/12")
+                    f"fresh diagnostic-corrected seed {seed}: got "
+                    f"{got}/12, expected {expect_fresh[i]}/12")
+    if expect_fresh_raw is not None:
+        for i, seed in enumerate(args.seeds):
+            got = scored["totals"]["fresh_raw"][seed]
+            if got != expect_fresh_raw[i]:
+                mismatches.append(
+                    f"fresh raw v3 seed {seed}: got {got}/12, "
+                    f"expected {expect_fresh_raw[i]}/12")
     if expect_heldout is not None:
         for i, seed in enumerate(args.seeds):
             got = scored["totals"]["held-out"][seed]
@@ -505,14 +736,17 @@ def main(argv=None):
                        + ". The totals above are what this run produced; "
                        "the filed claim did not reproduce.")
         print(f"judge: CLAIM CHECK FAILED: {claim_check}", file=sys.stderr)
-    elif expect_fresh is not None or expect_heldout is not None:
+    elif (expect_fresh is not None or expect_fresh_raw is not None
+          or expect_heldout is not None):
         claim_check = "MATCH: computed totals equal the expected totals."
         print(f"judge: {claim_check}", flush=True)
     report["claim_check"] = claim_check
     write_report(out_dir, report)
 
-    print(f"judge: fresh per seed: "
+    print(f"judge: fresh diagnostic-corrected per seed: "
           f"{[scored['totals']['fresh'][s] for s in args.seeds]}/12; "
+          f"fresh raw v3 per seed: "
+          f"{[scored['totals']['fresh_raw'][s] for s in args.seeds]}/12; "
           f"held-out per seed: "
           f"{[scored['totals']['held-out'][s] for s in args.seeds]}/9",
           flush=True)
