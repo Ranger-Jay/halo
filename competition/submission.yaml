@@ -36,7 +36,7 @@ finetune:
   eval_data: "fresh-eval/fresh-eval-cases.jsonl and data/eval_mouse_jobs_narrow.jsonl"
   post: "X_POST_URL_TBD"
 partner:
-  used: "Modal credits for training/eval, OpenRouter gpt-oss-120b dataset generation, Lovable writeup hosting"
+  used: "Modal (training and evaluation on credits), OpenRouter (dataset row generation with openai/gpt-oss-120b), Hugging Face (public pinned models and datasets), Lovable (writeup hosting). Credits only, $0 billed."
   url: "WRITEUP_URL_TBD"
   video: ""
 final_review: false
@@ -45,6 +45,6 @@ builds_on: []
 writeup: "WRITEUP_URL_TBD"
 artifacts: []
 agents: []
-notes: "Credits only, $0 billed. Team lead: @Ranger-Jay. Update-aware smoke detector flags are triage only, no claim."
+notes: "Credits only, $0 billed. Team lead: @Ranger-Jay. Update-aware smoke detector flags are triage only, no claim. Platforms and reproduction: see SUBMISSION.md. Writeup and X URLs fill after publish/post, before final_review."
 limitations: "Bed regressed 3/3 to 1/3. Jokes 0/5 to 1/5. Live judge Dec 11: fresh programmatic 8/8/8 of 12 vs expect 9, mismatch explained: L4 live 8/12 from reminder free-text exact-match, H100 rerun log 9/12x3 RC0 claim matches; headline /17 includes blind components. Small eval sets."
 extra: {model: "Qwen/Qwen3-VL-8B-Instruct"}
