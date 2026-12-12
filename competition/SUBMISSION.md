@@ -29,3 +29,8 @@ Writeup is live at the URL above. X post URL is filled in after posting, before 
 
 Shared loader: both update-aware smoke arms route through one shared Inkling loader (AutoProcessor tokenizer + AutoModelForImageTextToText, pinned base revision; generic fallback never tried; only the trained arm attaches the pinned PEFT adapter). Dataset code: tracks/ft-inkling/build_inkling_dataset.py (canonicalizes the shared 8,258 rows) + configs/build_distill_dataset_narrow.py.
 Writeup: https://mouse-cosmic-home.lovable.app/ft-writeup (verified live). final_review false, not filed.
+
+## V6 evidence/code in branch
+
+Dataset builder code in branch: tracks/ft-inkling/build_inkling_dataset.py (canonicalizes the shared 8,258 rows) + configs/build_distill_dataset_narrow.py. Shared loader: both update-aware smoke arms route through one shared Inkling loader; only the trained arm attaches the pinned PEFT adapter.
+final_review false, not filed. X post URL still TBD.
