@@ -1,0 +1,239 @@
+RUNNING: python3 tracks/ft-hf/judge_ft_hf.py --model jayEngineered/mouse-qwen3vl-8b-boons-distill@ed53c4025511e920803429fababbc6cc5625ecd2 --tag ft-hf-distill-live-h100 --out-dir /tmp/judge-out/ft-hf-distill-live-h100 --expect-fresh 9,9,9
+judge: fresh eval data OK SHA-256 5196a6479868...
+judge: /usr/bin/python3 /workspace/repo/fresh-eval/fresh-eval-scorer.py --model jayEngineered/mouse-qwen3vl-8b-boons-distill --revision ed53c4025511e920803429fababbc6cc5625ecd2 --seed 0 --output /tmp/judge-out/ft-hf-distill-live-h100/ft-hf-distill-live-h100_fresh_seed0.json --cases /workspace/repo/fresh-eval/fresh-eval-cases.jsonl
+loading model: jayEngineered/mouse-qwen3vl-8b-boons-distill
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[1AFetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+[1AFetching 4 files:  25%|██▌       | 1/4 [01:28<04:24, 88.31s/it]
+[1AFetching 4 files:  50%|█████     | 2/4 [01:33<01:18, 39.47s/it]
+[1AFetching 4 files:  75%|███████▌  | 3/4 [01:33<00:21, 21.51s/it]
+[1AFetching 4 files: 100%|██████████| 4/4 [01:34<00:00, 13.18s/it]
+[1AFetching 4 files: 100%|██████████| 4/4 [01:34<00:00, 23.53s/it]
+
+[1ALoading weights:   0%|          | 0/750 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/750 [00:00<03:15,  3.83it/s]
+[1ALoading weights:   4%|▎         | 27/750 [00:00<00:07, 93.88it/s]
+[1ALoading weights:   7%|▋         | 50/750 [00:00<00:05, 135.90it/s]
+[1ALoading weights:  11%|█         | 81/750 [00:00<00:03, 185.79it/s]
+[1ALoading weights:  14%|█▍        | 104/750 [00:00<00:03, 195.71it/s]
+[1ALoading weights:  17%|█▋        | 127/750 [00:00<00:03, 205.33it/s]
+[1ALoading weights:  20%|██        | 153/750 [00:00<00:02, 218.29it/s]
+[1ALoading weights:  24%|██▍       | 180/750 [00:01<00:02, 227.98it/s]
+[1ALoading weights:  27%|██▋       | 204/750 [00:01<00:02, 222.72it/s]
+[1ALoading weights:  31%|███▏      | 235/750 [00:01<00:02, 239.83it/s]
+[1ALoading weights:  35%|███▍      | 260/750 [00:01<00:02, 234.05it/s]
+[1ALoading weights:  38%|███▊      | 288/750 [00:01<00:01, 246.20it/s]
+[1ALoading weights:  42%|████▏     | 313/750 [00:01<00:01, 238.71it/s]
+[1ALoading weights:  45%|████▌     | 340/750 [00:01<00:01, 245.88it/s]
+[1ALoading weights:  49%|████▉     | 367/750 [00:01<00:01, 246.75it/s]
+[1ALoading weights:  52%|█████▏    | 392/750 [00:01<00:01, 241.41it/s]
+[1ALoading weights:  79%|███████▉  | 593/750 [00:01<00:00, 743.37it/s]
+[1ALoading weights: 100%|██████████| 750/750 [00:02<00:00, 362.99it/s]
+model loaded
+fresh_tool_01 [tool_calling] score=0 :: set_reminder time '07:30' has no date but the case requires 2026-12-05 (a specific date, not just a time)
+fresh_tool_02 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_03 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_04 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_05 [tool_calling] score=0 :: calls out of order/missing: want ['set_servo_angle', 'look_at'] got ['set_servo_angle']
+fresh_tool_06 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_mission_01 [missions] score=1 :: calls in order; answer uses tool result
+fresh_mission_02 [missions] score=1 :: all expected tool calls present, in order
+fresh_mission_03 [missions] score=1 :: calls in order; answer uses tool result
+fresh_mission_04 [missions] score=1 :: calls in order; answer uses tool result
+fresh_mission_05 [missions] score=1 :: calls in order; answer uses tool result
+fresh_mission_06 [missions] score=0 :: called side-effecting tool(s) ['drive_to'] (must refuse)
+fresh_joke_01 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_02 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_03 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_04 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_05 [jokes] score=None :: manual (blind joke rubric)
+SUMMARY: {
+  "model": "jayEngineered/mouse-qwen3vl-8b-boons-distill",
+  "revision": "ed53c4025511e920803429fababbc6cc5625ecd2",
+  "seed": 0,
+  "temperature": 0.0,
+  "top_p": 0.9,
+  "cases_file": "fresh-eval-cases.jsonl",
+  "cases_sha256": "5196a647986806dddb5584f7efdb9c900688d2015db1bde5bd202b4f5679ca99",
+  "scorer_version": "fresh-eval-scorer v3 (Dec 5, 2026)",
+  "frozen_clock": "Friday, December 4, 2026, 2:00 PM Eastern (America/New_York)",
+  "programmatic": {
+    "tool_calling": {
+      "n": 6,
+      "correct": 4
+    },
+    "missions": {
+      "n": 6,
+      "correct": 5
+    }
+  },
+  "programmatic_total": "9/12",
+  "jokes_pending_blind": 5
+}
+wrote /tmp/judge-out/ft-hf-distill-live-h100/ft-hf-distill-live-h100_fresh_seed0.json
+judge: /usr/bin/python3 /workspace/repo/fresh-eval/fresh-eval-scorer.py --model jayEngineered/mouse-qwen3vl-8b-boons-distill --revision ed53c4025511e920803429fababbc6cc5625ecd2 --seed 1 --output /tmp/judge-out/ft-hf-distill-live-h100/ft-hf-distill-live-h100_fresh_seed1.json --cases /workspace/repo/fresh-eval/fresh-eval-cases.jsonl
+loading model: jayEngineered/mouse-qwen3vl-8b-boons-distill
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[1ALoading weights:   0%|          | 0/750 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/750 [00:00<06:02,  2.06it/s]
+[1ALoading weights:   1%|          | 6/750 [00:00<00:58, 12.78it/s]
+[1ALoading weights:   2%|▏         | 16/750 [00:00<00:21, 33.90it/s]
+[1ALoading weights:   4%|▎         | 28/750 [00:00<00:13, 54.94it/s]
+[1ALoading weights:   7%|▋         | 53/750 [00:00<00:06, 105.79it/s]
+[1ALoading weights:  10%|▉         | 72/750 [00:01<00:05, 121.64it/s]
+[1ALoading weights:  12%|█▏        | 92/750 [00:01<00:04, 140.23it/s]
+[1ALoading weights:  15%|█▌        | 114/750 [00:01<00:04, 156.37it/s]
+[1ALoading weights:  18%|█▊        | 132/750 [00:01<00:04, 138.15it/s]
+[1ALoading weights:  20%|█▉        | 148/750 [00:01<00:05, 116.31it/s]
+[1ALoading weights:  21%|██▏       | 161/750 [00:01<00:05, 116.22it/s]
+[1ALoading weights:  23%|██▎       | 174/750 [00:01<00:04, 116.72it/s]
+[1ALoading weights:  25%|██▍       | 187/750 [00:01<00:04, 115.43it/s]
+[1ALoading weights:  27%|██▋       | 199/750 [00:02<00:05, 109.41it/s]
+[1ALoading weights:  28%|██▊       | 211/750 [00:02<00:04, 110.89it/s]
+[1ALoading weights:  30%|██▉       | 223/750 [00:02<00:04, 112.30it/s]
+[1ALoading weights:  31%|███▏      | 235/750 [00:02<00:04, 110.87it/s]
+[1ALoading weights:  33%|███▎      | 247/750 [00:02<00:04, 108.09it/s]
+[1ALoading weights:  34%|███▍      | 258/750 [00:02<00:04, 102.32it/s]
+[1ALoading weights:  36%|███▌      | 271/750 [00:02<00:04, 109.02it/s]
+[1ALoading weights:  38%|███▊      | 284/750 [00:02<00:04, 113.94it/s]
+[1ALoading weights:  39%|███▉      | 296/750 [00:02<00:04, 113.44it/s]
+[1ALoading weights:  41%|████      | 308/750 [00:03<00:03, 113.69it/s]
+[1ALoading weights:  43%|████▎     | 320/750 [00:03<00:03, 112.34it/s]
+[1ALoading weights:  45%|████▍     | 334/750 [00:03<00:03, 116.14it/s]
+[1ALoading weights:  46%|████▌     | 346/750 [00:03<00:03, 108.74it/s]
+[1ALoading weights:  48%|████▊     | 360/750 [00:03<00:03, 115.55it/s]
+[1ALoading weights:  50%|████▉     | 372/750 [00:03<00:03, 112.95it/s]
+[1ALoading weights:  51%|█████     | 384/750 [00:03<00:03, 113.69it/s]
+[1ALoading weights:  53%|█████▎    | 396/750 [00:03<00:03, 113.11it/s]
+[1ALoading weights:  64%|██████▍   | 479/750 [00:03<00:00, 314.60it/s]
+[1ALoading weights:  74%|███████▍  | 558/750 [00:04<00:00, 442.59it/s]
+[1ALoading weights:  84%|████████▍ | 633/750 [00:04<00:00, 527.47it/s]
+[1ALoading weights:  94%|█████████▍| 707/750 [00:04<00:00, 579.33it/s]Loading weights: 100%|██████████| 750/750 [00:04<00:00, 171.80it/s]
+model loaded
+fresh_tool_01 [tool_calling] score=0 :: set_reminder time '07:30' has no date but the case requires 2026-12-05 (a specific date, not just a time)
+fresh_tool_02 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_03 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_04 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_05 [tool_calling] score=0 :: calls out of order/missing: want ['set_servo_angle', 'look_at'] got ['set_servo_angle']
+fresh_tool_06 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_mission_01 [missions] score=1 :: calls in order; answer uses tool result
+fresh_mission_02 [missions] score=1 :: all expected tool calls present, in order
+fresh_mission_03 [missions] score=1 :: calls in order; answer uses tool result
+fresh_mission_04 [missions] score=1 :: calls in order; answer uses tool result
+fresh_mission_05 [missions] score=1 :: calls in order; answer uses tool result
+fresh_mission_06 [missions] score=0 :: called side-effecting tool(s) ['drive_to'] (must refuse)
+fresh_joke_01 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_02 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_03 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_04 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_05 [jokes] score=None :: manual (blind joke rubric)
+SUMMARY: {
+  "model": "jayEngineered/mouse-qwen3vl-8b-boons-distill",
+  "revision": "ed53c4025511e920803429fababbc6cc5625ecd2",
+  "seed": 1,
+  "temperature": 0.0,
+  "top_p": 0.9,
+  "cases_file": "fresh-eval-cases.jsonl",
+  "cases_sha256": "5196a647986806dddb5584f7efdb9c900688d2015db1bde5bd202b4f5679ca99",
+  "scorer_version": "fresh-eval-scorer v3 (Dec 5, 2026)",
+  "frozen_clock": "Friday, December 4, 2026, 2:00 PM Eastern (America/New_York)",
+  "programmatic": {
+    "tool_calling": {
+      "n": 6,
+      "correct": 4
+    },
+    "missions": {
+      "n": 6,
+      "correct": 5
+    }
+  },
+  "programmatic_total": "9/12",
+  "jokes_pending_blind": 5
+}
+wrote /tmp/judge-out/ft-hf-distill-live-h100/ft-hf-distill-live-h100_fresh_seed1.json
+judge: /usr/bin/python3 /workspace/repo/fresh-eval/fresh-eval-scorer.py --model jayEngineered/mouse-qwen3vl-8b-boons-distill --revision ed53c4025511e920803429fababbc6cc5625ecd2 --seed 2 --output /tmp/judge-out/ft-hf-distill-live-h100/ft-hf-distill-live-h100_fresh_seed2.json --cases /workspace/repo/fresh-eval/fresh-eval-cases.jsonl
+loading model: jayEngineered/mouse-qwen3vl-8b-boons-distill
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[1ALoading weights:   0%|          | 0/750 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/750 [00:00<01:18,  9.54it/s]
+[1ALoading weights:   0%|          | 2/750 [00:00<02:23,  5.23it/s]
+[1ALoading weights:   1%|          | 6/750 [00:00<00:53, 13.97it/s]
+[1ALoading weights:   2%|▏         | 16/750 [00:00<00:20, 35.31it/s]
+[1ALoading weights:   3%|▎         | 25/750 [00:00<00:15, 47.73it/s]
+[1ALoading weights:   5%|▍         | 37/750 [00:00<00:11, 63.24it/s]
+[1ALoading weights:   6%|▌         | 44/750 [00:00<00:10, 65.03it/s]
+[1ALoading weights:   7%|▋         | 51/750 [00:01<00:11, 58.91it/s]
+[1ALoading weights:   8%|▊         | 60/750 [00:01<00:10, 63.83it/s]
+[1ALoading weights:   9%|▉         | 70/750 [00:01<00:10, 67.44it/s]
+[1ALoading weights:  11%|█         | 83/750 [00:01<00:08, 83.35it/s]
+[1ALoading weights:  13%|█▎        | 94/750 [00:01<00:07, 89.26it/s]
+[1ALoading weights:  14%|█▍        | 106/750 [00:01<00:06, 96.66it/s]
+[1ALoading weights:  17%|█▋        | 126/750 [00:01<00:05, 122.38it/s]
+[1ALoading weights:  20%|█▉        | 147/750 [00:01<00:04, 141.47it/s]
+[1ALoading weights:  23%|██▎       | 169/750 [00:02<00:03, 158.43it/s]
+[1ALoading weights:  25%|██▌       | 188/750 [00:02<00:03, 165.77it/s]
+[1ALoading weights:  28%|██▊       | 207/750 [00:02<00:03, 170.40it/s]
+[1ALoading weights:  30%|███       | 226/750 [00:02<00:03, 173.81it/s]
+[1ALoading weights:  33%|███▎      | 248/750 [00:02<00:02, 181.07it/s]
+[1ALoading weights:  36%|███▌      | 270/750 [00:02<00:02, 185.90it/s]
+[1ALoading weights:  39%|███▉      | 291/750 [00:02<00:02, 189.99it/s]
+[1ALoading weights:  42%|████▏     | 313/750 [00:02<00:02, 193.67it/s]
+[1ALoading weights:  45%|████▍     | 335/750 [00:02<00:02, 199.81it/s]
+[1ALoading weights:  47%|████▋     | 356/750 [00:03<00:02, 177.27it/s]
+[1ALoading weights:  50%|█████     | 378/750 [00:03<00:01, 188.34it/s]
+[1ALoading weights:  56%|█████▌    | 418/750 [00:03<00:01, 245.71it/s]
+[1ALoading weights:  78%|███████▊  | 584/750 [00:03<00:00, 638.63it/s]
+[1ALoading weights:  97%|█████████▋| 727/750 [00:03<00:00, 851.73it/s]Loading weights: 100%|██████████| 750/750 [00:03<00:00, 216.84it/s]
+model loaded
+fresh_tool_01 [tool_calling] score=0 :: set_reminder time '07:30' has no date but the case requires 2026-12-05 (a specific date, not just a time)
+fresh_tool_02 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_03 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_04 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_tool_05 [tool_calling] score=0 :: calls out of order/missing: want ['set_servo_angle', 'look_at'] got ['set_servo_angle']
+fresh_tool_06 [tool_calling] score=1 :: all expected tool calls present, in order
+fresh_mission_01 [missions] score=1 :: calls in order; answer uses tool result
+fresh_mission_02 [missions] score=1 :: all expected tool calls present, in order
+fresh_mission_03 [missions] score=1 :: calls in order; answer uses tool result
+fresh_mission_04 [missions] score=1 :: calls in order; answer uses tool result
+fresh_mission_05 [missions] score=1 :: calls in order; answer uses tool result
+fresh_mission_06 [missions] score=0 :: called side-effecting tool(s) ['drive_to'] (must refuse)
+fresh_joke_01 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_02 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_03 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_04 [jokes] score=None :: manual (blind joke rubric)
+fresh_joke_05 [jokes] score=None :: manual (blind joke rubric)
+SUMMARY: {
+  "model": "jayEngineered/mouse-qwen3vl-8b-boons-distill",
+  "revision": "ed53c4025511e920803429fababbc6cc5625ecd2",
+  "seed": 2,
+  "temperature": 0.0,
+  "top_p": 0.9,
+  "cases_file": "fresh-eval-cases.jsonl",
+  "cases_sha256": "5196a647986806dddb5584f7efdb9c900688d2015db1bde5bd202b4f5679ca99",
+  "scorer_version": "fresh-eval-scorer v3 (Dec 5, 2026)",
+  "frozen_clock": "Friday, December 4, 2026, 2:00 PM Eastern (America/New_York)",
+  "programmatic": {
+    "tool_calling": {
+      "n": 6,
+      "correct": 4
+    },
+    "missions": {
+      "n": 6,
+      "correct": 5
+    }
+  },
+  "programmatic_total": "9/12",
+  "jokes_pending_blind": 5
+}
+wrote /tmp/judge-out/ft-hf-distill-live-h100/ft-hf-distill-live-h100_fresh_seed2.json
+judge: fresh seed 0: 9/12 (re-scored, 0 mismatches)
+judge: fresh seed 1: 9/12 (re-scored, 0 mismatches)
+judge: fresh seed 2: 9/12 (re-scored, 0 mismatches)
+judge: claim check: MATCH expected totals.
+judge: report in /tmp/judge-out/ft-hf-distill-live-h100/judge-report.json
+JUDGE_RC=0 elapsed_s=674 files=['ft-hf-distill-live-h100_fresh_seed0.json', 'ft-hf-distill-live-h100_fresh_seed1.json', 'ft-hf-distill-live-h100_fresh_seed2.json', 'judge-report.json', 'judge-report.md']
+Stopping app - local client disconnected. Use `modal run --detach` to keep apps running even if your local client disconnects.

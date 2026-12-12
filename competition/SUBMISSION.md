@@ -27,5 +27,10 @@ Writeup is live at the URL above. X post URL is filled in after posting, before 
 
 ## Buddy v5 fixes
 
-H100 log: judge-receipts/modal-recovered-ft-hf-h100.log in the v5 package (fresh programmatic 9/12 x3 seeds, JUDGE_RC=0, claim MATCH). Blind join: ft-hf-blind-unsealed-results-2026-12-11.md in the v5 package (28 packet IDs joined after exact set match; base 8.67/17, distill 10.33/17, Bed 3/3 to 1/3). L4 live 8/12 disclosed.
+H100 log: tracks/ft-hf/judge-receipts/modal-recovered-ft-hf-h100.log in this branch (fresh programmatic 9/12 x3 seeds, JUDGE_RC=0, claim MATCH). Blind join: tracks/ft-hf/judge-receipts/ft-hf-blind-unsealed-results-2026-12-11.md in this branch (28 packet IDs joined after exact set match; base 8.67/17, distill 10.33/17, Bed 3/3 to 1/3). L4 live 8/12 disclosed.
 Writeup: https://mouse-cosmic-home.lovable.app/ft-writeup (verified live). final_review false, not filed.
+
+## V6 evidence/code in branch
+
+Evidence in branch: tracks/ft-hf/judge-receipts/modal-recovered-ft-hf-h100.log (fresh programmatic 9/12 x3 seeds, JUDGE_RC=0, claim MATCH) and tracks/ft-hf/judge-receipts/ft-hf-blind-unsealed-results-2026-12-11.md (28 packet IDs joined after exact set match; base 8.67/17, distill 10.33/17, Bed 3/3 to 1/3). L4 live 8/12 disclosed.
+final_review false, not filed. X post URL still TBD.
