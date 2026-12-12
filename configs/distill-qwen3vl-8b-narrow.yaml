@@ -1,0 +1,82 @@
+# Teacher distillation — Qwen3-VL-8B student from Qwen3-VL-32B teacher.
+# Main run of the Mouse pipeline: the 32B vision teacher teaches the 8B
+# student on the NARROWED Mouse data: Boons personality only (no
+# Buddy/C3PO, no companion), no chess, no vision. Jokes, missions,
+# reminders/schedules, tool calling, multi-turn, help-asking, memory,
+# refusals, spoken style, check-ins — all in the Boons voice.
+#
+# Adapted from the shipped text recipe
+# examples/distillation/qwen3_5/distill-qwen3.5-9b-from-qwen3.6-35b-a3b.yaml.
+# No Qwen3-VL distillation example ships; the only VLM distillation
+# example is lfm2 self-distill. This config follows the qwen3_5 teacher
+# recipe's keys and adds the VLM data path (the `image` column in the
+# dataset declares the run VLM; there is no `images_field` key on the
+# distillation script arguments).
+#
+# Launch (from the Halo checkout root, 8 GPUs):
+#   whitehalo launch teacher-distill configs/distill-qwen3vl-8b-narrow.yaml --nproc 8
+# or:
+#   torchrun --nproc_per_node=8 scripts/training/distillation/teacher_distill.py configs/distill-qwen3vl-8b-narrow.yaml
+#
+# Smoke test before the full run (2 GPUs, 5 steps, no save, no logging):
+#   torchrun --nproc_per_node=2 scripts/training/distillation/teacher_distill.py configs/distill-qwen3vl-8b-narrow.yaml --max_steps=5 --save_strategy=no --report_to=none
+#
+# GPU: 8x H100 (80 GB). The 32B teacher is never parallelized, so every
+# rank holds a full bf16 copy (~64 GB) beside its share of the student.
+# LoRA on the student keeps optimizer memory small. On 8x B200 it also
+# fits. Do not run this on fewer than 8 GPUs: a single rank cannot hold
+# the 32B teacher plus the student.
+#
+# Dataset: mouse-data/mouse-distill-narrow.jsonl, built by
+# configs/build_distill_dataset_narrow.py (Boons-only, no chess/vision).
+# The data dir must be copied to <checkout>/mouse-data/ before launch,
+# and the launch CWD must be the checkout root.
+
+model_name_or_path: Qwen/Qwen3-VL-8B-Instruct
+teacher_model: Qwen/Qwen3-VL-32B-Instruct
+distill_loss: kl_divergence
+distill_alpha: 0.5
+dataset: mouse-data/mouse-distill-narrow.jsonl
+conversation_field: messages
+test_size: 0.02
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+num_train_epochs: 1.0
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+gradient_checkpointing: true
+max_length: 4096
+assistant_message_template: "<|im_start|>assistant\n"
+output_dir: checkpoints/distill-qwen3vl-8b-narrow
+save_steps: 25
+eval_strategy: steps
+eval_steps: 50
+save_total_limit: 5
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+run_name: distill-qwen3vl-8b-narrow
+use_peft: true
+lora_r: 16
+lora_alpha: 16
+lora_target_modules:
+- q_proj
+- v_proj
+- k_proj
+- o_proj
+- down_proj
+- up_proj
+- gate_proj
+- embed_tokens
+- lm_head
+# chat_template / pad_token / eos_token left unset: the Qwen3-VL bundled
+# tokenizer and template are used. The vision tower is frozen: LoRA
+# targets the language-model projections only, and adapters freeze the
+# base already, so the tower never trains in this run.
+weight_decay: 0.01
+dataloader_num_workers: 2
+remove_unused_columns: false
+attn_implementation: sdpa

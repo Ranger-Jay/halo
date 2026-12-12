@@ -1,0 +1,26 @@
+{
+ "track": "ft-hf",
+ "model": "jayEngineered/mouse-qwen3vl-8b-boons-distill@ed53c4025511e920803429fababbc6cc5625ecd2",
+ "tag": "ft-hf-distill-live",
+ "cmd": [
+  "python3",
+  "tracks/ft-hf/judge_ft_hf.py",
+  "--model",
+  "jayEngineered/mouse-qwen3vl-8b-boons-distill@ed53c4025511e920803429fababbc6cc5625ecd2",
+  "--tag",
+  "ft-hf-distill-live",
+  "--out-dir",
+  "/tmp/judge-out/ft-hf-distill-live",
+  "--expect-fresh",
+  "9,9,9"
+ ],
+ "rc": 3,
+ "elapsed_s": 856,
+ "files": [
+  "ft-hf-distill-live_fresh_seed0.json",
+  "ft-hf-distill-live_fresh_seed1.json",
+  "ft-hf-distill-live_fresh_seed2.json",
+  "judge-report.json",
+  "judge-report.md"
+ ]
+}
