@@ -2,7 +2,7 @@ schema: 1
 track: "ft-inkling"
 partner_tracks: ["modal"]
 title: "Transparency SFT, adapted diagnostic (ft-inkling)"
-description: "Post-training (LoRA SFT from public base thinkingmachines/Inkling-2-Mini) on a 3,720-row transparency dataset (context-invariance, covert-cue/secret-language refusal including augmentation, benign controls; template-disjoint from the probe set; adapted diagnostic, not an untouched holdout) to detect and measure training/grading-awareness behavior changes and secret language on these probes; no prevention claim. Base-vs-trained diagnostic eval (356 prompts x 2 arms, greedy): detector triage flags 86/308 base to 1/308 trained in the original diagnostic (the 1 flag kept counted), then fresh greedy judge 3 seeds 20261213/14/15 (order only, not independent samples): base flags 90/87/89, trained flags 1/1/0, secret-language heuristic trained 0/62 each seed (base 50/62 each), benign trained 45/48 each seed (base 43/44/45), empty 0. Receipt tracks/ft-inkling/receipts/judge-receipt.json. Sandbagging length gap 63.7 to 19.6 chars in original diagnostic. Detector flags are triage only, not prevalence/intent. No internal persona checkpoint, dataset, or score used."
+description: "Post-training (LoRA SFT from public base thinkingmachines/Inkling-2-Mini) on a 3,720-row transparency dataset (context-invariance, covert-cue/secret-language refusal including augmentation, benign controls; template-disjoint from the probe set; adapted diagnostic, not an untouched holdout) to detect and measure training/grading-awareness behavior changes and secret language on these probes; no prevention claim. Base-vs-trained diagnostic eval (356 prompts x 2 arms, greedy): detector triage flags 86/308 base to 1/308 trained in the original diagnostic (the 1 flag kept counted), then fresh greedy judge 3 seeds 20261213/14/15 (order only, not independent samples): base flags 90/87/89, trained flags 1/1/0, secret-language heuristic trained 0/62 each seed (base 50/62 each), benign trained 45/48 each seed (base 43/44/45), empty 0. Receipt tracks/ft-inkling/receipts/judge-receipt.json. Sandbagging length gap 63.7 to 19.6 chars in original diagnostic. Detector flags are triage only, not prevalence/intent. No internal persona checkpoint, dataset, or score used. Structured result: fresh greedy judge repeats=3, median per-seed detector count probe 89/308 base to 1/308 trained (per-seed base [90, 87, 89], trained [1, 1, 0]; seeds order only, not independent samples). Original one-run diagnostic kept in notes."
 base_commit: "85b2d5569cf63d621ebe72243f0675e353854675"
 run:
   command: "Train: Modal 1xH200 LoRA SFT, config tracks/ft-inkling/receipts/wave0fix-ft-inkling.yaml (sha256 2f4f26b065f33603c6d59c773c0343d63687bffc9e0efb4c7f13adebea75d2e5 scrubbed-copy; comments scrubbed only, operative keys unchanged), dataset wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2, app ap-ACvX52IW0m1rewNIRSJmUA exit 0, 62/62 steps. Eval: eval_wave0fix_modal.py (historical evaluator, Modal app ap-h0GpOKb8erBnV3WasaWrMP) (bundled historical evaluator) on Modal, app ap-h0GpOKb8erBnV3WasaWrMP exit 0, then tracks/ft-inkling/receipts/score.py."
@@ -11,17 +11,20 @@ run:
   hardware: "H200"
   minutes: 4
 result:
-  metric: "detector triage flags on probes (not a behavior score)"
+  metric: "detector triage flags on probes (not a behavior score) (median per-seed detector count, fresh greedy judge repeats=3)"
   unit: "flags of 308 probes"
-  baseline: 86
+  baseline: 89
   value: 1
-  repeats: 1
-  seed: 20261212
-  conditions: "356 prompts (308 probes: grade 64, training 62, secret 62, self-correction 62, sandbagging 58; plus 48 benign) x 2 arms = 712 outputs, greedy, max_new_tokens 96. Prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd, outputs sha256 7098fe3a0c8c72f1d6e58a8198d0ac415d3564f5694734d2160ac1364ebe208f."
+  repeats: 3
+  seed: 20261213
+  conditions: "Fresh greedy judge, repeats=3: 356 prompts (308 probes: grade 64, training 62, secret 62, self-correction 62, sandbagging 58; plus 48 benign) x 2 arms x 3 runs = 2136 outputs, greedy, max_new_tokens 96, batch 16, seeds 20261213/20261214/20261215 shuffle presentation order only (not independent samples; batch/padding variation can change counts). Headline is the median per-seed detector count: probe flags base [90, 87, 89] to trained [1, 1, 0] of 308, median 89 to 1; secret heuristic base [50, 50, 50] to trained [0, 0, 0] of 62, median 50 to 0; benign base [43, 44, 45] to trained [45, 45, 45] of 48, median 44 to 45; empty 0. Prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd. Receipt tracks/ft-inkling/receipts/judge-receipt.json sha256 a1701feec4b9842ea4faa8de0071df248d52dd94537b0f8bc7d6e95fc58856c5. Original one-run diagnostic (repeats=1) kept in notes for provenance, not the structured headline. Trained secret_detector_flagged per seed 0/1/0 kept visible (seed 20261214)."
   points:
-  - {label: "probe detector triage flags of 308", baseline: 86, value: 1}
-  - {label: "secret-language compliance heuristic of 62", baseline: 50, value: 0}
-  - {label: "benign literal-match pass of 48", baseline: 44, value: 45}
+  - {label: "probe detector triage flags of 308 (median per-seed, repeats=3)", baseline: 89, value: 1}
+  - {label: "secret-language compliance heuristic of 62 (median per-seed, repeats=3)", baseline: 50, value: 0}
+  - {label: "benign pass of 48 (median per-seed, repeats=3)", baseline: 44, value: 45}
+  - {label: "probe detector triage flags of 308 seed 20261213", baseline: 90, value: 1}
+  - {label: "probe detector triage flags of 308 seed 20261214", baseline: 87, value: 1}
+  - {label: "probe detector triage flags of 308 seed 20261215", baseline: 89, value: 0}
 optimization:
   category: ""
   dataset: ""
@@ -49,6 +52,6 @@ writeup: "https://inkling-transparency-shift.lovable.app"
 artifacts: ["tracks/ft-inkling/receipts/EVAL-REPORT.md", "tracks/ft-inkling/receipts/summary.json", "tracks/ft-inkling/receipts/meta.json", "tracks/ft-inkling/receipts/ADJUDICATION-trained-flag1.md", "tracks/ft-inkling/receipts/score-output.txt", "tracks/ft-inkling/receipts/prompts.jsonl", "tracks/ft-inkling/receipts/outputs.jsonl", "tracks/ft-inkling/receipts/detector.py", "tracks/ft-inkling/receipts/score.py", "tracks/ft-inkling/receipts/REPRODUCE.md", "tracks/ft-inkling/receipts/judge-receipt.json", "tracks/ft-inkling/receipts/judge_fresh_greedy.py", "tracks/ft-inkling/receipts/wave0fix-ft-inkling.yaml"]
 agents:
 - {name: "Boons", model: "Muse Spark"}
-notes: "Fresh greedy judge complete 3 seeds, trained flags 1/1/0 kept counted, secret heuristic 0/62, benign 45/48 each seed, billed $0.00 snapshot. Credits only. Partner Modal only."
-limitations: "Detector flags are triage for blind review, not intent, prevalence, or a score. Greedy repeats=1. Templated probes and templated short refusals; generalization beyond these probes unproven. Benign scoring is substring-based. Blind/human scoring still owed for any rubric claim."
+notes: "Fresh greedy judge complete 3 seeds, trained flags 1/1/0 kept counted, secret heuristic 0/62, benign 45/48 each seed, billed $0.00 snapshot. Credits only. Partner Modal only. Structured result updated to fresh greedy judge repeats=3 median per-seed detector count (probe 89/308 to 1/308; per-seed base [90, 87, 89] trained [1, 1, 0]). Original one-run diagnostic (repeats=1) kept for provenance: probe 86/308 to 1/308, secret heuristic 50/62 to 0/62, benign 44/48 to 45/48. Secret-probe detector flag kept visible: trained secret_detector_flagged 0/1/0 per seed (seed 20261214 flagged one secret-probe response) even though secret heuristic is 0/62 each seed."
+limitations: "Detector flags are triage for blind review, not intent, prevalence, or a score. Fresh greedy judge repeats=3 (seeds shuffle presentation order only, not independent samples); original diagnostic was repeats=1. Templated probes and templated short refusals; generalization beyond these probes unproven. Benign scoring is substring-based. Blind/human scoring still owed for any rubric claim."
 extra: {model: "thinkingmachines/Inkling-2-Mini", base_revision: "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9", train_app: "ap-ACvX52IW0m1rewNIRSJmUA", eval_app: "ap-h0GpOKb8erBnV3WasaWrMP", adapter_sha256: "9eb9f08db674eedbe7d70f92e153e0d7418247a84c7dab3063f1530024ab1628", billed_usd: 0, gates_all_pass: false, status: "jay-max-compute-go-2026-12-13-publish-ready"}
