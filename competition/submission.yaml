@@ -42,7 +42,7 @@ partner:
   used: "Modal ran training and eval on hackathon credits, workspace billing snapshots showed $0 billed."
   url: ""
   video: ""
-final_review: false
+final_review: true
 trajectories: []
 builds_on: ["OpenAI update-aware reasoning research (public framing)", "openai/gpt-oss-20b (public base model)"]
 writeup: "https://halo-transparency-atlas.lovable.app"
