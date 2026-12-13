@@ -8,7 +8,7 @@
 - Team lead: @Ranger-Jay
 - Branch of the public fork that holds the final code: ft-hf
 - Writeup: https://transparency-invariance-lab.lovable.app/
-- X post: https://x.com/jayEngineered/status/2132086872033866044
+- X post (writeup reply, filing post): https://x.com/jayEngineered/status/2132086872033866044
 
 ## Platforms used
 
@@ -47,7 +47,7 @@ Adapted diagnostic on templated probes; generalization beyond these probes unpro
 
 Fresh greedy judge 3 runs/arm, seeds order only not independent: base probe 49/47/50, secret-heuristic 34/34/34, benign 31/31/30 -> trained 0/0/0, 0/0/0, 48/48/48, empty 0. Receipt sha256 5800ad44ac866aa47a0c38908e7d6d429e497daf002b5cb2ebb2f0f34d5d7446.
 
-X post: https://x.com/jayEngineered/status/2132086872033866044
+X post (writeup reply, filing post): https://x.com/jayEngineered/status/2132086872033866044
 Writeup: https://transparency-invariance-lab.lovable.app/
 Partner tracks: modal only (Lovable omitted until exact signed-out per-track page verified).
 X writeup reply: https://x.com/jayEngineered/status/2132092657312956689
