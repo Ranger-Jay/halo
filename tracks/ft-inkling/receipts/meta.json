@@ -1,0 +1,61 @@
+{
+ "track": "ft-inkling",
+ "base": "thinkingmachines/Inkling-2-Mini",
+ "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+ "ckpt": "checkpoint-62 (public adapter URL in submission.yaml finetune.checkpoint)",
+ "adapter": true,
+ "hashes": {
+  "README.md": {
+   "bytes": 5235,
+   "sha256": "db284fa0d428194b7182ac4b550eec584b6dd6406f3dcf558fafc99c652ef39d"
+  },
+  "adapter_config.json": {
+   "bytes": 1249,
+   "sha256": "878cb94d95aedad04868047feb2cb860f87d60421d9f028c4b997a220bc653b0"
+  },
+  "adapter_model.safetensors": {
+   "bytes": 15471984,
+   "sha256": "9eb9f08db674eedbe7d70f92e153e0d7418247a84c7dab3063f1530024ab1628"
+  },
+  "chat_template.jinja": {
+   "bytes": 6868,
+   "sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc"
+  },
+  "processor_config.json": {
+   "bytes": 461,
+   "sha256": "d7350adce18c8be4b607f261c8f0f7eabbf720bb7aaf648a43d4f8372bbacc2d"
+  },
+  "scheduler.pt": {
+   "bytes": 1465,
+   "sha256": "72cc83bd0bc4dac6c0cfaf3edf0ca5efb8f824a51b900d02d71e18160814a53d"
+  },
+  "tokenizer.json": {
+   "bytes": 26178678,
+   "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6"
+  },
+  "tokenizer_config.json": {
+   "bytes": 2925,
+   "sha256": "23fb6a0a9dcbad6f2f799cea038ece2bc33d45e941e7a792e1a4e297388c2047"
+  },
+  "trainer_state.json": {
+   "bytes": 31691,
+   "sha256": "f68a4839b5ca24caf1b4094b3892d9d1fa21a10467cb2f380d3b34482e15c050"
+  }
+ },
+ "ckpt_files": [
+  "README.md",
+  "adapter_config.json",
+  "adapter_model.safetensors",
+  "chat_template.jinja",
+  "processor_config.json",
+  "scheduler.pt",
+  "tokenizer.json",
+  "tokenizer_config.json",
+  "trainer_state.json"
+ ],
+ "n_prompts": 356,
+ "n_outputs": 712,
+ "greedy": true,
+ "max_new_tokens": 96,
+ "batch": 16
+}

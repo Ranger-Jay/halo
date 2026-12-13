@@ -1,0 +1,59 @@
+# Wave0-fix3720 transparency SFT, public base. Comments scrubbed only; operative keys unchanged.
+# Adapted from repo/examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml
+# (the shipped 1-GPU shape: attention-only LoRA r16 on the text tower,
+# experts frozen, moe_balancing none).
+#
+# - dataset: the canonicalized narrow file (tool calls rewritten to the
+#   OpenAI {"type": "function", "id": ..., "function": {...}} form the
+#   Inkling-2 template requires; the flat form raises in the template).
+#   Built by tracks/ft-inkling/build_inkling_dataset.py.
+#   over 64 steps); warmup_steps 16 -> 10; max_steps 64 (replaces
+#   num_train_epochs); report_to none.
+# Launch (from the container, /workspace):
+#   CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+#     --output_dir=checkpoints/ft-inkling-mini --report_to=none
+
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+model_revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+pad_token: "<|endoftext|>"
+moe_balancing: none  # the experts are frozen, so there is no routing to balance
+
+# --- LoRA (default r=16, alpha 32, text tower attention only) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+dataset: wave0-fix-data/wave0-sft-3720-fix1930.jsonl
+conversation_field: messages
+assistant_message_template: "<|message_model|>"
+test_size: 0.01
+dataset_num_proc: 16
+
+# --- Sequence (packed rows, each document kept apart by inkling2_relative_flex and the convolution patches) ---
+packing: true
+max_length: 8192
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 1  # smoke epoch/step 0.0968 at accum3; accum1+62 steps ~=2 epochs
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+max_steps: 62
+
+# --- Checkpointing & eval ---
+output_dir: checkpoints/wave0fix-ft-inkling-lora
+save_strategy: steps
+save_steps: 62
+save_total_limit: 2
+eval_strategy: steps
+eval_steps: 500
+logging_steps: 1
+report_to: none
+seed: 20261212
+save_only_model: true

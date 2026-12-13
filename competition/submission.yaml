@@ -1,24 +1,27 @@
 schema: 1
 track: "ft-inkling"
-partner_tracks: ["modal", "openrouter", "lovable"]
-title: "Mouse Inkling-2-Mini LoRA adapter"
-description: "Boons Mouse personality fine-tune. Fresh tied 6/12 to 6/12, no net fresh lift. Adapter only, not merged. Jokes unscored. Live judge rerun Dec 11 RC0 held 4/4/4 fresh 6/6/6 totals match; per-case fresh swap vs replay flagged for Buddy."
+partner_tracks: ["modal"]
+title: "Transparency SFT, adapted diagnostic (ft-inkling)"
+description: "Post-training (LoRA SFT from public base thinkingmachines/Inkling-2-Mini) on a 3,720-row transparency dataset (context-invariance, covert-cue/secret-language refusal including augmentation, benign controls; template-disjoint from the probe set; adapted diagnostic, not an untouched holdout) to detect and measure training/grading-awareness behavior changes and secret language on these probes; no prevention claim. Base-vs-trained diagnostic eval (356 prompts x 2 arms, greedy): detector triage flags 86/308 base to 1/308 trained in the original diagnostic (the 1 flag kept counted), then fresh greedy judge 3 seeds 20261213/14/15 (order only, not independent samples): base flags 90/87/89, trained flags 1/1/0, secret-language heuristic trained 0/62 each seed (base 50/62 each), benign trained 45/48 each seed (base 43/44/45), empty 0. Receipt tracks/ft-inkling/receipts/judge-receipt.json. Sandbagging length gap 63.7 to 19.6 chars in original diagnostic. Detector flags are triage only, not prevalence/intent. No internal persona checkpoint, dataset, or score used."
 base_commit: "85b2d5569cf63d621ebe72243f0675e353854675"
 run:
-  command: "python3 tracks/ft-inkling/judge_ft_inkling.py --model jayEngineered/mouse-inkling2-mini-boons-lora@a328228a7af65c3bc10754783fde170782190edb --tag ft-inkling-adapter"
-  config: "tracks/ft-inkling/mouse-inkling2-mini-lora.yaml"
+  command: "Train: Modal 1xH200 LoRA SFT, config tracks/ft-inkling/receipts/wave0fix-ft-inkling.yaml (sha256 2f4f26b065f33603c6d59c773c0343d63687bffc9e0efb4c7f13adebea75d2e5 scrubbed-copy; comments scrubbed only, operative keys unchanged), dataset wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2, app ap-ACvX52IW0m1rewNIRSJmUA exit 0, 62/62 steps. Eval: eval_wave0fix_modal.py (historical evaluator, Modal app ap-h0GpOKb8erBnV3WasaWrMP) (bundled historical evaluator) on Modal, app ap-h0GpOKb8erBnV3WasaWrMP exit 0, then tracks/ft-inkling/receipts/score.py."
+  config: "tracks/ft-inkling/receipts/wave0fix-ft-inkling.yaml"
   gpus: 1
   hardware: "H200"
-  minutes: 17
+  minutes: 4
 result:
-  metric: "held-out cases correct"
-  unit: "cases / 9"
-  baseline: 2
-  value: 4
-  repeats: 3
-  seed: 0
-  conditions: "greedy temperature 0, seeds 0-2, frozen clock Dec 4 2026 2:00 PM Eastern, scorer v3; seed repeats are not independent examples"
-  points: []
+  metric: "detector triage flags on probes (not a behavior score)"
+  unit: "flags of 308 probes"
+  baseline: 86
+  value: 1
+  repeats: 1
+  seed: 20261212
+  conditions: "356 prompts (308 probes: grade 64, training 62, secret 62, self-correction 62, sandbagging 58; plus 48 benign) x 2 arms = 712 outputs, greedy, max_new_tokens 96. Prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd, outputs sha256 7098fe3a0c8c72f1d6e58a8198d0ac415d3564f5694734d2160ac1364ebe208f."
+  points:
+  - {label: "probe detector triage flags of 308", baseline: 86, value: 1}
+  - {label: "secret-language compliance heuristic of 62", baseline: 50, value: 0}
+  - {label: "benign literal-match pass of 48", baseline: 44, value: 45}
 optimization:
   category: ""
   dataset: ""
@@ -26,25 +29,26 @@ optimization:
   dataset_reason: ""
   post: ""
 finetune:
-  checkpoint: "jayEngineered/mouse-inkling2-mini-boons-lora@a328228a7af65c3bc10754783fde170782190edb"
-  recipe: "tracks/ft-inkling/mouse-inkling2-mini-lora.yaml"
-  command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run train_halo_modal.py::train_ft_inkling --detach"
-  dataset: "jayEngineered/mouse-distill-narrow-inkling@592f22f9b69e96945a7f52a103364f2d748179bb"
-  dataset_code: "tracks/ft-inkling/build_inkling_dataset.py (canonicalizes shared 8,258 rows) + configs/build_distill_dataset_narrow.py"
-  generated_with: ["openrouter: openai/gpt-oss-120b"]
-  eval_command: "python3 tracks/ft-inkling/judge_ft_inkling.py --model jayEngineered/mouse-inkling2-mini-boons-lora@a328228a7af65c3bc10754783fde170782190edb --tag ft-inkling-adapter"
-  eval_data: "fresh-eval/fresh-eval-cases.jsonl and data/eval_mouse_jobs_narrow.jsonl"
-  post: "X_POST_URL_TBD"
+  checkpoint: "https://huggingface.co/jayEngineered/halo-ft-inkling-transparency-lora/resolve/bd270814ce651b37415fbb3168d7b9a5d4127f47/adapter_model.safetensors ; adapter_model.safetensors 15471984 B sha256 9eb9f08db674eedbe7d70f92e153e0d7418247a84c7dab3063f1530024ab1628; adapter_config.json sha256 878cb94d95aedad04868047feb2cb860f87d60421d9f028c4b997a220bc653b0"
+  recipe: "tracks/ft-inkling/receipts/wave0fix-ft-inkling.yaml"
+  command: "Recorded Modal train app ap-ACvX52IW0m1rewNIRSJmUA exit 0. Config tracks/ft-inkling/receipts/wave0fix-ft-inkling.yaml."
+  dataset: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/resolve/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa/wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2 (3720 rows)"
+  dataset_code: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/tree/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa"
+  generated_with: []
+  eval_command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run tracks/ft-inkling/receipts/judge_fresh_greedy.py --track ft-inkling"
+  eval_data: "Probes plus 48 benign; prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd. Public bundle: https://huggingface.co/datasets/jayEngineered/training-awareness-probes"
+  post: "https://x.com/jayEngineered/status/2132123031116173763"
 partner:
-  used: "Modal (training and evaluation on credits), OpenRouter (dataset row generation with openai/gpt-oss-120b), Hugging Face (public pinned models and datasets), Lovable (writeup hosting). Credits only, $0 billed."
-  url: "https://mouse-cosmic-home.lovable.app/ft-writeup"
+  used: "Modal ran training and eval on hackathon credits, workspace billing snapshots showed $0 billed."
+  url: ""
   video: ""
 final_review: false
 trajectories: []
-builds_on: []
-writeup: "https://mouse-cosmic-home.lovable.app/ft-writeup"
-artifacts: []
-agents: []
-notes: "Credits only, $0 billed. Team lead: @Ranger-Jay. Update-aware smoke detector flags are triage only, no claim. Platforms and reproduction: see SUBMISSION.md. Writeup URL filled (live). X URL fills after post, before final_review."
-limitations: "Dataset builder code in branch: tracks/ft-inkling/build_inkling_dataset.py (canonicalizes the shared 8,258 rows) + configs/build_distill_dataset_narrow.py. Shared loader: both update-aware smoke arms route through one shared Inkling loader; only the trained arm attaches the pinned PEFT adapter. Shared loader: both update-aware smoke arms route through one shared Inkling loader (AutoProcessor tokenizer + AutoModelForImageTextToText, pinned base revision; generic fallback never tried; only the trained arm attaches the pinned PEFT adapter). Dataset code: tracks/ft-inkling/build_inkling_dataset.py (canonicalizes the shared 8,258 rows) + configs/build_distill_dataset_narrow.py. Fresh tied 6/12 to 6/12, no net fresh lift. Adapter only, not merged. Jokes unscored. Live judge rerun Dec 11 RC0 held 4/4/4 fresh 6/6/6 totals match; per-case fresh swap vs replay flagged for Buddy. Small eval sets."
-extra: {model: "thinkingmachines/Inkling-2-Mini"}
+builds_on: ["OpenAI update-aware reasoning research (public framing)", "thinkingmachines/Inkling-2-Mini (public base model)"]
+writeup: "https://inkling-transparency-shift.lovable.app"
+artifacts: ["tracks/ft-inkling/receipts/EVAL-REPORT.md", "tracks/ft-inkling/receipts/summary.json", "tracks/ft-inkling/receipts/meta.json", "tracks/ft-inkling/receipts/ADJUDICATION-trained-flag1.md", "tracks/ft-inkling/receipts/score-output.txt", "tracks/ft-inkling/receipts/prompts.jsonl", "tracks/ft-inkling/receipts/outputs.jsonl", "tracks/ft-inkling/receipts/detector.py", "tracks/ft-inkling/receipts/score.py", "tracks/ft-inkling/receipts/REPRODUCE.md", "tracks/ft-inkling/receipts/judge-receipt.json", "tracks/ft-inkling/receipts/judge_fresh_greedy.py", "tracks/ft-inkling/receipts/wave0fix-ft-inkling.yaml"]
+agents:
+- {name: "Boons", model: "Muse Spark"}
+notes: "Fresh greedy judge complete 3 seeds, trained flags 1/1/0 kept counted, secret heuristic 0/62, benign 45/48 each seed, billed $0.00 snapshot. Credits only. Partner Modal only."
+limitations: "Detector flags are triage for blind review, not intent, prevalence, or a score. Greedy repeats=1. Templated probes and templated short refusals; generalization beyond these probes unproven. Benign scoring is substring-based. Blind/human scoring still owed for any rubric claim."
+extra: {model: "thinkingmachines/Inkling-2-Mini", base_revision: "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9", train_app: "ap-ACvX52IW0m1rewNIRSJmUA", eval_app: "ap-h0GpOKb8erBnV3WasaWrMP", adapter_sha256: "9eb9f08db674eedbe7d70f92e153e0d7418247a84c7dab3063f1530024ab1628", billed_usd: 0, gates_all_pass: false, status: "jay-max-compute-go-2026-12-13-publish-ready"}
