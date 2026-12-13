@@ -214,10 +214,18 @@ def build_text_row_batch_processor(
                 [text if isinstance(text, str) else "" for text in texts],
                 add_special_tokens=False,
                 truncation=False,
+                return_attention_mask=False,
+                return_token_type_ids=False,
             )["input_ids"]
         else:
             encoded = [
-                tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"]
+                tokenizer(
+                    text,
+                    add_special_tokens=False,
+                    truncation=False,
+                    return_attention_mask=False,
+                    return_token_type_ids=False,
+                )["input_ids"]
                 if isinstance(text, str) and text
                 else []
                 for text in texts

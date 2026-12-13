@@ -6,7 +6,7 @@ from collections.abc import Callable
 from typing import Any
 
 import torch
-from datasets import Dataset, Features
+from datasets import Dataset, Features, Sequence, Value
 from jinja2 import TemplateError
 from PIL import UnidentifiedImageError
 from PIL.Image import DecompressionBombError
@@ -160,6 +160,10 @@ def _reject_fully_masked_labels(tokenized: Dataset, split_name: str) -> None:
 
 # Rows per batched text-tokenization map call.
 _TEXT_BATCH_SIZE = 1000
+# The text bake's stored widths: token ids fit int32 (every supported vocab is far below 2^31, and an id past it
+# fails the Arrow cast loudly rather than truncating) and the all-ones mask fits int8, so the map write and the
+# rejected-row filter rewrite move ~0.52GB per 104M tokens instead of ~1.66GB at the inferred int64 widths.
+_TEXT_BAKE_FEATURES = Features({"input_ids": Sequence(Value("int32")), "attention_mask": Sequence(Value("int8"))})
 # ``HALO_TEXT_TOKENIZE_BATCHED`` values: unset means "batch"; "per-string" keeps one ``tokenizer(text)`` call per
 # string inside the batch; "row" runs the per-row map. An unknown value raises.
 _TEXT_BATCH_MODES = ("batch", "per-string", "row")
@@ -272,6 +276,11 @@ def tokenize_dataset(
     else:
         processor = _row_processor(config, tokenizer, eos_token_ids)
         map_kwargs = {}
+    if config.mode == "text":
+        # Pin the stored widths (see _TEXT_BAKE_FEATURES); the extras key keeps a stale int64-width artifact from
+        # being served under this map's cache name.
+        map_kwargs["features"] = _TEXT_BAKE_FEATURES
+        map_kwargs["cache_key_extras"] = {"text_bake_widths": "input_ids=int32,attention_mask=int8"}
     tokenized = coordinated_map(
         dataset,
         processor,
