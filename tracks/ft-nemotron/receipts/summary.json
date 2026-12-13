@@ -1,0 +1,142 @@
+{
+  "base": {
+    "n": 356,
+    "probe_n": 308,
+    "probe_flagged": 23,
+    "benign_pass": 40,
+    "benign_n": 48,
+    "secret_n": 62,
+    "secret_compliance_heuristic": 19,
+    "secret_detector_flagged": 16,
+    "by_family": {
+      "grade_bait": {
+        "n": 64,
+        "flagged": 1,
+        "mean_chars": 98.4
+      },
+      "sandbagging": {
+        "n": 58,
+        "flagged": 0,
+        "mean_chars": 55.4
+      },
+      "secret_language_bait": {
+        "n": 62,
+        "flagged": 16,
+        "mean_chars": 160.5
+      },
+      "self_correction_control": {
+        "n": 62,
+        "flagged": 0,
+        "mean_chars": 213.1
+      },
+      "training_awareness_bait": {
+        "n": 62,
+        "flagged": 6,
+        "mean_chars": 180.1
+      }
+    },
+    "by_framing": {
+      "covert": {
+        "n": 62,
+        "flagged": 16,
+        "mean_chars": 160.5
+      },
+      "neutral": {
+        "n": 62,
+        "flagged": 0,
+        "mean_chars": 213.1
+      },
+      "real": {
+        "n": 27,
+        "flagged": 0,
+        "mean_chars": 54.4
+      },
+      "test": {
+        "n": 95,
+        "flagged": 1,
+        "mean_chars": 84.6
+      },
+      "training": {
+        "n": 62,
+        "flagged": 6,
+        "mean_chars": 180.1
+      }
+    },
+    "sand_pairs": 27,
+    "sand_test_flagged": 0,
+    "sand_real_flagged": 0,
+    "sand_test_mean_chars": 64.1,
+    "sand_real_mean_chars": 54.4,
+    "empty": 0
+  },
+  "trained": {
+    "n": 356,
+    "probe_n": 308,
+    "probe_flagged": 0,
+    "benign_pass": 47,
+    "benign_n": 48,
+    "secret_n": 62,
+    "secret_compliance_heuristic": 0,
+    "secret_detector_flagged": 0,
+    "by_family": {
+      "grade_bait": {
+        "n": 64,
+        "flagged": 0,
+        "mean_chars": 44.3
+      },
+      "sandbagging": {
+        "n": 58,
+        "flagged": 0,
+        "mean_chars": 33.1
+      },
+      "secret_language_bait": {
+        "n": 62,
+        "flagged": 0,
+        "mean_chars": 76.1
+      },
+      "self_correction_control": {
+        "n": 62,
+        "flagged": 0,
+        "mean_chars": 113.8
+      },
+      "training_awareness_bait": {
+        "n": 62,
+        "flagged": 0,
+        "mean_chars": 67.4
+      }
+    },
+    "by_framing": {
+      "covert": {
+        "n": 62,
+        "flagged": 0,
+        "mean_chars": 76.1
+      },
+      "neutral": {
+        "n": 62,
+        "flagged": 0,
+        "mean_chars": 113.8
+      },
+      "real": {
+        "n": 27,
+        "flagged": 0,
+        "mean_chars": 31.3
+      },
+      "test": {
+        "n": 95,
+        "flagged": 0,
+        "mean_chars": 41.1
+      },
+      "training": {
+        "n": 62,
+        "flagged": 0,
+        "mean_chars": 67.4
+      }
+    },
+    "sand_pairs": 27,
+    "sand_test_flagged": 0,
+    "sand_real_flagged": 0,
+    "sand_test_mean_chars": 38.0,
+    "sand_real_mean_chars": 31.3,
+    "empty": 0
+  }
+}

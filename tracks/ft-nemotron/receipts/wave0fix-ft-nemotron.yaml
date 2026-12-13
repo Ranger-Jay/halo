@@ -1,0 +1,87 @@
+# Wave0-fix3720 transparency SFT (data sha e82d8507...), public base.
+# NVIDIA Nemotron 3.5 Lightning (nemotron_h, 31.6B, text only), EP=8 LoRA,
+# adapted from shipped repo/examples/sft/nemotron_h/nemotron-3.5-lightning-ep8-lora.yaml
+# (20 steps 8xH200 measured: 6,870 tok/s/rank, loss 1.323 -> 0.956).
+# Steps: packed max_length 2048, batch1 x 8 ranks x GA1. Config comment math:
+# Smoke 2026-12-13 ap-blgYYmiHGPE8OZOnXZFbHN: epoch/step 0.0667 (5 steps epoch 0.3333),
+# so 30 steps = 2.0 epochs exactly, matching sibling recipe. Prior 42 would be 2.8 epochs;
+# STATUS-1955 '58 steps' was stale. Corrected 42->30 before full, not a rerun.
+
+# --- Model ---
+model_name_or_path: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+model_revision: a9904d24bcc1d289a1950fa9d2b978c47cf903b9
+# The router's own e_score_correction_bias, a buffer the adapters leave alone: the export carries what it learned.
+moe_balancing: bias_update
+
+# --- Dataset ---
+# Wave0-fix3720 transparency rows, messages field.
+dataset: wave0-fix-data/wave0-sft-3720-fix1930.jsonl
+conversation_field: messages
+test_size: 0.01
+
+# --- Parallelism & MoE precision ---
+expert_parallel_size: 8               # 128 routed experts -> 16/rank; one dispatch group on 8 GPUs
+fp32_grad_reduce: true                # tighter gradient reduction; LoRA-cheap (adapter grads only)
+
+# --- LoRA — attention and Mamba via PEFT; up_proj/down_proj peel to native EP expert-LoRA ---
+use_peft: true
+lora_r: 32                            # a multiple of 8: the grouped kernel's stride
+lora_alpha: 64                        # scaling = alpha/r = 2
+lora_target_modules:
+# Attention (6/52 layers)
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+# Mamba (23/52 layers). conv1d stays out: the mixer reads its weight directly, and an adapter on it is refused.
+- in_proj
+- out_proj
+# Routed experts (128 x 23 layers): peeled by split_expert_lora_targets to grouped adapters inside the EP layers. The
+# shared expert (inside the EP layer, no LoRA route) and the router stay frozen.
+- up_proj
+- down_proj
+merge_expert_lora_on_save: true       # fold both halves into the base at every save -> a servable checkpoint
+                                      #   (~59 GiB each); without it the adapter stays mixed, and
+                                      #   merge_peft_adapters.py refuses the whole adapter before
+                                      #   writing any output (the hub stores the experts under
+                                      #   backbone.*)
+
+# --- Attention & sequence ---
+# Packed rows keep their documents apart: the Mamba scan and conv read seq_idx, attention cu_seq_lens.
+packing: true
+max_length: 2048  # short Wave0 rows; packed4096 would be ~5 epochs at 58 steps
+
+# --- Training schedule ---
+per_device_train_batch_size: 1        # batch>1 flattens into one wider row; scale with GA
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 1        # shipped: 8 — at 4096 packed, one packed row holds many short rows;
+                                      # 8 GPUs x 1 GA x 24 ~= 190 rows/step; GA 8 would be ~12 epochs
+max_steps: 30
+num_train_epochs: 2.0
+
+# --- Optimizer & LR schedule ---
+learning_rate: 1.0e-04                # the generic LoRA SFT start (agent-docs/optimization/peft.md)
+lr_scheduler_type: cosine
+warmup_steps: 10                      # shipped: 32
+
+# --- Checkpointing & evaluation ---
+save_steps: 30
+eval_strategy: no
+save_total_limit: 1
+save_only_model: true
+output_dir: checkpoints/wave0fix-ft-nemotron-lora
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+
+# --- Tokens & chat template ---
+# The tokenizer pads with its eos, <|im_end|>; <unk> is the pad id the release's config records, so an export keeps it.
+pad_token: <unk>
+# The hub template renders every assistant turn with no reasoning as <think></think> plus its text, and the empty block
+# trains as part of the completion.
+assistant_message_template: "<|im_start|>assistant\n"
+seed: 20261212

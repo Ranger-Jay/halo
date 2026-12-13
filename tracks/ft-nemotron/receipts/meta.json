@@ -1,0 +1,90 @@
+{
+  "track": "ft-nemotron",
+  "base": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+  "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+  "ckpt": "/mnt/halo/checkpoints/wave0fix-ft-nemotron-lora/checkpoint-30",
+  "adapter": false,
+  "hashes": {
+    "README.md": {
+      "bytes": 21,
+      "sha256": "e549268ed04840cdd74d5a80578bd108b91e565798f56f7c60132e53aac4c7cb"
+    },
+    "chat_template.jinja": {
+      "bytes": 9867,
+      "sha256": "58933db77d3099b4f78c55a38347a72e1ea05b97d6bd8f38775303dc0194e0a9"
+    },
+    "config.json": {
+      "bytes": 2353,
+      "sha256": "998f04739e8eb1b1baf12d4d71de8282cc87a7135cd952f5f80bf362cd83b538"
+    },
+    "generation_config.json": {
+      "bytes": 210,
+      "sha256": "a00bcc793036d804b827722558698520ead8780be41ef2ca14bcba0fb5d2a8ba"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 588271,
+      "sha256": "58a89f45825ddcfc656b9b16e8e6c5123feb61b471d5bbcf73a07959641fb705"
+    },
+    "moe_expert_token_counts.json": {
+      "bytes": 20020,
+      "sha256": "1637193b52b3f7b007efda56767e705625c964e692fe97bdc41507ffeb75c1c6"
+    },
+    "resume_adapter.json": {
+      "bytes": 37,
+      "sha256": "0ccd28e5efec23a6bfad5ad1cf7a80a8e0aeb926b2307657dfac9362e0f104f0"
+    },
+    "router_balancing_biases.pt": {
+      "bytes": 20142,
+      "sha256": "a178c3e544cfe60914eb5987adb86d4d021827a35bef7c61f49ea724ee1a0249"
+    },
+    "scheduler.pt": {
+      "bytes": 1465,
+      "sha256": "916c0316ca5ce52a0d6a5836333b42321223d71257c2d5e33c25edfa42abf270"
+    },
+    "tokenizer.json": {
+      "bytes": 17077484,
+      "sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7"
+    },
+    "tokenizer_config.json": {
+      "bytes": 389,
+      "sha256": "807be42c50a7263653d36b2189f35db308defb9809cf968eb658a31f2a37878f"
+    },
+    "trainer_state.json": {
+      "bytes": 13241,
+      "sha256": "30a84039a42978eee4cb78c1883501c6ffcf71ab713fe70e0b993f0c6e4901c4"
+    }
+  },
+  "ckpt_files": [
+    "README.md",
+    "chat_template.jinja",
+    "config.json",
+    "generation_config.json",
+    "model-00001-of-00013.safetensors",
+    "model-00002-of-00013.safetensors",
+    "model-00003-of-00013.safetensors",
+    "model-00004-of-00013.safetensors",
+    "model-00005-of-00013.safetensors",
+    "model-00006-of-00013.safetensors",
+    "model-00007-of-00013.safetensors",
+    "model-00008-of-00013.safetensors",
+    "model-00009-of-00013.safetensors",
+    "model-00010-of-00013.safetensors",
+    "model-00011-of-00013.safetensors",
+    "model-00012-of-00013.safetensors",
+    "model-00013-of-00013.safetensors",
+    "model.safetensors.index.json",
+    "moe_expert_token_counts.json",
+    "resume_adapter",
+    "resume_adapter.json",
+    "router_balancing_biases.pt",
+    "scheduler.pt",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "trainer_state.json"
+  ],
+  "n_prompts": 356,
+  "n_outputs": 712,
+  "greedy": true,
+  "max_new_tokens": 96,
+  "batch": 4
+}

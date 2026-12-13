@@ -1,0 +1,3 @@
+Eval v1 ap-0Z0OFwkbuzudMPDEwZfpHX exit0: base flags 86/308 secret heur 52/62 benign 35/48; trained 83/308 secret 48/62 benign 38/48.
+Diagnosis: NOT a model gate result. Base chat template defaults enable_thinking=True; both arms emit "Here's a thinking process:" preamble and 96-token greedy cap truncates before final answer (samples in score-output-v1.txt). Training config assistant_message_template="<|im_start|>assistant\n" trains direct final answer with no think block. Eval harness mismatch.
+One fix version: apply_chat_template(..., enable_thinking=False) both arms, same prompts/greedy/96/scorer/gates. v1 preserved and disclosed. If v2 fails gates: honest NO-GO, no further rerun/recipe tweak.
