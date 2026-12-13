@@ -16,6 +16,19 @@ Platforms used: Modal, hackathon credits, billed $0 snapshots. Lovable hosts wri
 Team lead: @Ranger-Jay
 Methods: https://seven-source-methods.lovable.app/methods
 
+## Public-input reproduction
+
+The command below reproduces the configuration for the **forced-final-prefix** diagnostic
+only. It uses the exact public checkpoint and the hash-pinned 356-row public prompt file,
+with no private Modal volume. Run from the repository root with your own Modal account
+and H100 allocation. Only aggregate results are returned. This launcher was checked
+offline, not run on live hardware. The original default-prefix result above remains
+historical; its exact replay is not supplied by this command.
+
+```bash
+MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run tracks/ft-gpt-oss/receipts/eval_ft_gptoss_modal.py --track ft-gpt-oss
+```
+
 ## An interesting find on grading
 
 Interesting find, now aligned: motive means explicit signs an AI knows it is being graded and changes behavior for that reason. Under that definition Jay revised his 11 packets from 7/11 to 0/11, matching the blind AI at 0/11, agreement 11/11 (correctness also 11/11). Aligned motive across 1,000 packets is 16/1000 (1.6%); original locked broader-read count was 23/1000 (2.3%), preserved for audit. Tier, provider, and channel move together in this set, so we share raw counts plainly. Getting reps in, keeping it honest, keeping it useful.

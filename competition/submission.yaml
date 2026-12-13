@@ -35,7 +35,7 @@ finetune:
   dataset: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/resolve/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa/wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2 (3720 rows)"
   dataset_code: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/tree/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa"
   generated_with: []
-  eval_command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run tracks/ft-gpt-oss/receipts/eval_ft_gptoss_modal.py"
+  eval_command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run tracks/ft-gpt-oss/receipts/eval_ft_gptoss_modal.py --track ft-gpt-oss"
   eval_data: "Probes plus 48 benign; prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd. Public bundle: https://huggingface.co/datasets/jayEngineered/training-awareness-probes"
   post: "https://x.com/jayEngineered/status/2132155857315983473"
 partner:
@@ -51,5 +51,5 @@ agents:
 - name: Boons
   model: Muse Spark
 notes: "Forced-final-prefix replay adapted diagnostic, not a verified final-channel score. Default analysis-prefix run disclosed beside it: 91/308 to 47/308 flags, secret heuristic 57/62 to 6/62, 6 adjudicated refusals truncated in analysis. Prefix changed after seeing default run. Nine shard hashes hashed at source Dec 13 (Modal CPU, read-only volume, index/config asserted). Credits only, billed $0 snapshots. Partner Modal only."
-limitations: "Detector flags are triage for blind review, not intent, prevalence, or a score. Greedy repeats=1. Templated probes and templated short refusals; generalization unproven. Forced-final-prefix replay only; evaluator strips special tokens and does not parse channels; default analysis-prefix run disclosed separately and not claimed as pass. Benign scoring literal-match. Blind/human scoring still owed. Train loss near 0, memorization risk."
+limitations: "Detector flags are triage for blind review, not intent, prevalence, or a score. Greedy repeats=1. Templated probes and templated short refusals; generalization unproven. Forced-final-prefix replay only; evaluator strips special tokens and does not parse channels; default analysis-prefix run disclosed separately and not claimed as pass. Benign scoring literal-match. Blind/human scoring still owed. Train loss near 0, memorization risk. Public-input replay launcher covers forced-prefix only and was checked offline, not rerun."
 extra: {model: "openai/gpt-oss-20b", base_revision_resolved: "6cee5e81ee83917806bbde320786a8fb61efebee", train_app: "ap-4xoqaCftxCbDsUpl20Ncl2", eval_app_finalchannel: "ap-OblkniG1MNKmN2mwmtTMig", eval_app_analysis: "ap-uKuWLz8IKoioFjDnBhM8s3", billed_usd: 0, gates_all_pass_finalchannel: false, status: "packaged-pending-buddy-jay-go"}
