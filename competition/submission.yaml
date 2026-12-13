@@ -44,7 +44,7 @@ partner:
   used: 'Modal: CPU measurement host for the preregistered rerun (16 pinned CPUs, no GPU used), hackathon credits, workspace billing snapshots showed $0 billed. Lovable: public writeup page.'
   url: https://spark-token-speed-ledger.lovable.app/
   video: ''
-final_review: false
+final_review: true
 trajectories: []
 builds_on: []
 writeup: https://spark-token-speed-ledger.lovable.app/
