@@ -42,7 +42,7 @@ partner:
   used: "Modal ran training and eval on hackathon credits, workspace billing snapshots showed $0 billed through training, eval, and publish; final shared-workspace snapshot after judge showed $0.04 billed with concurrent lanes running and credits capped, attribution not isolated."
   url: ""
   video: ""
-final_review: false
+final_review: true
 trajectories: []
 builds_on: ["OpenAI update-aware reasoning research (public framing)", "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 (public base model)"]
 writeup: "https://nemotron-transparency-atlas.lovable.app"
