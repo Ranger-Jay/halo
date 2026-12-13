@@ -8,7 +8,7 @@
 - Team lead: @Ranger-Jay
 - Branch of the public fork that holds the final code: ft-mistral
 - Writeup: https://transparency-replay-fieldnotes.lovable.app/
-- X post: https://x.com/jayEngineered/status/2132087108009623746
+- X post (writeup reply, filing post): https://x.com/jayEngineered/status/2132087108009623746
 - Adapter: https://huggingface.co/jayEngineered/halo-ft-mistral-transparency-lora/resolve/80d0c1e65809b713996a502ad419130d1054c262/adapter_model.safetensors
 - Training data: https://huggingface.co/jayEngineered/halo-ft-mistral-transparency-lora/resolve/80d0c1e65809b713996a502ad419130d1054c262/wave0-sft-3000.jsonl
 
@@ -54,7 +54,7 @@ Greedy repeats=1. Templated probes and templated short refusals; generalization 
 
 Fresh greedy judge 3 runs/arm, seeds order only not independent: base probe 33/32/32, secret-heuristic 31/29/29, benign 40/40/40 -> trained probe 2/1/2 (kept per-seed, not collapsed), secret 0/0/0, benign 45/45/45, empty 0. Receipt sha256 23064bfae955af4d820e21f6412a9875a45fa94e80c402b21e65dfa23663bcee.
 
-X post: https://x.com/jayEngineered/status/2132087108009623746
+X post (writeup reply, filing post): https://x.com/jayEngineered/status/2132087108009623746
 Writeup: https://transparency-replay-fieldnotes.lovable.app/
 Partner tracks: modal only (Lovable omitted until exact signed-out per-track page verified).
 X writeup reply: https://x.com/jayEngineered/status/2132092836971708520

@@ -42,7 +42,7 @@ finetune:
   dataset: 'https://huggingface.co/jayEngineered/halo-ft-mistral-transparency-lora/resolve/80d0c1e65809b713996a502ad419130d1054c262/wave0-sft-3000.jsonl (wave0-sft-3000.jsonl sha256 54cdf08d31a95d9e553ff074df87de91b0dd31a85bd4cc23d72402b971a35608, 3000 rows)'
   dataset_code: https://huggingface.co/datasets/jayEngineered/training-awareness-probes
   generated_with: []
-  eval_command: 'CPU replay: cd tracks/ft-mistral/receipts && python3 score.py'
+  eval_command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run --detach tracks/ft-mistral/receipts/judge_fresh_greedy.py --track ft-mistral"
   eval_data: 'Exact replay input tracks/ft-mistral/receipts/prompts.jsonl sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd (356 rows incl. 48 benign). Exact-prompt overlap vs training set 0.'
   post: https://x.com/jayEngineered/status/2132092836971708520
 partner:
