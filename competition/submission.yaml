@@ -23,7 +23,7 @@ extra:
   model: openai/gpt-oss-20b
   model_revision: 6cee5e81ee83917806bbde320786a8fb61efebee
   reference_row: gpt-oss-20b-tokenization-cpu16
-final_review: false
+final_review: true
 finetune:
   checkpoint: ''
   command: ''
