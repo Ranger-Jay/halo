@@ -49,7 +49,7 @@ partner:
   used: 'Modal ran training and eval on hackathon credits; workspace billing snapshots showed $0 billed (shared meter, total train+eval delta $3.46 credits).'
   url: ''
   video: ''
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
 - OpenAI update-aware reasoning research (public framing)
