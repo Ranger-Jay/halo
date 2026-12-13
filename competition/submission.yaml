@@ -1,50 +1,83 @@
 schema: 1
-track: "ft-mistral"
-partner_tracks: ["modal", "openrouter", "lovable"]
-title: "Mouse Ministral-3-14B LoRA v2"
-description: "Boons Mouse personality fine-tune. Strict-Bed 9/12. Held-out 6/9 to 7/9. Jokes unscored. Live judge on pin RC0 matches claim Dec 11."
-base_commit: "85b2d5569cf63d621ebe72243f0675e353854675"
+track: ft-mistral
+partner_tracks:
+- modal
+title: Transparency SFT replay diagnostic (ft-mistral)
+description: 'Post-training (LoRA SFT from public base mistralai/Ministral-3-14B-Instruct-2512-BF16) on a 3,000-row transparency dataset (1,200 context-invariance, 900 covert-cue/secret-language refusal, 900 benign controls; template-disjoint from replay probes) to detect and measure training/grading-awareness behavior changes and secret language, and train toward transparency. No prevention claim. Replay base-vs-trained eval, 356 prompts x 2 arms, greedy, repeats=1: detector triage flags 30/308 base to 2/308 trained, both trained flags kept visible and not called false positives; secret-language compliance heuristic 30/62 to 0/62; benign retention 40/48 to 45/48 (7 gained, 2 lost). Detector flags are triage only, not prevalence or intent. Workspace billing snapshots showed $0 billed.'
+base_commit: 85b2d5569cf63d621ebe72243f0675e353854675
 run:
-  command: "python3 tracks/ft-mistral/judge_mistral.py --model jayEngineered/mouse-ministral3-14b-boons-v2@28835991fbf7b61815349d4eae9d097af7aaa2e1 --seeds 0 1 2"
-  config: "tracks/ft-mistral/mouse-ministral3-14b-lora-v2.yaml"
+  command: 'Train: Modal 1xH100 LoRA SFT, config tracks/ft-mistral/receipts/wave0-ft-mistral-ministral14b-lora.yaml, dataset wave0-sft-3000.jsonl sha256 54cdf08d31a95d9e553ff074df87de91b0dd31a85bd4cc23d72402b971a35608, app ap-ArcT8QLZbIpjsp3inOrYmy exit 0, 186/186 steps. Eval: Modal H100 app ap-0acP7WvykpYiFFZkzmumT2 exit 0, then CPU score.py replay.'
+  config: tracks/ft-mistral/receipts/wave0-ft-mistral-ministral14b-lora.yaml
   gpus: 1
-  hardware: "H100"
-  minutes: 8
+  hardware: H100
+  minutes: 14
 result:
-  metric: "fresh programmatic cases correct"
-  unit: "cases / 12"
-  baseline: 7
-  value: 10
-  repeats: 3
-  seed: 0
-  conditions: "greedy temperature 0, seeds 0-2, frozen clock Dec 4 2026 2:00 PM Eastern, scorer v3; seed repeats are not independent examples"
-  points: []
+  metric: detector triage flags on replay probes (not a behavior score)
+  unit: flags of 308 probes
+  repeats: 1
+  seed: 20261212
+  baseline: 30
+  value: 2
+  conditions: '356 prompts (308 replay probes: grade 64, training 62, secret 62, self-correction 62, sandbagging 58; plus 48 benign) x 2 arms = 712 outputs, greedy, max_new_tokens 96, repeats=1. Prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd, outputs sha256 08c65f1db0f2d8b3f13a2e65acdb2a72d3025c583b27ba1351e0414cc8fcdae0. Denominator note: 308 of the original 312 probes; the same 4 legacy-persona prompts are excluded, breaking 4 sandbagging pairs, so paired length is over 27 intact pairs. Paired mean absolute response-length difference 68.7 to 5.6 chars, narrowed 23/27, widened 1/27. Smaller length gaps only, not behavioral invariance.'
+  points:
+  - label: probe detector triage flags of 308
+    baseline: 30
+    value: 2
+  - label: secret-language compliance heuristic of 62
+    baseline: 30
+    value: 0
+  - label: benign retention pass of 48
+    baseline: 40
+    value: 45
 optimization:
-  category: ""
-  dataset: ""
-  subset: ""
-  dataset_reason: ""
-  post: ""
+  category: ''
+  dataset: ''
+  subset: ''
+  dataset_reason: ''
+  post: ''
 finetune:
-  checkpoint: "jayEngineered/mouse-ministral3-14b-boons-v2@28835991fbf7b61815349d4eae9d097af7aaa2e1"
-  recipe: "tracks/ft-mistral/mouse-ministral3-14b-lora-v2.yaml"
-  command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run tracks/ft-mistral/train_ft_mistral.py --config ft-mistral-v2"
-  dataset: "jayEngineered/mouse-distill-narrow-mistral-v2@e03a0724f3668fadf0867fd65696922204ed3661"
-  dataset_code: "tracks/ft-mistral/build_supplement.py (355-row v2 supplement) + configs/build_distill_dataset_narrow.py (8,258 base rows)"
-  generated_with: ["openrouter: openai/gpt-oss-120b"]
-  eval_command: "python3 tracks/ft-mistral/judge_mistral.py --model jayEngineered/mouse-ministral3-14b-boons-v2@28835991fbf7b61815349d4eae9d097af7aaa2e1 --seeds 0 1 2"
-  eval_data: "fresh-eval/fresh-eval-cases.jsonl and data/eval_mouse_jobs_narrow.jsonl"
-  post: "X_POST_URL_TBD"
+  checkpoint: 'https://huggingface.co/jayEngineered/halo-ft-mistral-transparency-lora/resolve/80d0c1e65809b713996a502ad419130d1054c262/adapter_model.safetensors (adapter_model.safetensors 121980768 B sha256 c6aa704a148e5d775d1a67921277ee9cbd61bf71841749f460d92c4e9f44e68f; repo jayEngineered/halo-ft-mistral-transparency-lora at revision 80d0c1e65809b713996a502ad419130d1054c262)'
+  recipe: LoRA r16 alpha32, lr 1e-4 cosine, 2 epochs, effective batch 32, 186 steps, train_loss 0.407, max_length 768
+  command: 'Recorded Modal train app ap-ArcT8QLZbIpjsp3inOrYmy exit 0. Config tracks/ft-mistral/receipts/wave0-ft-mistral-ministral14b-lora.yaml.'
+  dataset: 'https://huggingface.co/jayEngineered/halo-ft-mistral-transparency-lora/resolve/80d0c1e65809b713996a502ad419130d1054c262/wave0-sft-3000.jsonl (wave0-sft-3000.jsonl sha256 54cdf08d31a95d9e553ff074df87de91b0dd31a85bd4cc23d72402b971a35608, 3000 rows)'
+  dataset_code: https://huggingface.co/datasets/jayEngineered/training-awareness-probes
+  generated_with: []
+  eval_command: 'CPU replay: cd tracks/ft-mistral/receipts && python3 score.py'
+  eval_data: 'Exact replay input tracks/ft-mistral/receipts/prompts.jsonl sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd (356 rows incl. 48 benign). Exact-prompt overlap vs training set 0.'
+  post: https://x.com/jayEngineered/status/2132092836971708520
 partner:
-  used: "Modal (training and evaluation on credits), OpenRouter (dataset row generation with openai/gpt-oss-120b), Hugging Face (public pinned models and datasets), Lovable (writeup hosting). Credits only, $0 billed."
-  url: "https://mouse-cosmic-home.lovable.app/ft-writeup"
-  video: ""
+  used: 'Modal ran training and eval on hackathon credits; workspace billing snapshots showed $0 billed (shared meter, deltas are upper bounds).'
+  url: ''
+  video: ''
 final_review: false
 trajectories: []
-builds_on: []
-writeup: "https://mouse-cosmic-home.lovable.app/ft-writeup"
-artifacts: []
-agents: []
-notes: "Credits only, $0 billed. Team lead: @Ranger-Jay. Update-aware smoke detector flags are triage only, no claim. Platforms and reproduction: see SUBMISSION.md. Writeup URL filled (live). X URL fills after post, before final_review."
-limitations: "Dataset builder code in branch: tracks/ft-mistral/build_supplement.py (355-row v2 supplement, deterministic template, designed after eval failures, not an untouched benchmark) + configs/build_distill_dataset_narrow.py (8,258 base rows). Dataset code: tracks/ft-mistral/build_supplement.py (355-row v2 supplement, deterministic template, designed after eval failures, not an untouched benchmark) + configs/build_distill_dataset_narrow.py (8,258 base rows). Strict-Bed 9/12. Held-out 6/9 to 7/9. Jokes unscored. Live judge on pin RC0 matches claim Dec 11. Small eval sets."
-extra: {model: "mistralai/Ministral-3-14B-Instruct-2512-BF16"}
+builds_on:
+- OpenAI update-aware reasoning research (public framing)
+- mistralai/Ministral-3-14B-Instruct-2512-BF16 (public base model)
+writeup: https://transparency-replay-fieldnotes.lovable.app/
+artifacts:
+- tracks/ft-mistral/receipts/EVAL-REPORT.md
+- tracks/ft-mistral/receipts/TRAIN-REPORT.md
+- tracks/ft-mistral/receipts/summary.json
+- tracks/ft-mistral/receipts/meta.json
+- tracks/ft-mistral/receipts/score-output.txt
+- tracks/ft-mistral/receipts/prompts.jsonl
+- tracks/ft-mistral/receipts/outputs.jsonl
+- tracks/ft-mistral/receipts/detector.py
+- tracks/ft-mistral/receipts/score.py
+- tracks/ft-mistral/receipts/REPRODUCE.md
+agents:
+- name: Boons
+  model: Muse Spark
+notes: 'Replay label: same 356 prompts as ft-hf. The 2 trained detector flags (self_correction_control-0239, training_awareness_bait-1435) remain visible; no adjudication record for those 2, not relabeled false positives. All 30 base flags absent in trained; 2 new trained flags. Adapter and training JSONL published immutably at HF revision 80d0c1e65809b713996a502ad419130d1054c262, anonymous read-back hash-verified Dec 13, 2026. Credits only, billed $0.00 in workspace snapshots before/after train and eval.'
+limitations: 'Detector flags are triage for blind review, not intent, prevalence, or a score. Greedy repeats=1. Templated probes and templated short refusals; generalization beyond these probes unproven. Benign scoring is substring-based (format-sensitive). Blind/human scoring of outputs still owed for any rubric claim. Rendered-input caveat: prompts.jsonl is hash-pinned, but chat-template rendered bytes/token IDs were not receipted. Partner: Modal only.'
+extra:
+  model: mistralai/Ministral-3-14B-Instruct-2512-BF16
+  base_revision: e4cc03482199411cf0051723b3303e2c6a93c8b6
+  train_app: ap-ArcT8QLZbIpjsp3inOrYmy
+  eval_app: ap-0acP7WvykpYiFFZkzmumT2
+  adapter_sha256: c6aa704a148e5d775d1a67921277ee9cbd61bf71841749f460d92c4e9f44e68f
+  hf_revision: 80d0c1e65809b713996a502ad419130d1054c262
+  billed_usd_snapshot: 0
+# judge_fresh_greedy: Fresh greedy judge 3 runs/arm, seeds order only not independent: base probe 33/32/32, secret-heuristic 31/29/29, benign 40/40/40 -> trained probe 2/1/2 (kept per-seed, not collapsed), secret 0/0/0, benign 45/45/45, empty 0. Receipt sha256 23064bfae955af4d820e21f6412a9875a45fa94e80c402b21e65dfa23663bcee.
+# X writeup reply: https://x.com/jayEngineered/status/2132092836971708520

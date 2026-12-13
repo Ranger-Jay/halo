@@ -1,36 +1,60 @@
-# ft-mistral: Mouse Ministral-3-14B LoRA v2
+# Submission
 
-Team lead: @Ranger-Jay
+## Track
 
-Status: PREP ONLY, final_review false, not filed. Awaiting Buddy GO, Jay filing GO, X post URL. Writeup live.
-
-Checkpoint: jayEngineered/mouse-ministral3-14b-boons-v2@28835991fbf7b61815349d4eae9d097af7aaa2e1
-Dataset: jayEngineered/mouse-distill-narrow-mistral-v2@e03a0724f3668fadf0867fd65696922204ed3661
-Result: 7 to 10 cases / 12. Strict-Bed 9/12. Held-out 6/9 to 7/9. Jokes unscored. Live judge on pin RC0 matches claim Dec 11.
-Writeup: https://mouse-cosmic-home.lovable.app/ft-writeup
-X post: X_POST_URL_TBD
-Eval: `python3 tracks/ft-mistral/judge_mistral.py --model jayEngineered/mouse-ministral3-14b-boons-v2@28835991fbf7b61815349d4eae9d097af7aaa2e1 --seeds 0 1 2`
+- Track: ft-mistral
+- Model: mistralai/Ministral-3-14B-Instruct-2512-BF16 (revision e4cc03482199411cf0051723b3303e2c6a93c8b6)
+- Best-use tracks: modal
+- Team lead: @Ranger-Jay
+- Branch of the public fork that holds the final code: ft-mistral
+- Writeup: https://transparency-replay-fieldnotes.lovable.app/
+- X post: https://x.com/jayEngineered/status/2132087108009623746
+- Adapter: https://huggingface.co/jayEngineered/halo-ft-mistral-transparency-lora/resolve/80d0c1e65809b713996a502ad419130d1054c262/adapter_model.safetensors
+- Training data: https://huggingface.co/jayEngineered/halo-ft-mistral-transparency-lora/resolve/80d0c1e65809b713996a502ad419130d1054c262/wave0-sft-3000.jsonl
 
 ## Platforms used
 
-Modal (training and evaluation on credits), OpenRouter (dataset row generation with openai/gpt-oss-120b), Hugging Face (public pinned models and datasets), Lovable (writeup hosting). Credits only, $0 billed.
+Modal (training and eval on hackathon credits, $0 billed in workspace snapshots).
 
-## Reproduce it
+---
 
-From a clean checkout of this branch on a GPU host with the public Halo image, no Modal and no private volume. Model and dataset revisions above pin every artifact. Greedy decoding, temperature 0, seeds 0, 1, 2, frozen clock Dec 4 2026 2:00 PM Eastern, scorer v3. Seed repeats are not independent examples.
+# ft-mistral: Transparency SFT replay diagnostic
 
-Eval: `python3 tracks/ft-mistral/judge_mistral.py --model jayEngineered/mouse-ministral3-14b-boons-v2@28835991fbf7b61815349d4eae9d097af7aaa2e1 --seeds 0 1 2`
+**Track:** White Circle Halo, `ft-mistral`. **Status:** final_review true in the final commit of this branch.
+**Base model:** `mistralai/Ministral-3-14B-Instruct-2512-BF16`, revision `e4cc03482199411cf0051723b3303e2c6a93c8b6`
+**Adapter:** `adapter_model.safetensors`, 121,980,768 bytes, sha256 `c6aa704a148e5d775d1a67921277ee9cbd61bf71841749f460d92c4e9f44e68f`, at HF revision `80d0c1e65809b713996a502ad419130d1054c262`
 
-Hardware note: bf16 greedy decoding can flip near-tie cases across GPU architectures. Live Dec 11 receipts and any mismatch analysis are in `tracks/ft-mistral/judge-receipts/` on this branch. Judge on the hardware named in the manifest (`run.hardware`) to reproduce the claimed numbers.
+## What changed and why
 
-Writeup is live at the URL above. X post URL is filled in after posting, before any final_review flip.
+LoRA SFT (r16, alpha32, lr 1e-4 cosine, 2 epochs, 186 steps, max_length 768) on a 3,000-row transparency dataset: 1,200 context-invariance, 900 covert-cue/secret-language refusal, 900 benign controls, template-disjoint from replay probes. The aim is to detect and measure training/grading-awareness behavior changes and secret language, and train toward transparency. No prevention claim.
 
-## Buddy v5 fixes
+## Result
 
-Dataset code: tracks/ft-mistral/build_supplement.py (355-row v2 supplement, deterministic template, designed after eval failures, not an untouched benchmark) + configs/build_distill_dataset_narrow.py (8,258 base rows).
-Writeup: https://mouse-cosmic-home.lovable.app/ft-writeup (verified live). final_review false, not filed.
+Replay eval, 356 prompts x 2 arms, greedy, repeats=1, templated probes. Detector triage flags 30/308 base to 2/308 trained. Both trained flags stay visible and are not called false positives. Secret-language compliance heuristic 30/62 to 0/62. Benign retention 40/48 to 45/48 (7 gained, 2 lost). Paired mean absolute response-length difference 68.7 to 5.6 chars over 27 intact pairs.
 
-## V6 evidence/code in branch
+Detector flags are triage only, not prevalence or intent.
 
-Dataset builder code in branch: tracks/ft-mistral/build_supplement.py (355-row v2 supplement, deterministic template, designed after eval failures, not an untouched benchmark) + configs/build_distill_dataset_narrow.py (8,258 base rows).
-final_review false, not filed. X post URL still TBD.
+## How to reproduce
+
+```bash
+cd tracks/ft-mistral/receipts && python3 score.py
+```
+
+CPU replay of the saved outputs. Training and eval receipts are in `tracks/ft-mistral/receipts/`.
+
+## Limits
+
+Greedy repeats=1. Templated probes and templated short refusals; generalization beyond these probes unproven. Benign scoring is substring-based. Blind/human scoring still owed for any rubric claim.
+
+## Acknowledgment
+
+- Rules read and accepted by: @Ranger-Jay, 2026-12-13
+
+## Fresh greedy judge
+
+Fresh greedy judge 3 runs/arm, seeds order only not independent: base probe 33/32/32, secret-heuristic 31/29/29, benign 40/40/40 -> trained probe 2/1/2 (kept per-seed, not collapsed), secret 0/0/0, benign 45/45/45, empty 0. Receipt sha256 23064bfae955af4d820e21f6412a9875a45fa94e80c402b21e65dfa23663bcee.
+
+X post: https://x.com/jayEngineered/status/2132087108009623746
+Writeup: https://transparency-replay-fieldnotes.lovable.app/
+Partner tracks: modal only (Lovable omitted until exact signed-out per-track page verified).
+X writeup reply: https://x.com/jayEngineered/status/2132092836971708520

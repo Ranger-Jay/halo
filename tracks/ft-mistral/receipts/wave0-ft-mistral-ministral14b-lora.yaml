@@ -1,0 +1,39 @@
+# Wave0 transparency SFT - ft-mistral queue #2, Ministral-3-14B LoRA from PUBLIC BASE.
+# Data sha256 54cdf08d31a95d9e553ff074df87de91b0dd31a85bd4cc23d72402b971a35608. No internal persona data.
+# Adapted from tracks/ft-mistral/internal-persona-ministral3-14b-lora-v3.yaml (proven 1xH100 recipe),
+# shrunk: batch 4 x accum 8 = 32/step, 2 epochs = 186 steps, max_length 512.
+# Regression gate (multi-step controls) applies at eval, per plan. Launch after ft-hf receipt.
+model_name_or_path: mistralai/Ministral-3-14B-Instruct-2512-BF16
+model_revision: e4cc03482199411cf0051723b3303e2c6a93c8b6
+use_liger_kernel: false
+dataset: wave0-data/wave0-sft-3000.jsonl
+conversation_field: messages
+test_size: 0.01
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+num_train_epochs: 2.0
+gradient_accumulation_steps: 8
+max_steps: 186
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+max_length: 768  # fix 2026-12-12 smoke ap-ka1oVP4I2qDCndZFo48Kmm: all rows 571-609 tok >512 under Mistral tokenizer
+packing: false
+output_dir: checkpoints/wave0-ft-mistral-ministral14b-lora
+eval_strategy: no
+save_steps: 186
+save_total_limit: 1
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none
+run_name: wave0-ft-mistral-ministral14b-lora
+dataloader_num_workers: 4
+assistant_message_template: "[/INST]"
+seed: 20261212

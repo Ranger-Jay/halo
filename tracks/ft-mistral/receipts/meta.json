@@ -1,0 +1,26 @@
+{
+  "base": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+  "revision": "e4cc03482199411cf0051723b3303e2c6a93c8b6",
+  "ckpt": "/mnt/halo/checkpoints/wave0-ft-mistral-ministral14b-lora/checkpoint-186",
+  "hashes": {
+    "adapter_model.safetensors": {
+      "bytes": 121980768,
+      "sha256": "c6aa704a148e5d775d1a67921277ee9cbd61bf71841749f460d92c4e9f44e68f"
+    },
+    "adapter_config.json": {
+      "bytes": 1269,
+      "sha256": "54b396000a7902f6d1fbfc80f601bd97937bf7eeaa4a3a76b064eea4f1f36da0"
+    },
+    "trainer_state.json": {
+      "bytes": 15286,
+      "sha256": "b72e3140d7cd04e08bddafcf406e30ce033d8162eebdf1eb4b97085a39f94e8e"
+    }
+  },
+  "n_prompts": 356,
+  "n_outputs": 712,
+  "greedy": true,
+  "max_new_tokens": 96,
+  "batch": 8,
+  "adapter_r": 16,
+  "adapter_alpha": 32
+}
