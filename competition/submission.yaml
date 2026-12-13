@@ -23,7 +23,7 @@ extra:
   model: Qwen/Qwen3-4B-Instruct-2507
   model_revision: cdbee75f17c01a7cc42f958dc650907174af0554
   reference_row: qwen3-4b-tokenization-cpu16
-final_review: false
+final_review: true
 finetune:
   checkpoint: ''
   command: ''
