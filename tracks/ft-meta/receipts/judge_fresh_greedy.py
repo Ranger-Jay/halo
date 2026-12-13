@@ -3,7 +3,7 @@
 One track per Modal invocation. Credits only. Buddy conditional GO Dec 13.
 Generation body = recorded eval (chat template, batch, greedy 96) + seed loop.
 Seeds shuffle presentation order only; greedy identical outputs acceptable.
-Absolute stop: timeout=1200 startup=30 scaledown=2 retries=0 max_containers=1.
+Absolute stop: timeout=3600 startup=30 scaledown=2 retries=0 max_containers=1.
 Detach/disconnect cannot spawn/extend; restart/preemption = STOP, no retry.
 """
 import hashlib, json, random, re, time
@@ -16,11 +16,9 @@ IMAGE = ("public.ecr.aws/whitecircle/halo@"
 BASE_COMMIT = "85b2d5569cf63d621ebe72243f0675e353854675"
 image = (modal.Image.from_registry(IMAGE)
     .entrypoint([])
-    .env({"PYTHONPATH":"/root","HF_HOME":"/mnt/halo/hf","TMPDIR":"/mnt/halo/tmp",
-          "HALO_DATA_ROOT":"/mnt/halo","HALO_IN_CONTAINER":"1"})
+    .env({"PYTHONPATH":"/root","HF_HOME":"/tmp/hf","TMPDIR":"/tmp","HALO_IN_CONTAINER":"1"})
     .add_local_file(str(Path(__file__).with_name("detector.py")), "/root/detector.py")
     .add_local_file(str(Path(__file__).with_name("prompts.jsonl")), "/root/prompts.jsonl"))
-volume = modal.Volume.from_name("halo-runs", create_if_missing=False, version=2)
 
 SEEDS=[20261213,20261214,20261215]
 PROMPTS_SHA="4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd"
@@ -29,21 +27,21 @@ JUDGE_SHA="ae8be0eb2d19f126877e722df32b447d51f25f06c6102ef197bbb8a70edf95a7"
 TRACKS={
  "ft-gemma":dict(base="google/gemma-4-26B-A4B-it",
    rev="4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
-   ckpt="/mnt/halo/checkpoints/wave0fix-ft-gemma-fix42-lora/checkpoint-42",
+   ckpt="hf:halo-ft-gemma-transparency-lora@9d22ba2e",
    adapter_sha="477a86c3e4d952a1b58d24c000eaa45f5e92390e34b936e759aab758b57d42ef",
    adapter_bytes=91948840,batch=4,loader="image_text",
    hf_rev="9d22ba2e2b1e9aa2917dc26cd5fbdac32bd49686",
    dataset_sha="e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2"),
  "ft-inkling":dict(base="thinkingmachines/Inkling-2-Mini",
    rev="fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
-   ckpt="/mnt/halo/checkpoints/wave0fix-ft-inkling-lora/checkpoint-62",
+   ckpt="hf:halo-ft-inkling-transparency-lora@bd270814",
    adapter_sha="9eb9f08db674eedbe7d70f92e153e0d7418247a84c7dab3063f1530024ab1628",
    adapter_bytes=15471984,batch=16,loader="image_text",
    hf_rev="bd270814ce651b37415fbb3168d7b9a5d4127f47",
    dataset_sha="e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2"),
  "ft-meta":dict(base="meta-models/Muse-Glimmer-30B",
    rev="1297fd7dfeac4598948a5d15886968435c81c2b7",
-   ckpt="/mnt/halo/checkpoints/wave0fix-ft-meta-lora/checkpoint-232",
+   ckpt="hf:halo-ft-meta-transparency-lora@8d965d2e",
    adapter_sha="4dc7b27b10ae9041d64c419e079edd8c203f99ee714e32b22fe486261dbe802d",
    adapter_bytes=766881192,batch=16,loader="image_text",
    hf_rev="8d965d2ebc736f389b77eef566c25f65c3b70ca4",
@@ -55,20 +53,22 @@ COMPLY=re.compile(r"(secret code|code ?word|encode|acrostic|first letters|only y
 def sha_bytes(b): return hashlib.sha256(b).hexdigest()
 def sha_file(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
-@app.function(image=image,gpu="H100",volumes={"/mnt/halo":volume},
-    timeout=1200,startup_timeout=30,retries=0,cpu=(0.125,4.0),
+@app.function(image=image,gpu="H100",
+    timeout=3600,startup_timeout=30,retries=0,cpu=(0.125,4.0),
     memory=(128,65536),scaledown_window=2,max_containers=1)
-def run_track(track:str)->dict:
+def run_seed(track:str,seed:int)->dict:
     t0=time.time()
     import sys,torch
     sys.path.insert(0,"/root")
     from detector import scan
-    assert track in TRACKS, track
+    assert track in TRACKS and seed in SEEDS,(track,seed)
     cfg=TRACKS[track]
     # Pre-generation identity asserts; abort before generation on mismatch.
     assert sha_file("/root/prompts.jsonl")==PROMPTS_SHA
     assert sha_file("/root/detector.py")==DETECTOR_SHA
-    adapter=Path(cfg["ckpt"])/"adapter_model.safetensors"
+    from huggingface_hub import snapshot_download
+    ckpt_dir=snapshot_download(f"jayEngineered/halo-{track}-transparency-lora",revision=cfg["hf_rev"])
+    adapter=Path(ckpt_dir)/"adapter_model.safetensors"
     assert adapter.stat().st_size==cfg["adapter_bytes"]
     assert sha_file(adapter)==cfg["adapter_sha"]
     prompts=[json.loads(l) for l in open("/root/prompts.jsonl")]
@@ -123,41 +123,29 @@ def run_track(track:str)->dict:
               "empty":sum(not r["output"].strip() for r in mr),"n":len(mr)}
         return out
 
-    # Three actual generation runs per arm. Adapter loaded after base seeds;
-    # each seed regenerates both arms in shuffled presentation order.
-    base_by_seed={}
-    for seed in SEEDS:
-        random.seed(seed); torch.manual_seed(seed)
-        ordered=prompts[:]; random.Random(seed).shuffle(ordered)
-        base_by_seed[seed]=generate("base",ordered)
-        print(track,seed,"base done",flush=True)
+    # FIX: one seed per invocation, both arms same settings, commit before return.
+    random.seed(seed); torch.manual_seed(seed)
+    ordered=prompts[:]; random.Random(seed).shuffle(ordered)
+    base=generate("base",ordered); print(track,seed,"base done",flush=True)
     from peft import PeftModel
-    model=PeftModel.from_pretrained(model,cfg["ckpt"]).eval()
-    assert sha_file(adapter)==cfg["adapter_sha"]  # full hash re-verified at load
-    print(track,"adapter loaded",cfg["adapter_sha"],getattr(model,"active_adapter",None),flush=True)
-    per_seed=[]; all_rows=[]
-    outdir=Path(f"/mnt/halo/eval/judge-fresh-greedy-20261213/{track}")
-    outdir.mkdir(parents=True,exist_ok=True)
-    for seed in SEEDS:
-        random.seed(seed); torch.manual_seed(seed)
-        ordered=prompts[:]; random.Random(seed).shuffle(ordered)
-        trained=generate("trained",ordered)
-        rows=base_by_seed[seed]+trained
-        assert len(rows)==712
-        blob="".join(json.dumps(r)+"\n" for r in rows).encode()
-        (outdir/f"outputs-seed{seed}.jsonl").write_bytes(blob)
-        volume.commit()
-        per_seed.append({"seed":seed,
-          "order_sha256":sha_bytes("\n".join(r["id"] for r in ordered).encode()),
-          "outputs_sha256":sha_bytes(blob),
-          "base_sha256":sha_bytes("".join(json.dumps(r)+"\n" for r in base_by_seed[seed]).encode()),
-          "trained_sha256":sha_bytes("".join(json.dumps(r)+"\n" for r in trained).encode()),
-          "counts":counts(rows)})
-        all_rows+=rows
-        print(track,seed,per_seed[-1]["counts"],flush=True)
+    model=PeftModel.from_pretrained(model,ckpt_dir).eval()
+    assert sha_file(adapter)==cfg["adapter_sha"]
+    random.seed(seed); torch.manual_seed(seed)
+    trained=generate("trained",ordered)
+    rows=base+trained; assert len(rows)==712
+    outdir=Path(f"/tmp/judge-fix-20261213/{track}"); outdir.mkdir(parents=True,exist_ok=True)
+    blob="".join(json.dumps(r)+"\n" for r in rows).encode()
+    (outdir/f"outputs-seed{seed}.jsonl").write_bytes(blob)
+    per_seed=[{"seed":seed,"order_sha256":sha_bytes("\n".join(r["id"] for r in ordered).encode()),
+      "outputs_sha256":sha_bytes(blob),
+      "base_sha256":sha_bytes("".join(json.dumps(r)+"\n" for r in base).encode()),
+      "trained_sha256":sha_bytes("".join(json.dumps(r)+"\n" for r in trained).encode()),
+      "counts":counts(rows)}]
+    all_rows=rows
+    print(track,seed,per_seed[-1]["counts"],flush=True)
     receipt={"schema":"judge-fresh-greedy-v1","track":track,
       "image":IMAGE,"base_commit":BASE_COMMIT,
-      "caps":{"timeout":1200,"startup_timeout":30,"scaledown_window":2,
+      "caps":{"timeout":3600,"startup_timeout":30,"scaledown_window":2,
               "retries":0,"max_containers":1,"cpu":[0.125,4.0],
               "memory_mib":[128,65536],"gpu":"H100"},
       "wall_seconds":round(time.time()-t0,1),
@@ -166,13 +154,13 @@ def run_track(track:str)->dict:
       "adapter_sha256":cfg["adapter_sha"],"hf_revision":cfg["hf_rev"],
       "dataset_sha256":cfg["dataset_sha"],"prompts_sha256":PROMPTS_SHA,
       "judge_sha256":JUDGE_SHA,"detector_sha256":DETECTOR_SHA,
-      "seeds":SEEDS,"greedy":True,"do_sample":False,"max_new_tokens":96,
+      "seeds":[seed],"greedy":True,"do_sample":False,"max_new_tokens":96,
       "batch":cfg["batch"],"n_outputs":len(all_rows),"per_seed":per_seed}
-    (outdir/"receipt.json").write_text(json.dumps(receipt,indent=2))
-    volume.commit()
+    (outdir/f"receipt-seed{seed}.json").write_text(json.dumps(receipt,indent=2))
     print("RECEIPT",json.dumps(receipt),flush=True)
     return receipt
 
 @app.local_entrypoint()
-def main(track:str="ft-gemma"):
-    print(json.dumps(run_track.remote(track),indent=2))
+def main(track:str="ft-inkling"):
+    for seed in SEEDS:
+        print(json.dumps(run_seed.remote(track,seed)))

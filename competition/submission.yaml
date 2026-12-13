@@ -39,7 +39,7 @@ finetune:
   dataset_code: "https://huggingface.co/datasets/jayEngineered/training-awareness-probes"
   generated_with: []
   eval_command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run --detach tracks/ft-meta/receipts/judge_fresh_greedy.py --track ft-meta"
-  eval_data: "Diagnostic probes plus 48 benign; published evidence aggregate-only (raw base self-channel outputs excluded from public export, private replay only); exact replay input prompts.jsonl (private replay) sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd. Public bundle: https://huggingface.co/datasets/jayEngineered/training-awareness-probes"
+  eval_data: "Diagnostic probes plus 48 benign; historical output evidence aggregate-only (raw outputs remain private). The accompanying launcher patch supplies prompts.jsonl and detector.py, byte-identical to public ft-inkling source 38488b18ddc35284380c71aa03c3952bd7ea27b2; prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd. Public bundle: https://huggingface.co/datasets/jayEngineered/training-awareness-probes. Public replay has not been tested."
   post: "https://x.com/jayEngineered/status/2132093009915179452"
 partner:
   used: "Modal ran training and eval on hackathon credits; workspace billing snapshots showed $0 billed."

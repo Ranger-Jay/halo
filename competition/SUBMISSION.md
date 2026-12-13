@@ -18,7 +18,7 @@ LoRA r64 alpha128, lr 1e-4, 232 steps (2 epochs), train_loss 0.0393. Modal 1xH20
 
 ## Limitations
 
-Adapted diagnostic: fix data developed after inspecting this probe family. Templated probes and templated short refusals; generalization beyond these probes unproven. Benign scoring is literal-match. Blind/human scoring still owed for any rubric claim. Judges cannot replay from the public aggregate alone.
+Adapted diagnostic: fix data developed after inspecting this probe family. Templated probes and templated short refusals; generalization beyond these probes unproven. Benign scoring is literal-match. Blind/human scoring still owed for any rubric claim. The public aggregate alone does not contain raw outputs. The accompanying launcher patch supplies public replay inputs; public replay has not been tested.
 
 ## Platforms used
 

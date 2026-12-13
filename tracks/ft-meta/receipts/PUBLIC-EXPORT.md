@@ -1,6 +1,6 @@
 # ft-meta public export rule (Buddy pass57)
-Published evidence is **aggregate-only**: summary.json, meta.json, EVAL-REPORT.md, ADJUDICATION-secret62.md (IDs/verdicts, no excerpts), submission.yaml.
+Published historical output evidence is **aggregate-only**: summary.json, meta.json, EVAL-REPORT.md, ADJUDICATION-secret62.md (IDs/verdicts, no excerpts), submission.yaml.
 Exclude from any public export: evidence/outputs.jsonl (all 356 base outputs start in self channel, raw self-channel text), evidence/eval-ft-meta.log, score/rescore sample excerpts if regenerated.
-Judges cannot replay from the public aggregate alone; private replay (below) reproduces summary from saved outputs. Label accordingly, do not claim public replay.
-Weights: adapter_model.safetensors sha256 4dc7b27b10ae9041d64c419e079edd8c203f99ee714e32b22fe486261dbe802d (766,881,192 bytes), checkpoint-232. Immutable public adapter URL still TBD; match this hash at publish.
+The public aggregate alone does not contain raw outputs; the historical private saved-output replay reproduced the summary. The accompanying launcher patch supplies prompts.jsonl and detector.py, byte-identical to public ft-inkling source commit 38488b18ddc35284380c71aa03c3952bd7ea27b2 (Git blobs 8de505a71981a8fca9cec0a7666fcac943973fe0 and bea7c4850086738ee7162a40a6866579db617f16); prompts SHA256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd. Public replay has not been tested.
+Weights: adapter_model.safetensors sha256 4dc7b27b10ae9041d64c419e079edd8c203f99ee714e32b22fe486261dbe802d (766,881,192 bytes), checkpoint-232. Immutable adapter: https://huggingface.co/jayEngineered/halo-ft-meta-transparency-lora/tree/8d965d2ebc736f389b77eef566c25f65c3b70ca4.
 Billing: workspace snapshots showed $0 billed (not per-job settled cost).
