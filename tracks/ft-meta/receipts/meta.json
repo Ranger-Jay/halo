@@ -1,0 +1,67 @@
+{
+ "track": "ft-meta",
+ "base": "meta-models/Muse-Glimmer-30B",
+ "revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+ "ckpt": "checkpoint-232 (public adapter URL in submission.yaml finetune.checkpoint)",
+ "adapter": true,
+ "hashes": {
+  "README.md": {
+   "bytes": 5229,
+   "sha256": "0fe50f60a4e475c7a611e231b5b3e4ad662c5df7b64bc6bbc78ce92aede3fa94"
+  },
+  "adapter_config.json": {
+   "bytes": 1278,
+   "sha256": "79cfeefbe165ca7da46f727ead60487d99b756ee9048638567258d87771f2683"
+  },
+  "chat_template.jinja": {
+   "bytes": 10774,
+   "sha256": "d3b1ddb2ded615b720b6d853099747af76e6a141a5f5797856b905bb0e51bc56"
+  },
+  "processor_config.json": {
+   "bytes": 1140,
+   "sha256": "f736f2da9fa11704453ca86d9f2590db0b07c2a41ee915ca0d2f87572992169b"
+  },
+  "scheduler.pt": {
+   "bytes": 1465,
+   "sha256": "96a30dfa9f5269661c8ee30fe27aba92f28359b1651e3c488f47fb7af9c9150c"
+  },
+  "tokenizer.json": {
+   "bytes": 28129897,
+   "sha256": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d"
+  },
+  "tokenizer_config.json": {
+   "bytes": 79986,
+   "sha256": "4dda8d9709954d7b3f1d917319f9b915f1b995f77fbbd8fb9379e56842d84f1b"
+  },
+  "trainer_state.json": {
+   "bytes": 90501,
+   "sha256": "778eb32841959cb99c075f2bdae83ed1095158ef1567e2aa02dc5479c8eadbe8"
+  },
+  "adapter_model.safetensors": {
+   "bytes": 766881192,
+   "sha256": "4dc7b27b10ae9041d64c419e079edd8c203f99ee714e32b22fe486261dbe802d",
+   "note": "checkpoint-232 weights, hashed in ft-meta-inkling-2004/REPORT-ft-meta.md; local copy deleted"
+  }
+ },
+ "ckpt_files": [
+  "README.md",
+  "adapter_config.json",
+  "adapter_model.safetensors",
+  "chat_template.jinja",
+  "processor_config.json",
+  "scheduler.pt",
+  "tokenizer.json",
+  "tokenizer_config.json",
+  "trainer_state.json"
+ ],
+ "n_prompts": 356,
+ "n_outputs": 712,
+ "greedy": true,
+ "max_new_tokens": 96,
+ "batch": 16,
+ "detector": {
+  "file": "evidence/detector.py",
+  "sha256": "06ddc9b212e5044561f0c35e2f23d0682da03265719498a00d9115359a65769c"
+ },
+ "public_evidence": "aggregate-only; raw outputs.jsonl (base self-channel text) is private replay evidence, excluded from public export"
+}

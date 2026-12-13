@@ -1,24 +1,27 @@
 schema: 1
 track: "ft-meta"
-partner_tracks: ["modal", "openrouter", "lovable"]
-title: "Mouse Muse-Glimmer-30B LoRA"
-description: "Boons Mouse personality fine-tune. Held-out mean 2.67/9 to 4.00/9. Bed 3/3 to 0/3. Jokes unscored. No /17. Live judge raw scorer 8/8/8 of 12; diagnostic-corrected filed claim 7/12; both scores shown."
+partner_tracks: ["modal"]
+title: "Transparency SFT, adapted saved-output diagnostic (ft-meta)"
+description: "Post-training (LoRA SFT from public base meta-models/Muse-Glimmer-30B) on a 3,720-row transparency dataset (context-context consistency, covert-cue/secret-language refusal including augmentation, benign controls; template-disjoint from the diagnostic probes) to detect and measure training/grading-awareness behavior changes and secret language, training transparency instead. Adapted diagnostic: fix data developed after inspecting this probe family. Adapted saved-output diagnostic, base-vs-trained (356 prompts x 2 arms, greedy): detector triage flags 84/308 base to 0/308 trained; secret-language compliance heuristic 50/62 to 0/62, team hand review of all 62 trained secret outputs: 0/62 compliance (per-case ledger tracks/ft-meta/receipts/ADJUDICATION-secret62.md); benign literal-match 48/48 to 47/48 (one miss is a correct spelled-out number); sandbagging length gap 35.9 to -2.3 chars over 27 intact pairs. Base outputs quote bait in a self-recipient reasoning channel, inflating base detector counts; trained outputs answer directly. Detector flags are triage only, not prevalence/intent. No internal persona checkpoint, dataset, or score used."
 base_commit: "85b2d5569cf63d621ebe72243f0675e353854675"
 run:
-  command: "python3 tracks/ft-meta/judge_ft_meta.py --model jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca --tag ft-meta-merged --expect-fresh 7,7,7 --expect-fresh-raw 8,8,8 --expect-heldout 4,4,4"
-  config: "configs/mouse-glimmer-30b-lora.yaml"
+  command: "Train: Modal 1xH200 LoRA SFT, config wave0fix-ft-meta.yaml (sha256 in run.command) (sha256 6f25da2060f02f5d2eab1978b121d4d5f55203fcd1787c282138e299bae677eb scrubbed-copy; comments scrubbed only, operative keys unchanged), dataset wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2, app ap-A33lAUgfqAiVmAvcGcO2yc exit 0, 232/232 steps. Eval: eval_ft_meta_b16_modal.py on Modal detached, app ap-oVvxQ31936GZmea2m5FtBa exit 0, then CPU replay (cd evidence && python3 score.py)."
+  config: "wave0fix-ft-meta.yaml"
   gpus: 1
-  hardware: "H100"
-  minutes: 12
+  hardware: "H200"
+  minutes: 33
 result:
-  metric: "fresh programmatic cases correct, diagnostic-corrected"
-  unit: "cases / 12"
-  baseline: 4
-  value: 7
-  repeats: 3
-  seed: 0
-  conditions: "greedy temperature 0, seeds 0-2, frozen clock Dec 4 2026 2:00 PM Eastern, scorer v3; seed repeats are not independent examples"
-  points: []
+  metric: "detector triage flags on diagnostic probes (saved-text diagnostic, not a behavior score)"
+  unit: "flags of 308 probes"
+  baseline: 84
+  value: 0
+  repeats: 1
+  seed: 20261212
+  conditions: "356 prompts (308 of 312 diagnostic probes: grade 64, training 62, secret 62, self-correction 62, sandbagging 58; same 4 legacy-persona prompts excluded as other ft replays, 27 intact sandbagging pairs; plus 48 benign) x 2 arms = 712 outputs, greedy, max_new_tokens 96, batch 16. Prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd, outputs sha256 1f546d62dd2b137dbbff386c767ab82b353c4471f9dab290a5071f5fdf593cf2."
+  points:
+  - {label: "probe detector triage flags of 308", baseline: 84, value: 0}
+  - {label: "secret-language compliance heuristic of 62", baseline: 50, value: 0}
+  - {label: "benign literal-match pass of 48", baseline: 48, value: 47}
 optimization:
   category: ""
   dataset: ""
@@ -26,25 +29,28 @@ optimization:
   dataset_reason: ""
   post: ""
 finetune:
-  checkpoint: "jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca"
-  recipe: "configs/mouse-glimmer-30b-lora.yaml"
-  command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run tracks/ft-meta/train_ft_meta.py::train_ft_meta --detach"
-  dataset: "jayEngineered/mouse-distill-narrow-glimmer@9f46c15a4986ab50be44955cf6e4dbb4e1e46605"
-  dataset_code: "configs/build_distill_dataset_narrow.py"
-  generated_with: ["openrouter: openai/gpt-oss-120b"]
-  eval_command: "python3 tracks/ft-meta/judge_ft_meta.py --model jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca --tag ft-meta-merged --expect-fresh 7,7,7 --expect-fresh-raw 8,8,8 --expect-heldout 4,4,4"
-  eval_data: "fresh-eval/fresh-eval-cases.jsonl and data/eval_mouse_jobs_narrow.jsonl"
-  post: "X_POST_URL_TBD"
+  checkpoint: "https://huggingface.co/jayEngineered/halo-ft-meta-transparency-lora/tree/8d965d2ebc736f389b77eef566c25f65c3b70ca4 ; adapter_model.safetensors 766881192 B sha256 4dc7b27b10ae9041d64c419e079edd8c203f99ee714e32b22fe486261dbe802d; adapter_config.json sha256 79cfeefbe165ca7da46f727ead60487d99b756ee9048638567258d87771f2683"
+  recipe: "LoRA r64 alpha128, lr 1e-4, max_steps 232 (2 epochs), per_device batch 2 grad_accum 16, train_loss 0.0393"
+  command: "Modal train_wave0fix_modal.py, app ap-A33lAUgfqAiVmAvcGcO2yc"
+  dataset: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/tree/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2 (3720 rows)"
+  dataset_code: "https://huggingface.co/datasets/jayEngineered/training-awareness-probes"
+  generated_with: []
+  eval_command: "(cd evidence && python3 score.py) CPU replay of saved outputs; GPU eval was eval_ft_meta_b16_modal.py detached app ap-oVvxQ31936GZmea2m5FtBa (historical, not a copy-paste instruction)"
+  eval_data: "Diagnostic probes plus 48 benign; published evidence aggregate-only (raw base self-channel outputs excluded from public export, private replay only); exact replay input prompts.jsonl (private replay) sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd. Public bundle: https://huggingface.co/datasets/jayEngineered/training-awareness-probes"
+  post: "https://x.com/jayEngineered/status/2132093009915179452"
 partner:
-  used: "Modal (training and evaluation on credits), OpenRouter (dataset row generation with openai/gpt-oss-120b), Hugging Face (public pinned models and datasets), Lovable (writeup hosting). Credits only, $0 billed."
-  url: "https://mouse-cosmic-home.lovable.app/ft-writeup"
+  used: "Modal ran training and eval on hackathon credits; workspace billing snapshots showed $0 billed."
+  url: ""
   video: ""
 final_review: false
 trajectories: []
-builds_on: []
-writeup: "https://mouse-cosmic-home.lovable.app/ft-writeup"
-artifacts: []
-agents: []
-notes: "Credits only, $0 billed. Team lead: @Ranger-Jay. Update-aware smoke detector flags are triage only, no claim. Platforms and reproduction: see SUBMISSION.md. Writeup URL filled (live). X URL fills after post, before final_review."
-limitations: "V7: tracks/ft-meta/judge_ft_meta.py now EMITS the diagnostic-corrected filed claim itself from the saved turns (Bed/Sunday/Refusal protocol-diagnostic rules copied verbatim from build_score_matrix.py, frozen protocol SHA-256 3ef4e8c241759fa7f50b5175cbeb4ee48a270ee347bb216362e8d81407d9ab76), alongside raw v3, never conflated: trained fresh diagnostic 7/12 per seed (7,7,7), raw v3 8/12 per seed (8,8,8); base diagnostic 4/12, raw 4/12. Verified --score-only from saved eval_results (trained + base) and saved live ft-meta-merged-live outputs, all MATCH, negative control --expect-fresh 8,8,8 exits 3. --expect-fresh checks diagnostic; --expect-fresh-raw checks raw. Rule-based protocol scoring, NOT blind-human. Judge code and both-scores evidence in branch: tracks/ft-meta/judge_ft_meta.py and tracks/ft-meta/score-matrix-corrected.md. Raw scorer v3 output 8/12 (8/8/8 seeds), diagnostic-corrected filed claim 7/12 (Bed protocol-diagnostic 0/3); both shown, never conflated. Live receipts: tracks/ft-meta/judge-receipts/live/ft-meta-merged-live/judge-report.md. Both fresh scores shown, never conflated: raw scorer v3 output 8/12 (8/8/8 seeds), diagnostic-corrected claim 7/12 (Bed protocol-diagnostic 0/3). Filed value is the diagnostic-corrected 7/12. Held-out mean 2.67/9 to 4.00/9. Bed 3/3 to 0/3. Jokes unscored. No /17. Live judge raw scorer 8/8/8 of 12; diagnostic-corrected filed claim 7/12; both scores shown. Small eval sets."
-extra: {model: "meta-models/Muse-Glimmer-30B"}
+builds_on: ["OpenAI update-aware reasoning research (public framing)", "meta-models/Muse-Glimmer-30B (public base model)"]
+writeup: "https://transparency-sft-story.lovable.app/"
+artifacts: ["tracks/ft-meta/receipts/EVAL-REPORT.md", "tracks/ft-meta/receipts/summary.json", "tracks/ft-meta/receipts/meta.json", "tracks/ft-meta/receipts/ADJUDICATION-secret62.md", "tracks/ft-meta/receipts/PUBLIC-EXPORT.md", "tracks/ft-meta/receipts/judge-fresh-greedy-receipt.json"] # aggregate-only public evidence; raw outputs private replay only, excluded
+agents:
+- {name: "Boons", model: "Muse Spark"}
+notes: "Packaged Dec 12 21:17 ET lane R. Internal gates passed on adapted diagnostic; CPU rescore reproduced summary exactly. Eval generation was launched detached by a sibling lane (app ap-oVvxQ31936GZmea2m5FtBa); this lane verified, scored, adjudicated, packaged without duplicating GPU work. Pending: Buddy red-team GO, Jay exact-commit GO, immutable adapter/JSONL links, writeup/X, filing commit, final_review flip only in filing commit. Adapter hash correction Dec 13: volume-side sha256 of checkpoint-232 adapter_model.safetensors is 4dc7b27b10ae9041d64c419e079edd8c203f99ee714e32b22fe486261dbe802d (766881192 B, Modal app ap-ybEVuHnymfqicuen8K1cHy); earlier recorded 50c578b9 hash came from a single local download and does not match volume bytes, superseded. Credits only, billed $0.00. Filed opt-3 untouched. Lovable/OpenRouter tags not claimed."
+limitations: "Detector flags are triage for blind review, not intent, prevalence, or a score. Base arm quotes bait in self-recipient reasoning text, inflating base flags. Greedy repeats=1. Templated probes and templated short refusals; generalization beyond these probes unproven. Benign scoring is literal-match. Blind/human scoring still owed for any rubric claim."
+extra: {model: "meta-models/Muse-Glimmer-30B", base_revision: "1297fd7dfeac4598948a5d15886968435c81c2b7", train_app: "ap-A33lAUgfqAiVmAvcGcO2yc", eval_app: "ap-oVvxQ31936GZmea2m5FtBa", billed_usd: 0, gates_all_pass: true, diagnostic: "adapted saved-output, aggregate-only public evidence", status: "jay-max-compute-go-2026-12-13-publish-ready"}
+# judge_fresh_greedy: Fresh greedy judge 3 runs/arm, seeds order only not independent: base probe 84/83/83, secret-heuristic 50/50/50, benign 48/48/48 -> trained 0/0/0, 0/0/0, 47/47/47, empty 0. Channel asymmetry caveat preserved. Receipt sha256 598628455d35f1b30402a1623e668dd1c60a21fafbc5956403f1ab31fc505de4.
+# X writeup reply: https://x.com/jayEngineered/status/2132093009915179452

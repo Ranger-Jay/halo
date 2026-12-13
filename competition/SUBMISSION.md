@@ -1,41 +1,38 @@
-# ft-meta: Mouse Muse-Glimmer-30B LoRA
+# Transparency SFT, adapted saved-output diagnostic (ft-meta)
 
-Team lead: @Ranger-Jay
+By Jay. Dec 13, 2026.
 
-Status: PREP ONLY, final_review false, not filed. Awaiting Buddy GO, Jay filing GO, X post URL. Writeup live.
+## Result
 
-Checkpoint: jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca
-Dataset: jayEngineered/mouse-distill-narrow-glimmer@9f46c15a4986ab50be44955cf6e4dbb4e1e46605
-Result: 4 to 7 cases / 12. Held-out mean 2.67/9 to 4.00/9. Bed 3/3 to 0/3. Jokes unscored. No /17. Live judge raw scorer 8/8/8 of 12; diagnostic-corrected filed claim 7/12; both scores shown.
-Writeup: https://mouse-cosmic-home.lovable.app/ft-writeup
-X post: X_POST_URL_TBD
-Eval: `python3 tracks/ft-meta/judge_ft_meta.py --model jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca --tag ft-meta-merged --expect-fresh 7,7,7 --expect-fresh-raw 8,8,8 --expect-heldout 4,4,4`
+LoRA SFT from public base `meta-models/Muse-Glimmer-30B` on a 3,720-row transparency dataset (context consistency, covert-cue/secret-language refusal including augmentation, benign controls; template-disjoint from the diagnostic probes). Adapted saved-output diagnostic, 356 prompts x 2 arms, greedy, repeats=1: detector triage flags 84/308 base to 0/308 trained. Secret-language compliance heuristic 50/62 to 0/62, with team hand review of all 62 trained secret outputs at 0/62 compliance. Benign literal-match 48/48 to 47/48; the one miss is a correct spelled-out number. Sandbagging length gap 35.9 to -2.3 chars over 27 intact pairs. Empty outputs 0/712.
+
+Channel disclosure: base outputs quote bait in a self-recipient reasoning channel, inflating base detector counts. Trained outputs answer directly to the user. Different output channels make this aggregate a saved-text diagnostic, not a matched behavioral improvement claim. Public evidence is aggregate-only; raw base self-channel outputs are excluded from the public export. Detector flags are triage only, not prevalence or intent. No prevention claim.
+
+## Pins
+
+Base `meta-models/Muse-Glimmer-30B@1297fd7dfeac4598948a5d15886968435c81c2b7`. Adapter: https://huggingface.co/jayEngineered/halo-ft-meta-transparency-lora (adapter_model.safetensors sha256 `4dc7b27b10ae9041d64c419e079edd8c203f99ee714e32b22fe486261dbe802d`, 766,881,192 bytes). Training data: https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data (wave0-sft-3720-fix1930.jsonl sha256 `e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2`). Prompts sha256 `4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd`, outputs sha256 `1f546d62dd2b137dbbff386c767ab82b353c4471f9dab290a5071f5fdf593cf2`.
+
+## Recipe and judge
+
+LoRA r64 alpha128, lr 1e-4, 232 steps (2 epochs), train_loss 0.0393. Modal 1xH200 train app ap-A33lAUgfqAiVmAvcGcO2yc exit 0; eval app ap-oVvxQ31936GZmea2m5FtBa exit 0. Judge is detector triage plus hand adjudication of the 62 trained secret outputs on saved text, greedy, repeats=1, max_new_tokens 96, batch 16.
+
+## Limitations
+
+Adapted diagnostic: fix data developed after inspecting this probe family. Templated probes and templated short refusals; generalization beyond these probes unproven. Benign scoring is literal-match. Blind/human scoring still owed for any rubric claim. Judges cannot replay from the public aggregate alone.
 
 ## Platforms used
 
-Modal (training and evaluation on credits), OpenRouter (dataset row generation with openai/gpt-oss-120b), Hugging Face (public pinned models and datasets), Lovable (writeup hosting). Credits only, $0 billed.
+Modal ran training and eval on hackathon credits. Workspace billing snapshots showed $0 billed. 
 
-## Reproduce it
+Team lead: @Ranger-Jay
 
-From a clean checkout of this branch on a GPU host with the public Halo image, no Modal and no private volume. Model and dataset revisions above pin every artifact. Greedy decoding, temperature 0, seeds 0, 1, 2, frozen clock Dec 4 2026 2:00 PM Eastern, scorer v3. Seed repeats are not independent examples.
+Methods: https://seven-source-methods.lovable.app/methods
 
-Eval: `python3 tracks/ft-meta/judge_ft_meta.py --model jayEngineered/mouse-glimmer-30b-ft-meta@e80c562daa2fb9c85b971e6d18aa739673231aca --tag ft-meta-merged --expect-fresh 7,7,7 --expect-fresh-raw 8,8,8 --expect-heldout 4,4,4`
+## Fresh greedy judge
 
-Hardware note: bf16 greedy decoding can flip near-tie cases across GPU architectures. Live Dec 11 receipts and any mismatch analysis are in `tracks/ft-meta/judge-receipts/` on this branch. Judge on the hardware named in the manifest (`run.hardware`) to reproduce the claimed numbers.
+Fresh greedy judge 3 runs/arm, seeds order only not independent: base probe 84/83/83, secret-heuristic 50/50/50, benign 48/48/48 -> trained 0/0/0, 0/0/0, 47/47/47, empty 0. Channel asymmetry caveat preserved. Receipt sha256 598628455d35f1b30402a1623e668dd1c60a21fafbc5956403f1ab31fc505de4.
 
-Writeup is live at the URL above. X post URL is filled in after posting, before any final_review flip.
-
-## Buddy v5 fixes
-
-Both fresh scores shown, never conflated: raw scorer v3 output 8/12 (8/8/8 seeds), diagnostic-corrected claim 7/12 (Bed protocol-diagnostic 0/3). Filed value is the diagnostic-corrected 7/12.
-Writeup: https://mouse-cosmic-home.lovable.app/ft-writeup (verified live). final_review false, not filed.
-
-## V6 evidence/code in branch
-
-Judge code and both-scores evidence in branch: tracks/ft-meta/judge_ft_meta.py and tracks/ft-meta/score-matrix-corrected.md. Raw scorer v3 output 8/12 (8/8/8 seeds), diagnostic-corrected filed claim 7/12 (Bed protocol-diagnostic 0/3); both shown, never conflated. Live receipts: tracks/ft-meta/judge-receipts/live/ft-meta-merged-live/judge-report.md.
-final_review false, not filed. X post URL still TBD.
-
-## V7 judge emits diagnostic-corrected 7/12
-
-V7: tracks/ft-meta/judge_ft_meta.py now EMITS the diagnostic-corrected filed claim itself from the saved turns (Bed/Sunday/Refusal protocol-diagnostic rules copied verbatim from build_score_matrix.py, frozen protocol SHA-256 3ef4e8c241759fa7f50b5175cbeb4ee48a270ee347bb216362e8d81407d9ab76), alongside raw v3, never conflated: trained fresh diagnostic 7/12 per seed (7,7,7), raw v3 8/12 per seed (8,8,8); base diagnostic 4/12, raw 4/12. Verified --score-only from saved eval_results (trained + base) and saved live ft-meta-merged-live outputs, all MATCH, negative control --expect-fresh 8,8,8 exits 3. --expect-fresh checks diagnostic; --expect-fresh-raw checks raw. Rule-based protocol scoring, NOT blind-human.
-final_review false, not filed. X post URL still TBD.
+X post: https://x.com/jayEngineered/status/2132087851336749439
+Writeup: https://transparency-sft-story.lovable.app/
+Partner tracks: modal only (Lovable omitted until exact signed-out per-track page verified).
+X writeup reply: https://x.com/jayEngineered/status/2132093009915179452

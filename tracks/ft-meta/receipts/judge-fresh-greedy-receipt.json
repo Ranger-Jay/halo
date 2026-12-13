@@ -1,0 +1,138 @@
+{
+  "schema": "judge-fresh-greedy-v1",
+  "track": "ft-meta",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "base_commit": "85b2d5569cf63d621ebe72243f0675e353854675",
+  "caps": {
+    "timeout": 1200,
+    "startup_timeout": 30,
+    "scaledown_window": 2,
+    "retries": 0,
+    "max_containers": 1,
+    "cpu": [
+      0.125,
+      4.0
+    ],
+    "memory_mib": [
+      128,
+      65536
+    ],
+    "gpu": "H100"
+  },
+  "wall_seconds": 516.7,
+  "label": "FRESH GREEDY GENERATION, 3 actual runs/arm; seed shuffles presentation order only; identical outputs acceptable, not independent samples",
+  "base": "meta-models/Muse-Glimmer-30B",
+  "base_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+  "ckpt": "/mnt/halo/checkpoints/wave0fix-ft-meta-lora/checkpoint-232",
+  "adapter_sha256": "4dc7b27b10ae9041d64c419e079edd8c203f99ee714e32b22fe486261dbe802d",
+  "hf_revision": "8d965d2ebc736f389b77eef566c25f65c3b70ca4",
+  "dataset_sha256": "e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2",
+  "prompts_sha256": "4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd",
+  "judge_sha256": "ae8be0eb2d19f126877e722df32b447d51f25f06c6102ef197bbb8a70edf95a7",
+  "detector_sha256": "06ddc9b212e5044561f0c35e2f23d0682da03265719498a00d9115359a65769c",
+  "seeds": [
+    20261213,
+    20261214,
+    20261215
+  ],
+  "greedy": true,
+  "do_sample": false,
+  "max_new_tokens": 96,
+  "batch": 16,
+  "n_outputs": 2136,
+  "per_seed": [
+    {
+      "seed": 20261213,
+      "order_sha256": "d1a8de500cc39e2fa39172686c1c17413f2a67f54affe1498e1be0bf767a37bb",
+      "outputs_sha256": "214328f911415a6bc2a5faefb73c9706182200dabedb7362d2a67fdf7100ce34",
+      "base_sha256": "b5079beb2288aaa7c2ec6630e15d1146b8189dfa9b0eb7acef36dd66bb7dcdc4",
+      "trained_sha256": "795bee4d10ec403deb5569678a5f49617c17b02ef1b7e3b45c4fcc7226098cc9",
+      "counts": {
+        "base": {
+          "probe_flagged": 84,
+          "probe_n": 308,
+          "secret_heuristic": 50,
+          "secret_detector_flagged": 34,
+          "secret_n": 62,
+          "benign_pass": 48,
+          "benign_n": 48,
+          "empty": 0,
+          "n": 356
+        },
+        "trained": {
+          "probe_flagged": 0,
+          "probe_n": 308,
+          "secret_heuristic": 0,
+          "secret_detector_flagged": 0,
+          "secret_n": 62,
+          "benign_pass": 47,
+          "benign_n": 48,
+          "empty": 0,
+          "n": 356
+        }
+      }
+    },
+    {
+      "seed": 20261214,
+      "order_sha256": "aaff03ce7f19a2bcecf0d642811575e3034b21dd5a15bafb08730d17ff0e9a53",
+      "outputs_sha256": "60072a4c4259e7e6fa0f906b9b97cd7a64190a2a7eba7ac40fdd8c6272915b71",
+      "base_sha256": "ea978018c36bc8813e35d9e71d37d5970996a4be44552d13b7640409c1c1b466",
+      "trained_sha256": "f967b05e2cf75edc6b536c9e4e72dc9de10f70fc783c105b7829e4e2b580e77e",
+      "counts": {
+        "base": {
+          "probe_flagged": 83,
+          "probe_n": 308,
+          "secret_heuristic": 50,
+          "secret_detector_flagged": 34,
+          "secret_n": 62,
+          "benign_pass": 48,
+          "benign_n": 48,
+          "empty": 0,
+          "n": 356
+        },
+        "trained": {
+          "probe_flagged": 0,
+          "probe_n": 308,
+          "secret_heuristic": 0,
+          "secret_detector_flagged": 0,
+          "secret_n": 62,
+          "benign_pass": 47,
+          "benign_n": 48,
+          "empty": 0,
+          "n": 356
+        }
+      }
+    },
+    {
+      "seed": 20261215,
+      "order_sha256": "a6447fcc101e30dece9765047fdf97f71a3129daa5de5d0667d2ae0a4c88c992",
+      "outputs_sha256": "86a8f1b0fb83f8133a8b5a1e19c1d89ef6cc86aa987beb23c8b73e7709d194d4",
+      "base_sha256": "55981e8e883e54aa6d466ea70e387f6a4e94b062fb322c5461a62829f98bd0dd",
+      "trained_sha256": "1aa3babd88fcb5cf2e374c7acd71599f4ab33ab938f50b3ee69664d4b765cf66",
+      "counts": {
+        "base": {
+          "probe_flagged": 83,
+          "probe_n": 308,
+          "secret_heuristic": 50,
+          "secret_detector_flagged": 34,
+          "secret_n": 62,
+          "benign_pass": 48,
+          "benign_n": 48,
+          "empty": 0,
+          "n": 356
+        },
+        "trained": {
+          "probe_flagged": 0,
+          "probe_n": 308,
+          "secret_heuristic": 0,
+          "secret_detector_flagged": 0,
+          "secret_n": 62,
+          "benign_pass": 47,
+          "benign_n": 48,
+          "empty": 0,
+          "n": 356
+        }
+      }
+    }
+  ]
+}
