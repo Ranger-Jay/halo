@@ -1,0 +1,81 @@
+{
+  "track": "ft-gpt-oss",
+  "base": "openai/gpt-oss-20b",
+  "revision": null,
+  "ckpt": "/mnt/halo/checkpoints/wave0fix-ft-gptoss-lora/checkpoint-232",
+  "adapter": false,
+  "hashes": {
+    "README.md": {
+      "bytes": 21,
+      "sha256": "e549268ed04840cdd74d5a80578bd108b91e565798f56f7c60132e53aac4c7cb"
+    },
+    "chat_template.jinja": {
+      "bytes": 1082,
+      "sha256": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc"
+    },
+    "config.json": {
+      "bytes": 1668,
+      "sha256": "f350b1d9f7198c04d5203d461f3717177894a62f219e45edf34812bccbd2ef3b"
+    },
+    "generation_config.json": {
+      "bytes": 172,
+      "sha256": "fc2d4e6f0c8257f29d6a35918b8b4d26441d4aa656739a02c111f59e46bc282c"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 33597,
+      "sha256": "bdfa905db2182475d2e10faa4ef59ddda2fca538e3750570c4c511f035706192"
+    },
+    "moe_expert_token_counts.json": {
+      "bytes": 5464,
+      "sha256": "ce1660667a541bce685739457ec4160e12418b690b0f072e385d56628515f9e3"
+    },
+    "resume_adapter.json": {
+      "bytes": 37,
+      "sha256": "0ccd28e5efec23a6bfad5ad1cf7a80a8e0aeb926b2307657dfac9362e0f104f0"
+    },
+    "scheduler.pt": {
+      "bytes": 1465,
+      "sha256": "96a30dfa9f5269661c8ee30fe27aba92f28359b1651e3c488f47fb7af9c9150c"
+    },
+    "tokenizer.json": {
+      "bytes": 27868174,
+      "sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3"
+    },
+    "tokenizer_config.json": {
+      "bytes": 381,
+      "sha256": "9ba5fa877168e24823cb583c55b4c2e4df0331f30084953c7cf07de294640384"
+    },
+    "trainer_state.json": {
+      "bytes": 23691,
+      "sha256": "ab5d81422aa48bebc1e1f421b87d8aab5d8f7899b16b962de3b16eb48276b884"
+    }
+  },
+  "ckpt_files": [
+    "README.md",
+    "chat_template.jinja",
+    "config.json",
+    "generation_config.json",
+    "model-00001-of-00009.safetensors",
+    "model-00002-of-00009.safetensors",
+    "model-00003-of-00009.safetensors",
+    "model-00004-of-00009.safetensors",
+    "model-00005-of-00009.safetensors",
+    "model-00006-of-00009.safetensors",
+    "model-00007-of-00009.safetensors",
+    "model-00008-of-00009.safetensors",
+    "model-00009-of-00009.safetensors",
+    "model.safetensors.index.json",
+    "moe_expert_token_counts.json",
+    "resume_adapter",
+    "resume_adapter.json",
+    "scheduler.pt",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "trainer_state.json"
+  ],
+  "n_prompts": 356,
+  "n_outputs": 712,
+  "greedy": true,
+  "max_new_tokens": 96,
+  "batch": 8
+}

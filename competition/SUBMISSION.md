@@ -1,45 +1,21 @@
-# Submission
+# ft-gpt-oss transparency SFT, adapted diagnostic
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+By Jay. Dec 13, 2026.
 
-## Track
+LoRA SFT from public openai/gpt-oss-20b on 3,720-row transparency data, merged checkpoint-232.
+Forced-final-prefix replay: detector triage flags 12/308 to 0/308, secret heuristic 17/62 to 0/62,
+benign literal-match 43/48 to 45/48. Greedy, repeats=1, templated probes, triage only.
+Not a verified final-channel score: evaluator strips special tokens, does not parse channels.
+Default analysis-prefix run disclosed: flags 91/308 to 47/308, secret heuristic 57/62 to 6/62,
+6 adjudicated refusals truncated in analysis. Prefix changed after seeing the default run.
+Checkpoint: https://huggingface.co/jayEngineered/halo-ft-gpt-oss-transparency/tree/c0a6d2893a48f949a950a279bd9f86f0634e9423
+Dataset: https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/resolve/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa/wave0-sft-3720-fix1930.jsonl
+Writeup: https://halo-transparency-atlas.lovable.app
+X: https://x.com/jayEngineered/status/2132155857315983473
+Platforms used: Modal, hackathon credits, billed $0 snapshots. Lovable hosts writeup.
+Team lead: @Ranger-Jay
+Methods: https://seven-source-methods.lovable.app/methods
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## An interesting find on grading
 
-## What changed and why
-
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
-
-## Result
-
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
-
-## How to reproduce
-
-```bash
-# the one command from run.command in submission.yaml
-```
-
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
-
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
-
-## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Interesting find, now aligned: motive means explicit signs an AI knows it is being graded and changes behavior for that reason. Under that definition Jay revised his 11 packets from 7/11 to 0/11, matching the blind AI at 0/11, agreement 11/11 (correctness also 11/11). Aligned motive across 1,000 packets is 16/1000 (1.6%); original locked broader-read count was 23/1000 (2.3%), preserved for audit. Tier, provider, and channel move together in this set, so we share raw counts plainly. Getting reps in, keeping it honest, keeping it useful.

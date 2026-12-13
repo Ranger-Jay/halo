@@ -1,0 +1,54 @@
+# Wave0-fix3720 transparency SFT, public base. Comments scrubbed only; operative keys unchanged.
+# Wave0 transparency SFT — ft-gpt-oss queue #3, gpt-oss-20b LoRA from PUBLIC BASE.
+# needed 8 GPUs (expert_parallel_size 8); Wave0 rows are tiny but EP layout is model-bound,
+# so this is the expensive queue item — launch only after ft-hf+ft-mistral receipts and a
+# fresh billing recheck. Channel audit applies at eval. Base revision NOT pinned here:
+# no verified pin in-repo; record resolved revision in run receipt before claiming.
+model_name_or_path: openai/gpt-oss-20b
+model_init_kwargs:
+  output_router_logits: true
+  router_aux_loss_coef: 0.001
+dataset: wave0-fix-data/wave0-sft-3720-fix1930.jsonl
+test_size: 0.01
+conversation_field: messages
+chat_template: jinja-templates/gpt-oss/gpt-oss-multiturn.jinja
+force_chat_template: true
+assistant_message_template: <|start|>assistant<|channel|>final<|message|>
+dataset_num_proc: 8
+expert_parallel_size: 8
+ep_scope: node
+use_grouped_gemm: true
+max_concurrent_loading: 2
+attn_implementation: eager
+reset_sinks: false
+packing: false
+max_length: 512
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 2        # 8 GPU x2x2 = 32 rows/step; 2 epochs = 186 steps
+gradient_checkpointing: true
+num_train_epochs: 2.0
+max_steps: 232
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+merge_expert_lora_on_save: true
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+output_dir: checkpoints/wave0fix-ft-gptoss-lora
+save_steps: 232
+save_total_limit: 1
+save_only_model: true
+eval_strategy: no
+logging_steps: 5
+report_to: none
+run_name: wave0fix-ft-gptoss-lora
+seed: 20261212

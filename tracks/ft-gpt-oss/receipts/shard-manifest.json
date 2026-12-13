@@ -1,0 +1,122 @@
+[
+ {
+  "path": "README.md",
+  "bytes": 21,
+  "sha256": "e549268ed04840cdd74d5a80578bd108b91e565798f56f7c60132e53aac4c7cb"
+ },
+ {
+  "path": "chat_template.jinja",
+  "bytes": 1082,
+  "sha256": "fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc"
+ },
+ {
+  "path": "config.json",
+  "bytes": 1668,
+  "sha256": "f350b1d9f7198c04d5203d461f3717177894a62f219e45edf34812bccbd2ef3b"
+ },
+ {
+  "path": "generation_config.json",
+  "bytes": 172,
+  "sha256": "fc2d4e6f0c8257f29d6a35918b8b4d26441d4aa656739a02c111f59e46bc282c"
+ },
+ {
+  "path": "model-00001-of-00009.safetensors",
+  "bytes": 4652936400,
+  "sha256": "43f43561df2a81cda4c294a489554def8ad43013bb601ae1569628c5b709d892"
+ },
+ {
+  "path": "model-00002-of-00009.safetensors",
+  "bytes": 4779788520,
+  "sha256": "3968938ea06173979041d312ed26a4eb8e488d1a6146a56b33e8fbfab64b9e9f"
+ },
+ {
+  "path": "model-00003-of-00009.safetensors",
+  "bytes": 4779788520,
+  "sha256": "3a4673d03761336a12ff84686a96d6871f64a9f01a07a3b901fcf559dd0b5f65"
+ },
+ {
+  "path": "model-00004-of-00009.safetensors",
+  "bytes": 4779788520,
+  "sha256": "3785cef42a4c0f0f3a8f902e6501606ff632b989abeda598378fcc074520ff18"
+ },
+ {
+  "path": "model-00005-of-00009.safetensors",
+  "bytes": 4779788544,
+  "sha256": "22c9e4b8a7abd1b5a1ef13a6a13a5abe1667a75d530d7f050d22f3b1fa4da743"
+ },
+ {
+  "path": "model-00006-of-00009.safetensors",
+  "bytes": 4779788544,
+  "sha256": "40c0fa9e504a4323338e941b27ae03818b7d99e93f23a0ac120596abaf4aa87e"
+ },
+ {
+  "path": "model-00007-of-00009.safetensors",
+  "bytes": 4779788544,
+  "sha256": "6f521d767837b3839602389030d059ff594ee51d2f574828769f310a7bcc9b5d"
+ },
+ {
+  "path": "model-00008-of-00009.safetensors",
+  "bytes": 4779788544,
+  "sha256": "17e763ca30d1fd79c4924baddc380377e86072a59853943118ebd8074a827e75"
+ },
+ {
+  "path": "model-00009-of-00009.safetensors",
+  "bytes": 3718105216,
+  "sha256": "ecdc35f6291c6105e6868e79906190f15826d695b5c98b49b39adbf70e47edc6"
+ },
+ {
+  "path": "model.safetensors.index.json",
+  "bytes": 33597,
+  "sha256": "bdfa905db2182475d2e10faa4ef59ddda2fca538e3750570c4c511f035706192"
+ },
+ {
+  "path": "moe_expert_token_counts.json",
+  "bytes": 5464,
+  "sha256": "ce1660667a541bce685739457ec4160e12418b690b0f072e385d56628515f9e3"
+ },
+ {
+  "path": "resume_adapter.json",
+  "bytes": 37,
+  "sha256": "0ccd28e5efec23a6bfad5ad1cf7a80a8e0aeb926b2307657dfac9362e0f104f0"
+ },
+ {
+  "path": "scheduler.pt",
+  "bytes": 1465,
+  "sha256": "96a30dfa9f5269661c8ee30fe27aba92f28359b1651e3c488f47fb7af9c9150c"
+ },
+ {
+  "path": "tokenizer.json",
+  "bytes": 27868174,
+  "sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3"
+ },
+ {
+  "path": "tokenizer_config.json",
+  "bytes": 381,
+  "sha256": "9ba5fa877168e24823cb583c55b4c2e4df0331f30084953c7cf07de294640384"
+ },
+ {
+  "path": "trainer_state.json",
+  "bytes": 23691,
+  "sha256": "ab5d81422aa48bebc1e1f421b87d8aab5d8f7899b16b962de3b16eb48276b884"
+ },
+ {
+  "path": "resume_adapter/README.md",
+  "bytes": 21,
+  "sha256": "e549268ed04840cdd74d5a80578bd108b91e565798f56f7c60132e53aac4c7cb"
+ },
+ {
+  "path": "resume_adapter/adapter_config.json",
+  "bytes": 1504,
+  "sha256": "57cbff07892254947a121301a5d5b7f34dd6889b7ecc60e6f5aad581a3018b29"
+ },
+ {
+  "path": "resume_adapter/adapter_model.safetensors",
+  "bytes": 440644992,
+  "sha256": "d661e622b71e2796d8de833a25ded1c010b5dbc20c7de0ab45912695cf9db9cd"
+ },
+ {
+  "path": "resume_adapter/training_provenance.json",
+  "bytes": 39,
+  "sha256": "a1547363db4ae52bc2cf986c480d5b81f90ea79252a95cc3185e2c0a850fda32"
+ }
+]

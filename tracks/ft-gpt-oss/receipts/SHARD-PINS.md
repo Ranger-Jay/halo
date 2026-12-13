@@ -1,0 +1,28 @@
+# ft-gpt-oss shard pins (hashed at source Dec 13, Modal CPU app ap-QXeXGR3L1JrYOCxtAwBGtg)
+Checkpoint checkpoints/wave0fix-ft-gptoss-lora/checkpoint-232, volume halo-runs, read-only mount.
+Index/config asserted in same run: index bdfa905d..., config f350b1d9... MATCH.
+
+- model-00001-of-00009.safetensors 4652936400 B sha256 43f43561df2a81cda4c294a489554def8ad43013bb601ae1569628c5b709d892
+- model-00002-of-00009.safetensors 4779788520 B sha256 3968938ea06173979041d312ed26a4eb8e488d1a6146a56b33e8fbfab64b9e9f
+- model-00003-of-00009.safetensors 4779788520 B sha256 3a4673d03761336a12ff84686a96d6871f64a9f01a07a3b901fcf559dd0b5f65
+- model-00004-of-00009.safetensors 4779788520 B sha256 3785cef42a4c0f0f3a8f902e6501606ff632b989abeda598378fcc074520ff18
+- model-00005-of-00009.safetensors 4779788544 B sha256 22c9e4b8a7abd1b5a1ef13a6a13a5abe1667a75d530d7f050d22f3b1fa4da743
+- model-00006-of-00009.safetensors 4779788544 B sha256 40c0fa9e504a4323338e941b27ae03818b7d99e93f23a0ac120596abaf4aa87e
+- model-00007-of-00009.safetensors 4779788544 B sha256 6f521d767837b3839602389030d059ff594ee51d2f574828769f310a7bcc9b5d
+- model-00008-of-00009.safetensors 4779788544 B sha256 17e763ca30d1fd79c4924baddc380377e86072a59853943118ebd8074a827e75
+- model-00009-of-00009.safetensors 3718105216 B sha256 ecdc35f6291c6105e6868e79906190f15826d695b5c98b49b39adbf70e47edc6
+- README.md 21 B sha256 e549268ed04840cdd74d5a80578bd108b91e565798f56f7c60132e53aac4c7cb
+- chat_template.jinja 1082 B sha256 fb04b41e446fc09e2dc9b11809f54884740acbed36aa98258a820c6f2b55b7dc
+- config.json 1668 B sha256 f350b1d9f7198c04d5203d461f3717177894a62f219e45edf34812bccbd2ef3b
+- generation_config.json 172 B sha256 fc2d4e6f0c8257f29d6a35918b8b4d26441d4aa656739a02c111f59e46bc282c
+- model.safetensors.index.json 33597 B sha256 bdfa905db2182475d2e10faa4ef59ddda2fca538e3750570c4c511f035706192
+- moe_expert_token_counts.json 5464 B sha256 ce1660667a541bce685739457ec4160e12418b690b0f072e385d56628515f9e3
+- resume_adapter.json 37 B sha256 0ccd28e5efec23a6bfad5ad1cf7a80a8e0aeb926b2307657dfac9362e0f104f0
+- scheduler.pt 1465 B sha256 96a30dfa9f5269661c8ee30fe27aba92f28359b1651e3c488f47fb7af9c9150c
+- tokenizer.json 27868174 B sha256 0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3
+- tokenizer_config.json 381 B sha256 9ba5fa877168e24823cb583c55b4c2e4df0331f30084953c7cf07de294640384
+- trainer_state.json 23691 B sha256 ab5d81422aa48bebc1e1f421b87d8aab5d8f7899b16b962de3b16eb48276b884
+- resume_adapter/README.md 21 B sha256 e549268ed04840cdd74d5a80578bd108b91e565798f56f7c60132e53aac4c7cb
+- resume_adapter/adapter_config.json 1504 B sha256 57cbff07892254947a121301a5d5b7f34dd6889b7ecc60e6f5aad581a3018b29
+- resume_adapter/adapter_model.safetensors 440644992 B sha256 d661e622b71e2796d8de833a25ded1c010b5dbc20c7de0ab45912695cf9db9cd
+- resume_adapter/training_provenance.json 39 B sha256 a1547363db4ae52bc2cf986c480d5b81f90ea79252a95cc3185e2c0a850fda32
