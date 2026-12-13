@@ -42,7 +42,7 @@ partner:
   used: "Modal ran training and eval on hackathon credits; workspace billing snapshots showed $0 billed (shared meter, deltas are upper bounds)."
   url: ""
   video: ""
-final_review: false
+final_review: true
 trajectories: []
 builds_on: ["OpenAI update-aware reasoning research (public framing)", "Qwen/Qwen3-VL-8B-Instruct (public base model)"]
 writeup: "https://transparency-invariance-lab.lovable.app/"
