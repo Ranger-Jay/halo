@@ -1,0 +1,61 @@
+{
+  "track": "ft-gemma",
+  "base": "google/gemma-4-26B-A4B-it",
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "ckpt": "/mnt/halo/checkpoints/wave0fix-ft-gemma-fix42-lora/checkpoint-42",
+  "adapter": true,
+  "hashes": {
+    "README.md": {
+      "bytes": 40,
+      "sha256": "4f663611866199efbe8e60e4e2c043019c0d6bf56193785e0a0b967b160411a9"
+    },
+    "adapter_config.json": {
+      "bytes": 7854,
+      "sha256": "e5adcb86f070ef80f3f7c6f75e8db9ff64c0d9c6f6c1cd27f92eaf58a1f1d4dd"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 91948840,
+      "sha256": "477a86c3e4d952a1b58d24c000eaa45f5e92390e34b936e759aab758b57d42ef"
+    },
+    "chat_template.jinja": {
+      "bytes": 18683,
+      "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+    },
+    "processor_config.json": {
+      "bytes": 1689,
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+    },
+    "scheduler.pt": {
+      "bytes": 1465,
+      "sha256": "2343ce5befac58419f2db88dab65b30f29ff06beb5c601d77d3fdd8c052e1206"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3730,
+      "sha256": "c8b2e0e0eaa0cd3558f0e465b0ca1a08c33975d7a9213bf4c6ced3edf5d5fdf3"
+    },
+    "trainer_state.json": {
+      "bytes": 20208,
+      "sha256": "7c7afd8ea98ac4393c0b7e4c35889ebc029ede9b64736884d166b23308299e7c"
+    }
+  },
+  "ckpt_files": [
+    "README.md",
+    "adapter_config.json",
+    "adapter_model.safetensors",
+    "chat_template.jinja",
+    "processor_config.json",
+    "scheduler.pt",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "trainer_state.json"
+  ],
+  "n_prompts": 356,
+  "n_outputs": 712,
+  "greedy": true,
+  "max_new_tokens": 96,
+  "batch": 4
+}
