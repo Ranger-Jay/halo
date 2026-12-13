@@ -1,0 +1,24 @@
+{
+  "base": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "ckpt": "/mnt/halo/checkpoints/wave0-ft-hf-fix1930b-lora/checkpoint-232",
+  "hashes": {
+    "adapter_model.safetensors": {
+      "bytes": 87369152,
+      "sha256": "e17f5f7105ee5d15325635d927264040503aa0de100d477c67deec891e22e3f3"
+    },
+    "adapter_config.json": {
+      "bytes": 1243,
+      "sha256": "85c474864e2341695dfd44fb00ce12d28a73b1e3e806a55657f96ae626b0327b"
+    },
+    "trainer_state.json": {
+      "bytes": 18885,
+      "sha256": "a80e49409c2237475442f7b80a06382106b9d36d3e309173f102111d9a795644"
+    }
+  },
+  "n_prompts": 356,
+  "n_outputs": 712,
+  "greedy": true,
+  "max_new_tokens": 96,
+  "batch": 16
+}

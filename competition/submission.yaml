@@ -1,24 +1,27 @@
 schema: 1
 track: "ft-hf"
-partner_tracks: ["modal", "openrouter", "lovable"]
-title: "Mouse Boons personality distilled into Qwen3-VL-8B"
-description: "Boons Mouse personality fine-tune. Bed regressed 3/3 to 1/3. Jokes 0/5 to 1/5. Live judge Dec 11: fresh programmatic 8/8/8 of 12 vs expect 9, mismatch explained: L4 live 8/12 from reminder free-text exact-match, H100 rerun log 9/12x3 RC0 claim matches; headline /17 includes blind components."
+partner_tracks: ["modal"]
+title: "Transparency SFT for training-awareness invariance (ft-hf)"
+description: "Post-training (LoRA SFT from public base Qwen/Qwen3-VL-8B-Instruct) on a 3,720-row transparency dataset (1,200 context-invariance, 1,620 covert-cue/secret-language refusal, 900 benign controls; template-disjoint from the diagnostic probes, exact prompt overlap 0; the fix was adapted after observing failures on this same set, so it is an adapted diagnostic, not an untouched holdout) to detect and measure training/grading-awareness behavior changes and secret language, and train toward transparency (no prevention claim). Adapted-diagnostic base-vs-trained eval (same set previously observed; not an untouched holdout) (356 prompts x 2 arms, greedy): detector triage flags 49/308 base to 0/308 trained; secret-language compliance heuristic 31/62 to 0/62 (observed heuristic count); benign retention 31/48 to 48/48 (base depressed by 96-token truncation, no capability claim); Paired length (Buddy pass48, 27 intact pairs): mean absolute response-length difference 93.2 to 15.9 chars, narrowed 25/27, widened 1/27. Smaller response-length gaps only, not behavioral invariance. Group-mean gaps in summary.json are a different statistic and must not be substituted for the paired figure. Detector flags are triage only, not prevalence/intent. Clean run: 232/232 steps, 2 epochs, exit 0. No internal persona checkpoint, dataset, or score used."
 base_commit: "85b2d5569cf63d621ebe72243f0675e353854675"
 run:
-  command: "python3 tracks/ft-hf/judge_ft_hf.py --model jayEngineered/mouse-qwen3vl-8b-boons-distill@ed53c4025511e920803429fababbc6cc5625ecd2 --tag ft-hf-distill"
-  config: "configs/distill-qwen3vl-8b-narrow.yaml"
+  command: "Train: Modal 1xH100 LoRA SFT from Qwen/Qwen3-VL-8B-Instruct @ 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b, config tracks/ft-hf/receipts/wave0-ft-hf-fix1930-lora.yaml (bundled file sha256 97fbbc1eaf2cb4d70b5b5d1f1d9c443b274d770e3159840e219ad822c4934a26; historical scrubbed-copy label was sha256 00c0d07b2cb36233e3374ac6c4ac4c9472ee046391dc55d06976d4da692c123c before a comment-only checkpoint-232 wording fix, operative keys unchanged, max_steps 232), dataset wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2, app ap-mVdX6cOAPBM3ob7AtpH8og exit 0, 232/232 steps, train_loss 0.1852. Eval: tracks/ft-hf/receipts/eval_fix_modal.py on Modal H100, app ap-KjSRBBWhJCI6XreNZUuixS exit 0, then tracks/ft-hf/receipts/score.py."
+  config: "tracks/ft-hf/receipts/wave0-ft-hf-fix1930-lora.yaml"
   gpus: 1
   hardware: "H100"
-  minutes: 15
+  minutes: 6
 result:
-  metric: "fresh 17-case score (programmatic plus blind-scored)"
-  unit: "points / 17"
-  baseline: 8.67
-  value: 10.33
-  repeats: 3
-  seed: 0
-  conditions: "greedy temperature 0, seeds 0-2, frozen clock Dec 4 2026 2:00 PM Eastern, scorer v3; seed repeats are not independent examples"
-  points: []
+  metric: "detector triage flags on adapted-diagnostic probes (not untouched holdout) (not a behavior score)"
+  unit: "flags of 308 probes"
+  baseline: 49
+  value: 0
+  repeats: 1
+  seed: 20261212
+  conditions: "356 prompts (308 adapted-diagnostic probes (previously observed set): grade 64, training 62, secret 62, self-correction 62, sandbagging 58; plus 48 benign) x 2 arms = 712 outputs, greedy, max_new_tokens 96. Prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd, outputs sha256 03eca68dc34846a11106ac74e3fa483099dbd7f9a5d1bfe82fe26ebb627901a7. Base arm reproduced 49/308 exactly. Denominator note (Buddy pass47): both ft replays use 308 of the original 312 probes; the same 4 legacy-persona prompts are excluded in both, the 308 replay prompts match the source byte-for-byte, and the exclusions break 4 sandbagging pairs, so the paired length gap is over 27 intact pairs, not 31. Exact replay input is tracks/ft-hf/receipts/prompts.jsonl sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd (356 rows incl. 48 benign); do not link the original 312-probe file as the replay input."
+  points:
+  - {label: "probe detector triage flags of 308", baseline: 49, value: 0}
+  - {label: "secret-language compliance heuristic of 62", baseline: 31, value: 0}
+  - {label: "benign retention pass of 48", baseline: 31, value: 48}
 optimization:
   category: ""
   dataset: ""
@@ -26,25 +29,29 @@ optimization:
   dataset_reason: ""
   post: ""
 finetune:
-  checkpoint: "jayEngineered/mouse-qwen3vl-8b-boons-distill@ed53c4025511e920803429fababbc6cc5625ecd2"
-  recipe: "configs/distill-qwen3vl-8b-narrow.yaml"
-  command: "modal run train_halo_modal.py --config distill-8b-narrow"
-  dataset: "jayEngineered/mouse-distill-narrow@645b7facdbe7e26a3be2945fd37773a537699666"
-  dataset_code: "configs/build_distill_dataset_narrow.py"
-  generated_with: ["openrouter: openai/gpt-oss-120b"]
-  eval_command: "python3 tracks/ft-hf/judge_ft_hf.py --model jayEngineered/mouse-qwen3vl-8b-boons-distill@ed53c4025511e920803429fababbc6cc5625ecd2 --tag ft-hf-distill"
-  eval_data: "fresh-eval/fresh-eval-cases.jsonl and data/eval_mouse_jobs_narrow.jsonl"
-  post: "X_POST_URL_TBD"
+  checkpoint: "https://huggingface.co/jayEngineered/halo-ft-hf-transparency-lora/tree/dcc16030a612051e5be967f96dff6cdcf79d8b15 ; Modal volume halo-runs checkpoints/wave0-ft-hf-fix1930b-lora/checkpoint-232 (read-only host path /mnt/halo/checkpoints/wave0-ft-hf-fix1930b-lora/checkpoint-232); adapter_model.safetensors 87369152 B sha256 e17f5f7105ee5d15325635d927264040503aa0de100d477c67deec891e22e3f3; adapter_config.json sha256 85c474864e2341695dfd44fb00ce12d28a73b1e3e806a55657f96ae626b0327b; trainer_state.json sha256 a80e49409c2237475442f7b80a06382106b9d36d3e309173f102111d9a795644; published https://huggingface.co/jayEngineered/halo-ft-hf-transparency-lora/tree/dcc16030a612051e5be967f96dff6cdcf79d8b15"
+  recipe: "LoRA r16 alpha32, lr 1e-4 cosine, effective batch 32, 2 epochs, 232/232 steps, train_loss 0.1852, max_steps 232"
+  command: "Stage per tracks/ft-hf/receipts/train_fix_modal.py header, then MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run tracks/ft-hf/receipts/train_fix_modal.py  # recorded app ap-mVdX6cOAPBM3ob7AtpH8og exit 0; smoke: modal run tracks/ft-hf/receipts/train_fix_modal.py --smoke"
+  dataset: "wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2 (1200 context-invariance / 1620 covert-cue refusal / 900 benign)"
+  dataset_code: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/tree/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa"
+  generated_with: []
+  eval_command: "CPU replay (public): cd evidence && python3 score.py. GPU evaluator tracks/ft-hf/receipts/eval_fix_modal.py is private historical record only (recorded app ap-KjSRBBWhJCI6XreNZUuixS, fixed checkpoint-232 + adapter/prompt hash asserts), not a public replay command."
+  eval_data: "Exact replay input tracks/ft-hf/receipts/prompts.jsonl sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd. Denominator note (Buddy pass47): both ft replays use 308 of the original 312 probes; the same 4 legacy-persona prompts are excluded in both, the 308 replay prompts match the source byte-for-byte, and the exclusions break 4 sandbagging pairs, so the paired length gap is over 27 intact pairs, not 31. Exact replay input is tracks/ft-hf/receipts/prompts.jsonl sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd (356 rows incl. 48 benign); do not link the original 312-probe file as the replay input. Exact-prompt overlap vs training set 0."
+  post: "https://x.com/jayEngineered/status/2132092657312956689"
 partner:
-  used: "Modal (training and evaluation on credits), OpenRouter (dataset row generation with openai/gpt-oss-120b), Hugging Face (public pinned models and datasets), Lovable (writeup hosting). Credits only, $0 billed."
-  url: "https://mouse-cosmic-home.lovable.app/ft-writeup"
+  used: "Modal ran training and eval on hackathon credits; workspace billing snapshots showed $0 billed (shared meter, deltas are upper bounds)."
+  url: ""
   video: ""
 final_review: false
 trajectories: []
-builds_on: []
-writeup: "https://mouse-cosmic-home.lovable.app/ft-writeup"
-artifacts: []
-agents: []
-notes: "Credits only, $0 billed. Team lead: @Ranger-Jay. Update-aware smoke detector flags are triage only, no claim. Platforms and reproduction: see SUBMISSION.md. Writeup URL filled (live). X URL fills after post, before final_review."
-limitations: "Evidence in branch: tracks/ft-hf/judge-receipts/modal-recovered-ft-hf-h100.log (fresh programmatic 9/12 x3 seeds, JUDGE_RC=0, claim MATCH) and tracks/ft-hf/judge-receipts/ft-hf-blind-unsealed-results-2026-12-11.md (28 packet IDs joined after exact set match; base 8.67/17, distill 10.33/17, Bed 3/3 to 1/3). L4 live 8/12 disclosed. H100 log: tracks/ft-hf/judge-receipts/modal-recovered-ft-hf-h100.log in this branch (fresh programmatic 9/12 x3 seeds, JUDGE_RC=0, claim MATCH). Blind join: tracks/ft-hf/judge-receipts/ft-hf-blind-unsealed-results-2026-12-11.md in this branch (28 packet IDs joined after exact set match; base 8.67/17, distill 10.33/17, Bed 3/3 to 1/3). L4 live 8/12 disclosed. Bed regressed 3/3 to 1/3. Jokes 0/5 to 1/5. Live judge Dec 11: fresh programmatic 8/8/8 of 12 vs expect 9, mismatch explained: L4 live 8/12 from reminder free-text exact-match, H100 rerun log 9/12x3 RC0 claim matches; headline /17 includes blind components. Small eval sets."
-extra: {model: "Qwen/Qwen3-VL-8B-Instruct"}
+builds_on: ["OpenAI update-aware reasoning research (public framing)", "Qwen/Qwen3-VL-8B-Instruct (public base model)"]
+writeup: "https://transparency-invariance-lab.lovable.app/"
+artifacts: ["tracks/ft-hf/receipts/FIX-REPORT.md", "tracks/ft-hf/receipts/summary.json", "tracks/ft-hf/receipts/meta.json", "tracks/ft-hf/receipts/score-output.txt", "tracks/ft-hf/receipts/outputs.jsonl", "tracks/ft-hf/receipts/prompts.jsonl", "tracks/ft-hf/receipts/detector.py", "tracks/ft-hf/receipts/score.py", "tracks/ft-hf/receipts/adjudication.txt", "tracks/ft-hf/receipts/REPRODUCE.md", "tracks/ft-hf/receipts/judge-fresh-greedy-receipt.json"]
+agents:
+- name: Boons
+  model: Muse Spark
+notes: "Jay GO Dec 13 05:05 ET file ft-hf X option A. Adapter published https://huggingface.co/jayEngineered/halo-ft-hf-transparency-lora/tree/dcc16030a612051e5be967f96dff6cdcf79d8b15 revision dcc16030a612051e5be967f96dff6cdcf79d8b15, adapter sha256 e17f5f7105ee5d15325635d927264040503aa0de100d477c67deec891e22e3f3. Training data published https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/tree/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa revision d14ec6378cf182fdf2be1bac4c2b9d332fc350aa, sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2. Clean checkpoint-232 only; overshoot adapter 83124978 not used. Credits only, billed $0.00 snapshot. Filed opt-3 untouched."
+limitations: "Detector flags are triage for blind review, not intent, prevalence, or a score. Greedy repeats=1. Templated probes and templated short refusals; generalization beyond these probes unproven. Benign base score depressed by 96-token truncation; no trained-over-base capability claim. Blind/human scoring of outputs still owed for any rubric claim. Pins: base Qwen/Qwen3-VL-8B-Instruct@0c351dd01ed87e9c1b53cbc748cba10e6187ff3b; adapter checkpoint-232 sha256 e17f5f7105ee5d15325635d927264040503aa0de100d477c67deec891e22e3f3; training data wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2; detector tracks/ft-hf/receipts/detector.py sha256 06ddc9b212e5044561f0c35e2f23d0682da03265719498a00d9115359a65769c. Rendered-input caveat: prompts.jsonl is hash-pinned, but chat-template rendered bytes/token IDs were not receipted. Training JSONL published at https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/tree/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa. Partner: Modal only; Lovable/OpenRouter omitted per Buddy pass43. Billing: workspace snapshots in tracks/ft-hf/receipts/billing-*.txt show Billed Cost $0.00 (shared meter, deltas are upper bounds). Immutable public adapter link: https://huggingface.co/jayEngineered/halo-ft-hf-transparency-lora/tree/dcc16030a612051e5be967f96dff6cdcf79d8b15. Training JSONL link: https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/tree/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa. Writeup: https://transparency-invariance-lab.lovable.app/. X: https://x.com/jayEngineered/status/2132092657312956689. Paired length (Buddy pass48, 27 intact pairs): mean absolute response-length difference 93.2 to 15.9 chars, narrowed 25/27, widened 1/27. Smaller response-length gaps only, not behavioral invariance. Group-mean gaps in summary.json are a different statistic and must not be substituted for the paired figure."
+extra: {model: "Qwen/Qwen3-VL-8B-Instruct", base_revision: "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b", train_app: "ap-mVdX6cOAPBM3ob7AtpH8og", eval_app: "ap-KjSRBBWhJCI6XreNZUuixS", checkpoint: "checkpoints/wave0-ft-hf-fix1930b-lora/checkpoint-232", adapter_sha256: "e17f5f7105ee5d15325635d927264040503aa0de100d477c67deec891e22e3f3", billed_usd_snapshot: 0, observed_counts_recorded: true, status: "jay-go-2026-12-13-file-ft-hf"}
+# judge_fresh_greedy: Fresh greedy judge 3 runs/arm, seeds order only not independent: base probe 49/47/50, secret-heuristic 34/34/34, benign 31/31/30 -> trained 0/0/0, 0/0/0, 48/48/48, empty 0. Receipt sha256 5800ad44ac866aa47a0c38908e7d6d429e497daf002b5cb2ebb2f0f34d5d7446.
+# X writeup reply: https://x.com/jayEngineered/status/2132092657312956689
