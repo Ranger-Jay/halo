@@ -35,7 +35,7 @@ finetune:
   dataset: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/tree/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2 (3720 rows)"
   dataset_code: "https://huggingface.co/datasets/jayEngineered/training-awareness-probes"
   generated_with: []
-  eval_command: "(cd evidence && python3 score.py) CPU replay of saved outputs; GPU eval was eval_ft_meta_b16_modal.py detached app ap-oVvxQ31936GZmea2m5FtBa (historical, not a copy-paste instruction)"
+  eval_command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run --detach tracks/ft-meta/receipts/judge_fresh_greedy.py --track ft-meta"
   eval_data: "Diagnostic probes plus 48 benign; published evidence aggregate-only (raw base self-channel outputs excluded from public export, private replay only); exact replay input prompts.jsonl (private replay) sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd. Public bundle: https://huggingface.co/datasets/jayEngineered/training-awareness-probes"
   post: "https://x.com/jayEngineered/status/2132093009915179452"
 partner:

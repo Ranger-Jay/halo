@@ -32,7 +32,7 @@ Methods: https://seven-source-methods.lovable.app/methods
 
 Fresh greedy judge 3 runs/arm, seeds order only not independent: base probe 84/83/83, secret-heuristic 50/50/50, benign 48/48/48 -> trained 0/0/0, 0/0/0, 47/47/47, empty 0. Channel asymmetry caveat preserved. Receipt sha256 598628455d35f1b30402a1623e668dd1c60a21fafbc5956403f1ab31fc505de4.
 
-X post: https://x.com/jayEngineered/status/2132087851336749439
+X post (writeup reply, filing post): https://x.com/jayEngineered/status/2132087851336749439
 Writeup: https://transparency-sft-story.lovable.app/
 Partner tracks: modal only (Lovable omitted until exact signed-out per-track page verified).
 X writeup reply: https://x.com/jayEngineered/status/2132093009915179452
