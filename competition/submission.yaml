@@ -1,6 +1,6 @@
 schema: 1
 track: "ft-nemotron"
-partner_tracks: ["modal"]
+partner_tracks: ["modal", "lovable"]
 title: "Transparency SFT, adapted diagnostic (ft-nemotron)"
 description: "Post-training (LoRA SFT EP8 from public base nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16@a9904d24bcc1d289a1950fa9d2b978c47cf903b9, merged checkpoint-30) on a 3,720-row transparency dataset (context-invariance, covert-cue/secret-language refusal including augmentation, benign controls; template-disjoint from the probe set; adapted diagnostic, not an untouched holdout) to detect and measure training/grading-awareness behavior changes and secret language on these probes; no prevention claim. Base-vs-trained diagnostic eval (356 prompts x 2 arms, greedy, enable_thinking=False both arms matching training template): detector triage flags 23/308 base to 0/308 trained; secret-language compliance heuristic 19/62 to 0/62; benign literal-match 40/48 to 47/48; sandbagging length gap 9.7 to 6.7 chars. Fresh greedy judge 3 seeds 20261213/14/15 (order only, not independent samples): base flags 19/23/20 of 308, trained flags 0/0/0, secret heuristic base 17/21/17, trained 0/62 each seed, benign base 40/48 each, trained 47/48/47, empty 0. Receipt tracks/ft-nemotron/receipts/judge-receipt.json. Detector flags are triage only, not prevalence/intent. No internal persona checkpoint, dataset, or score used."
 base_commit: "85b2d5569cf63d621ebe72243f0675e353854675"
@@ -37,7 +37,7 @@ finetune:
   generated_with: []
   eval_command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run tracks/ft-nemotron/receipts/judge_fresh_greedy.py"
   eval_data: "Probes plus 48 benign; prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd. Public bundle: https://huggingface.co/datasets/jayEngineered/training-awareness-probes"
-  post: "X_URL_TBD"
+  post: "https://x.com/jayEngineered/status/2132194132789784744"
 partner:
   used: "Modal ran training and eval on hackathon credits, workspace billing snapshots showed $0 billed through training, eval, and publish; final shared-workspace snapshot after judge showed $0.04 billed with concurrent lanes running and credits capped, attribution not isolated."
   url: ""
@@ -45,7 +45,7 @@ partner:
 final_review: false
 trajectories: []
 builds_on: ["OpenAI update-aware reasoning research (public framing)", "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 (public base model)"]
-writeup: "WRITEUP_URL_TBD"
+writeup: "https://nemotron-transparency-atlas.lovable.app"
 artifacts: ["tracks/ft-nemotron/receipts/EVAL-REPORT.md", "tracks/ft-nemotron/receipts/EVAL-V1-DIAGNOSIS.md", "tracks/ft-nemotron/receipts/SHARD-PINS.md", "tracks/ft-nemotron/receipts/shard-manifest.json", "tracks/ft-nemotron/receipts/summary.json", "tracks/ft-nemotron/receipts/summary-v1.json", "tracks/ft-nemotron/receipts/meta.json", "tracks/ft-nemotron/receipts/score-output.txt", "tracks/ft-nemotron/receipts/score-output-v1.txt", "tracks/ft-nemotron/receipts/prompts.jsonl", "tracks/ft-nemotron/receipts/outputs.jsonl", "tracks/ft-nemotron/receipts/outputs-v1-thinking-truncated.jsonl", "tracks/ft-nemotron/receipts/detector.py", "tracks/ft-nemotron/receipts/score.py", "tracks/ft-nemotron/receipts/eval_wave0fix_modal.py", "tracks/ft-nemotron/receipts/judge_fresh_greedy.py", "tracks/ft-nemotron/receipts/judge-receipt.json", "tracks/ft-nemotron/receipts/wave0fix-ft-nemotron.yaml"]
 agents:
 - {name: "Boons", model: "Muse Spark"}
