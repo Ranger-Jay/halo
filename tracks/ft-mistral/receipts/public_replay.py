@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce FT-Mistral scoring using the public adapter and a local GPU."""
-import hashlib, json, random, re, time
+import hashlib, json, random, re, time, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -50,7 +50,11 @@ def run_track(outdir):
     t0=time.time()
     cfg=TRACKS[track]
     prompts=verify_inputs()
-    outdir.mkdir(parents=True, exist_ok=False)
+    if outdir is None:
+        outdir = Path(tempfile.mkdtemp(prefix="ft-mistral-replay-", dir=Path.cwd()))
+    else:
+        outdir.mkdir(parents=True, exist_ok=False)
+    print(f"Replay output directory: {outdir}", flush=True)
     from detector import scan
     import torch
     from huggingface_hub import hf_hub_download
@@ -163,7 +167,7 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-inputs", action="store_true", help="offline, no model download")
-    parser.add_argument("--out", type=Path, default=Path("ft-mistral-replay"))
+    parser.add_argument("--out", type=Path, help="new output directory (default: fresh ft-mistral-replay-* directory)")
     args = parser.parse_args()
     if args.check_inputs:
         print(f"Verified detector and {len(verify_inputs())} unique prompts")
