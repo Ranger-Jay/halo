@@ -1,5 +1,7 @@
 # ft-gpt-oss transparency SFT, adapted diagnostic
 
+- Branch of the public fork that holds the final code: ft-gpt-oss
+
 By Jay R. ([@Ranger-Jay](https://github.com/Ranger-Jay)). Dec 13, 2026.
 
 LoRA SFT from public openai/gpt-oss-20b on 3,720-row transparency data, merged checkpoint-232.
