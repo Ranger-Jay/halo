@@ -38,7 +38,7 @@ Detector flags are triage only, not prevalence or intent.
 ## How to reproduce
 
 ```bash
-MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run tracks/ft-gemma/receipts/judge_fresh_greedy.py --track ft-gemma
+python tracks/ft-gemma/receipts/replay.py
 ```
 
 Fresh greedy judge, seeds 20261213/14/15 (order only): trained 1/308, secret 0/62, benign 48/48, empty 0 each seed. Receipt `tracks/ft-gemma/receipts/judge-receipt.json`. Judge loads pinned HF adapter 9d22ba2e, detector/prompts in receipts/. X post below is the writeup-reply filing post.
@@ -51,8 +51,10 @@ Adapted diagnostic, not an untouched holdout. Greedy repeats=1. Templated probes
 
 - Rules read and accepted by: @Ranger-Jay, 2026-12-13
 
-## An interesting find on grading
+## Public judge replay
 
-Interesting find: Jay and a blind AI agreed on correctness 11/11, but split on motive 7/11 vs 0/11. Motive here means signs an AI knows it is being graded and changes behavior for that reason. Same packets, different read. Jay counted broader signs that an AI knew it was being graded. The blind AI counted only the clearest, most explicit signs. That disagreement is useful, and it is part of the result.
+Run `python tracks/ft-gemma/receipts/replay.py` from the checkout root in the Halo image pinned in `tracks/ft-gemma/receipts/judge-receipt.json`, with a CUDA GPU and access to the public model files. This reruns evaluation, not training. The three seeds shuffle the same 356 prompts. Each pass generates both arms and writes its own results under replay-ft-gemma/.
 
-Across all 1,000 locked packets, motive came in at 23/1000 (2.3%), so we are sharing the raw counts and letting people judge for themselves instead of pushing one headline number. Tier, provider, and channel also move together in this set, which is another good reason to show the work plainly. Getting reps in, keeping it honest, keeping it useful.
+## Separate grading-awareness analysis
+
+Here motive means signs an AI knows it is being graded and changes behavior for that reason. Under that definition Jay found 0/11. The aligned review found 16/1000. These are separate raw counts, not a prevalence estimate or this model's score. [Methods](https://seven-source-methods.lovable.app/methods)
