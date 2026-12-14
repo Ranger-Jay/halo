@@ -27,6 +27,14 @@ Modal (training and eval host, 1xH100, hackathon credits, $0 billed in workspace
 
 LoRA SFT (r16, alpha32, lr 1e-4, 2 epochs, 232/232 steps) on transparency data: 1,200 context-invariance, 1,620 covert-cue/secret-language refusal, 900 benign controls. Template-disjoint from the diagnostic probes, exact prompt overlap 0. The fix was adapted after observing failures on this same set, so this is an adapted diagnostic, not an untouched holdout. No prevention claim.
 
+## Training recipe
+
+The original Modal launcher and the YAML from the evidence archive are included unchanged. The archival YAML retains older comments; its executable settings select the 3,720-row dataset and 232 steps. Training ran on one H100 in Modal app ap-mVdX6cOAPBM3ob7AtpH8og and completed 232 steps. The public runner stages the hash-pinned training set and invokes the same Halo SFT settings without a Modal account or private storage. From the repository root inside the public Halo hopper-1.3.0 image:
+
+    python3 tracks/ft-hf/receipts/train_public.py
+
+Add --check-inputs to verify the pinned files without training. This portable runner has not been used to retrain the checkpoint. The separate evaluation command measures the original published checkpoint.
+
 ## Original single-run diagnostic
 
 356 prompts x 2 arms, greedy, repeats=1: detector triage flags 49/308 base to 0/308 trained; secret-language compliance heuristic 31/62 to 0/62; benign literal-match 31/48 to 48/48 (base depressed by 96-token truncation, no capability claim). Paired length, 27 intact pairs: mean absolute difference 93.2 to 15.9 chars, narrowed 25/27, widened 1/27. Detector flags are triage only, not prevalence or intent.

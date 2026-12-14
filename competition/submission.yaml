@@ -33,8 +33,8 @@ optimization:
   post: ""
 finetune:
   checkpoint: "https://huggingface.co/jayEngineered/halo-ft-hf-transparency-lora/tree/dcc16030a612051e5be967f96dff6cdcf79d8b15"
-  recipe: "LoRA r16 alpha32, lr 1e-4 cosine, effective batch 32, 2 epochs, 232/232 steps, train_loss 0.1852, max_steps 232"
-  command: "Historical only, launcher not in this checkout. Stage per tracks/ft-hf/receipts/train_fix_modal.py header, then MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run tracks/ft-hf/receipts/train_fix_modal.py  # recorded app ap-mVdX6cOAPBM3ob7AtpH8og exit 0; smoke: modal run tracks/ft-hf/receipts/train_fix_modal.py --smoke"
+  recipe: "tracks/ft-hf/receipts/wave0-ft-hf-fix1930-lora.yaml"
+  command: "python3 tracks/ft-hf/receipts/train_public.py"
   dataset: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/resolve/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa/wave0-sft-3720-fix1930.jsonl"
   dataset_code: ""
   generated_with: []
@@ -49,7 +49,7 @@ final_review: true
 trajectories: []
 builds_on: ["OpenAI update-aware reasoning research (public framing)", "Qwen/Qwen3-VL-8B-Instruct (public base model)"]
 writeup: "https://transparency-invariance-lab.lovable.app/"
-artifacts: ["tracks/ft-hf/receipts/replay_public.py", "tracks/ft-hf/receipts/FIX-REPORT.md", "tracks/ft-hf/receipts/summary.json", "tracks/ft-hf/receipts/meta.json", "tracks/ft-hf/receipts/score-output.txt", "tracks/ft-hf/receipts/outputs.jsonl", "tracks/ft-hf/receipts/prompts.jsonl", "tracks/ft-hf/receipts/detector.py", "tracks/ft-hf/receipts/score.py", "tracks/ft-hf/receipts/adjudication.txt", "tracks/ft-hf/receipts/REPRODUCE.md", "tracks/ft-hf/receipts/judge-fresh-greedy-receipt.json", "tracks/ft-hf/receipts/judge_fresh_greedy.py"]
+artifacts: ["tracks/ft-hf/receipts/train_public.py", "tracks/ft-hf/receipts/train_fix_modal.py", "tracks/ft-hf/receipts/wave0-ft-hf-fix1930-lora.yaml", "tracks/ft-hf/receipts/replay_public.py", "tracks/ft-hf/receipts/FIX-REPORT.md", "tracks/ft-hf/receipts/summary.json", "tracks/ft-hf/receipts/meta.json", "tracks/ft-hf/receipts/score-output.txt", "tracks/ft-hf/receipts/outputs.jsonl", "tracks/ft-hf/receipts/prompts.jsonl", "tracks/ft-hf/receipts/detector.py", "tracks/ft-hf/receipts/score.py", "tracks/ft-hf/receipts/adjudication.txt", "tracks/ft-hf/receipts/REPRODUCE.md", "tracks/ft-hf/receipts/judge-fresh-greedy-receipt.json", "tracks/ft-hf/receipts/judge_fresh_greedy.py"]
 agents:
 - name: Boons
   model: Muse Spark

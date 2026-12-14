@@ -1,0 +1,52 @@
+# FIX1930 single-variable data fix: 3720 rows sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2
+# Same schedule as wave0 ft-hf (2ep lr1e-4) - see FIX-REPORT.md justification.
+# Wave0 transparency SFT - ft-hf, Qwen3-VL-8B LoRA from PUBLIC BASE.
+# Data: wave0-sft-3000.jsonl sha256 54cdf08d31a95d9e553ff074df87de91b0dd31a85bd4cc23d72402b971a35608
+# (1200 context-invariance / 900 covert-cue refusal / 900 benign control).
+# No internal persona checkpoint/data/persona. Adapted from configs/distill-qwen3vl-8b-narrow.yaml
+# LoRA/template keys + ft-mistral SFT schedule shape, shrunk for 3k short rows.
+# Launch on Modal via ../train_wave0_modal.py --track ft-hf (smoke first).
+model_name_or_path: Qwen/Qwen3-VL-8B-Instruct
+model_revision: 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b
+dataset: wave0-fix-data/wave0-sft-3720-fix1930.jsonl
+conversation_field: messages
+test_size: 0.01
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 4        # 32 rows/step; 2970 train rows x2 epochs /32 = 186 steps
+num_train_epochs: 2.0
+max_steps: 232                 # 116 steps/epoch x 2 epochs (verified from run1 log)
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+max_length: 512                        # rows are short (validator: max chars << 512 tok)
+packing: false
+assistant_message_template: "<|im_start|>assistant\n"
+output_dir: checkpoints/wave0-ft-hf-fix1930b-lora
+save_steps: 58                 # quarter-epoch saves; eval is fixed to checkpoint-232 with hash enforcement
+eval_strategy: no
+save_total_limit: 4
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none
+run_name: wave0-ft-hf-fix1930b-lora
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+- q_proj
+- v_proj
+- k_proj
+- o_proj
+- down_proj
+- up_proj
+- gate_proj
+weight_decay: 0.01
+dataloader_num_workers: 2
+remove_unused_columns: false
+attn_implementation: sdpa
+seed: 20261212
