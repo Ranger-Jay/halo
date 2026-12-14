@@ -198,12 +198,15 @@ def build_text_row_batch_processor(
     truncate: bool = True,
     *,
     batch_encode: bool = True,
+    drop_rejected: bool = False,
 ) -> Callable[[dict[str, Any]], dict[str, Any]]:
     """Batched variant of :func:`build_text_row_processor` for a ``datasets`` batched map: one call per batch of rows,
     returning the same ids per row as the per-row map (the fast tokenizer is deterministic per string, so batch
     encoding returns byte-identical ids). ``batch_encode=True`` encodes the batch in one ``tokenizer(list)`` call (the
     fast tokenizer's Rust ``encode_batch``); ``False`` keeps one ``tokenizer(text)`` call per string inside the batch
-    and removes only the map's per-row dispatch. Empty or non-string text becomes the rejection row, as per row."""
+    and removes only the map's per-row dispatch. By default rejected rows keep the typed sentinel. With
+    ``drop_rejected``, emit only the valid rows so an Arrow-backed map need not deserialize every token a second
+    time to apply the same rejection predicate."""
     eos_id = tokenizer.eos_token_id
 
     def process_batch(batch: dict[str, Any]) -> dict[str, Any]:
@@ -234,11 +237,16 @@ def build_text_row_batch_processor(
         attention_mask: list[list[int]] = []
         for text, ids in zip(texts, encoded, strict=True):
             if not isinstance(text, str) or not text:
+                if drop_rejected:
+                    continue
                 rejected = build_rejection_row()
                 input_ids.append(rejected["input_ids"])
                 attention_mask.append(rejected["attention_mask"])
                 continue
             finished = _finish_text_ids(list(ids), max_length, eos_id, append_eos, truncate)
+            # The mask is all ones for a real row; an empty final token sequence fails is_valid_example.
+            if drop_rejected and not finished:
+                continue
             input_ids.append(finished)
             attention_mask.append([1] * len(finished))
         return {"input_ids": input_ids, "attention_mask": attention_mask}

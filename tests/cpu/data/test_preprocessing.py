@@ -161,6 +161,25 @@ def test_batched_text_rows_match_the_per_row_map():
                 assert have_mask == want["attention_mask"], (text[:20], batch_encode, truncate)
 
 
+def test_batched_text_fused_rejection_matches_post_filter():
+    tokenizer = load_cached_tokenizer("Qwen/Qwen3-0.6B")
+    texts = [None, "", "   ", "Hello", "hello " * 60, "Héllo", None, "last"]
+    for append_eos in (True, False):
+        for truncate in (True, False):
+            opts = dict(append_eos=append_eos, truncate=truncate)
+            original = build_text_row_batch_processor(tokenizer, 12, **opts)
+            fused = build_text_row_batch_processor(tokenizer, 12, drop_rejected=True, **opts)
+            for batch in (texts, [None, ""], ["   "], ["last"]):
+                baseline = original({"text": batch})
+                wanted = [
+                    (ids, mask)
+                    for ids, mask in zip(baseline["input_ids"], baseline["attention_mask"], strict=True)
+                    if ids and any(mask)
+                ]
+                got = fused({"text": batch})
+                assert list(zip(got["input_ids"], got["attention_mask"], strict=True)) == wanted
+
+
 def test_tokenize_dataset_batched_matches_per_row(monkeypatch):
     """``HALO_TEXT_TOKENIZE_BATCHED`` changes only how the map runs, not the baked rows, in either mode; unset
     batches, as the default."""

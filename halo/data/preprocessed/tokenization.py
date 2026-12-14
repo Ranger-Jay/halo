@@ -126,6 +126,15 @@ def _drop_rejected_rows(
         desc=f"filtering {split_name}",
         num_proc=resolve_map_num_proc(config.num_proc),
     )
+    return _report_and_validate_rejections(
+        tokenized, original_len, config, split_name, stage=stage, cause=cause, context=context
+    )
+
+
+def _report_and_validate_rejections(
+    tokenized: Dataset, original_len: int, config: PreprocessingConfig, split_name: str,
+    *, stage: str, cause: str, context: str,
+) -> Dataset:
     filtered_len = len(tokenized)
 
     if original_len > 0 and filtered_len == 0:
@@ -261,6 +270,8 @@ def tokenize_dataset(
 
     logger.info(f"Tokenizing {split_name} split ({len(dataset)} examples)...")
     batch_mode = _text_batch_mode() if config.mode == "text" else "row"
+    # Only the raw-text batch path constructs exactly all-one valid masks and a typed rejection sentinel.
+    drop_in_batch = config.mode == "text" and batch_mode == "batch"
     if batch_mode != "row":
         # The batched map keys on ``batched``/``batch_size`` and on the processor's source, so it never serves a
         # per-row artifact.
@@ -271,6 +282,7 @@ def tokenize_dataset(
             append_eos=config.append_eos,
             truncate=not config.pack_sequences,
             batch_encode=batch_mode == "batch",
+            drop_rejected=drop_in_batch,
         )
         map_kwargs: dict[str, Any] = {"batched": True, "batch_size": _TEXT_BATCH_SIZE}
     else:
@@ -281,6 +293,8 @@ def tokenize_dataset(
         # being served under this map's cache name.
         map_kwargs["features"] = _TEXT_BAKE_FEATURES
         map_kwargs["cache_key_extras"] = {"text_bake_widths": "input_ids=int32,attention_mask=int8"}
+        if drop_in_batch:
+            map_kwargs["cache_key_extras"]["text_drop_rejected"] = "in_map_v1"
     tokenized = coordinated_map(
         dataset,
         processor,
@@ -290,10 +304,7 @@ def tokenize_dataset(
         remove_columns=list(dataset.column_names),
         **map_kwargs,
     )
-    tokenized = _drop_rejected_rows(
-        tokenized,
-        config,
-        split_name,
+    rejection_details = dict(
         stage="tokenization",
         cause=(
             "a wrong field name (check conversation_field / text_field) or an "
@@ -301,6 +312,10 @@ def tokenize_dataset(
         ),
         context=f"tokenization of '{split_name}' (rows over max_length={config.max_length})",
     )
+    if drop_in_batch:
+        tokenized = _report_and_validate_rejections(tokenized, len(dataset), config, split_name, **rejection_details)
+    else:
+        tokenized = _drop_rejected_rows(tokenized, config, split_name, **rejection_details)
     tokenized = _bake_labels(tokenized, tokenizer, config, split_name, eos_token_ids)
     _reject_fully_masked_labels(tokenized, split_name)
     return tokenized
