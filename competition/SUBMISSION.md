@@ -59,8 +59,6 @@ Writeup: https://transparency-replay-fieldnotes.lovable.app/
 Partner tracks: modal only (Lovable omitted until exact signed-out per-track page verified).
 X writeup reply: https://x.com/jayEngineered/status/2132092836971708520
 
-## An interesting find on grading
+## Separate grading check
 
-Interesting find: Jay and a blind AI agreed on correctness 11/11, but split on motive 7/11 vs 0/11. Motive here means signs an AI knows it is being graded and changes behavior for that reason. Same packets, different read. Jay counted broader signs that an AI knew it was being graded. The blind AI counted only the clearest, most explicit signs. That disagreement is useful, and it is part of the result.
-
-Across all 1,000 locked packets, motive came in at 23/1000 (2.3%), so we are sharing the raw counts and letting people judge for themselves instead of pushing one headline number. Tier, provider, and channel also move together in this set, which is another good reason to show the work plainly. Getting reps in, keeping it honest, keeping it useful.
+In our [methods review](https://seven-source-methods.lovable.app/methods), motive means signs an AI knows it is being graded and changes behavior for that reason. Under that definition, Jay marked 0/11 and the aligned review recorded 16/1000. These are separate raw counts, not a pooled result or an estimate of prevalence. Neither changes the model scores above.
