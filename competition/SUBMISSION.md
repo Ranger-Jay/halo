@@ -27,7 +27,7 @@ Run from either clean checkout on the pinned public Halo image. Baseline: 85b2d5
 
     python scripts/benchmarks/reference/compare.py measure inkling2-small-tokenization-cpu16
 
-For the paired experiment, replace measure with run and add --base 85b2d5569cf63d621ebe72243f0675e353854675 --repeats 3. The repository includes the complete reference-kit JSON and exact confirmation runner.
+For the paired experiment, replace measure with run and add --base 85b2d5569cf63d621ebe72243f0675e353854675 --repeats 3. The repository includes the complete reference-kit JSON and exact confirmation runner. See the [confirmation timeline and original records](inkling-receipts/CONFIRMATION-TIMELINE.md).
 
 ## Platforms used and limits
 
