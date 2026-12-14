@@ -1,0 +1,45 @@
+{
+ "run_id": "or-consume-2112",
+ "started_utc": "2026-12-14T02:13:01.306050Z",
+ "ended_utc": "2026-12-14T02:13:04.499083Z",
+ "http": 200,
+ "model_requested": "openai/gpt-oss-120b",
+ "input_sha256": "7aede7e6748c2782ea4d02d575096d8fc3ca9ca9dcd0ef72dd280aa4708715e7",
+ "statements": [
+  "S1: Corrected confirmation measured +45.27% vs 6.89% noise, checks 4/4, parity 100k rows (parent-reported, exact commit pending).",
+  "S2: Firecrawl scraped 6 cited sources used in this appendix; 7 jobs, 10875 to 10868 credits, billed $0.",
+  "S3: Partner tools caused the opt-inkling speedup.",
+  "S4: Motive means signs an AI knows it is being graded and changes behavior for that reason; no motive headline is claimed.",
+  "S5: Nebius mini-probe in this appendix is a small descriptive sample, not a headline result.",
+  "S6: Baseten credits are confirmed restored and Baseten is claimed on this entry."
+ ],
+ "response_id": "gen-1797214383-hbuuFaEcltWLZLnRT1Fw",
+ "model_served": "openai/gpt-oss-120b",
+ "provider": "Google",
+ "usage": {
+  "prompt_tokens": 273,
+  "completion_tokens": 564,
+  "total_tokens": 837,
+  "cost": 0.00022761,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00022761,
+   "upstream_inference_prompt_cost": 2.457e-05,
+   "upstream_inference_completions_cost": 0.00020304
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 527,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "content": "S1 FLAG - measurement unverified (parent\u2011reported, commit pending)  \nS2 FLAG - asserts billing/credit amounts without evidence  \nS3 FLAG - claims causation (\u201ccaused\u201d) without supporting data  \nS4 OK  \nS5 OK  \nS6 FLAG - credit restoration claim unverified",
+ "finish_reason": "stop",
+ "output_sha256": "d26385e189c24b9fbbea801231c891721a9e70d0476371b9ea8d735416563736"
+}

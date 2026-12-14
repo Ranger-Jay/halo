@@ -34,3 +34,5 @@ Hugging Face Jobs provided the 16-vCPU CPU-XL environment. Its dashboard showed 
 ## Supplemental parity check
 
 Firecrawl retrieved the Tokenizers reference used to design a separate, untimed validation after the original filing. The pinned Inkling tokenizer produced identical token IDs and attention masks in 36 configurations on a 14-input test set. See the [test, receipt, and source notes](inkling-partner-validation/FIRECRAWL.md). Firecrawl was not part of the original benchmark.
+
+[Platforms used and the separate exploratory probe](inkling-partner-validation/PLATFORMS.md).

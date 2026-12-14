@@ -1,6 +1,6 @@
 schema: 1
 track: opt-inkling
-partner_tracks: [firecrawl]
+partner_tracks: [firecrawl, openrouter]
 title: 'Same tokens, less work: 45.27% faster on Halo’s Inkling CPU row'
 description: >-
   Move rejected-row handling into the existing batched raw-text map, removing a redundant filtering pass while
@@ -45,7 +45,7 @@ finetune:
   eval_data: ''
   post: ''
 partner:
-  used: 'Firecrawl retrieved the official Tokenizers API reference for post-filing parity validation; one successful retrieval, three credits including two excluded aliases. Not used in the timed benchmark.'
+  used: 'Firecrawl retrieved the official Tokenizers API reference for post-filing parity validation; one successful retrieval, three credits including two excluded aliases. OpenRouter audited six draft claims and informed two corrections. Neither service was used in the timed benchmark.'
   url: https://huggingface.co/spaces/jayEngineered/halo-inkling-confirmation
   video: ''
 final_review: true
@@ -60,12 +60,15 @@ artifacts:
   - competition/inkling-partner-validation/FIRECRAWL.md
   - competition/inkling-partner-validation/firecrawl-edge-parity.json
   - competition/inkling-partner-validation/check_edge_parity.py
+  - competition/inkling-partner-validation/PLATFORMS.md
+  - competition/inkling-partner-validation/openrouter-audit.json
+  - competition/inkling-partner-validation/nebius-probe.json
 agents:
   - {name: 'Buddy Main', model: 'OpenAI Codex'}
 notes: >-
   Confirmed HF Jobs 6b1f4b44cc12545d6567c1f2. Original E result +49.57 percent was diagnostic, not pooled,
   because two prerequisite tests skipped. The confirmation ran both before timing. No GPU was used; gpus 1
-  is the template convention for this CPU-only row and hardware is left blank. No partner tag claimed.
+  is the template convention for this CPU-only row and hardware is left blank.
 limitations: This is CPU tokenization throughput, not GPU, inference, end-to-end training, or isolated Candidate E performance.
 extra:
   model: 'thinkingmachines/Inkling-2-Small'
