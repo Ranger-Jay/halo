@@ -20,13 +20,15 @@ Methods: https://seven-source-methods.lovable.app/methods
 
 The command below reproduces the configuration for the **forced-final-prefix** diagnostic
 only. It uses the exact public checkpoint and the hash-pinned 356-row public prompt file,
-with no private Modal volume. Run from the repository root with your own Modal account
-and H100 allocation. Only aggregate results are returned. This launcher was checked
-offline, not run on live hardware. The original default-prefix result above remains
+with no Modal account or private storage. Run from the repository root inside the public
+Halo image on an H100 with sufficient memory. The judge command runs both arms for
+three presentation-order seeds and returns aggregate results. Omitting the flag uses
+the original prompt order for a one-run replay. The filed measurements remain
+the historical one-run diagnostic; the new judge command was checked offline, not run on live hardware. The original default-prefix result above remains
 historical; its exact replay is not supplied by this command.
 
 ```bash
-MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run tracks/ft-gpt-oss/receipts/eval_ft_gptoss_modal.py --track ft-gpt-oss
+python tracks/ft-gpt-oss/receipts/eval_ft_gptoss_public.py --judge-three-seeds
 ```
 
 ## An interesting find on grading
