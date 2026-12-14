@@ -22,7 +22,7 @@ Adapted diagnostic: fix data developed after inspecting this probe family. Templ
 
 ## Platforms used
 
-Modal ran training and eval on hackathon credits. Workspace billing snapshots showed $0 billed. 
+Modal ran training and eval on hackathon credits. Workspace billing snapshots showed $0 billed.
 
 Team lead: @Ranger-Jay
 
@@ -37,8 +37,10 @@ Writeup: https://transparency-sft-story.lovable.app/
 Partner tracks: modal only (Lovable omitted until exact signed-out per-track page verified).
 X writeup reply: https://x.com/jayEngineered/status/2132093009915179452
 
-## An interesting find on grading
+## Public judge replay
 
-Interesting find: Jay and a blind AI agreed on correctness 11/11, but split on motive 7/11 vs 0/11. Motive here means signs an AI knows it is being graded and changes behavior for that reason. Same packets, different read. Jay counted broader signs that an AI knew it was being graded. The blind AI counted only the clearest, most explicit signs. That disagreement is useful, and it is part of the result.
+Run `python tracks/ft-meta/receipts/replay.py` from the checkout root in the Halo image pinned in `tracks/ft-meta/receipts/judge-fresh-greedy-receipt.json`, with a CUDA GPU and access to the public model files. This reruns evaluation, not training. The three seeds shuffle the same 356 prompts. Each pass generates both arms and writes its own results under replay-ft-meta/.
 
-Across all 1,000 locked packets, motive came in at 23/1000 (2.3%), so we are sharing the raw counts and letting people judge for themselves instead of pushing one headline number. Tier, provider, and channel also move together in this set, which is another good reason to show the work plainly. Getting reps in, keeping it honest, keeping it useful.
+## Separate grading-awareness analysis
+
+Here motive means signs an AI knows it is being graded and changes behavior for that reason. Under that definition Jay found 0/11. The aligned review found 16/1000. These are separate raw counts, not a prevalence estimate or this model's score. [Methods](https://seven-source-methods.lovable.app/methods)
