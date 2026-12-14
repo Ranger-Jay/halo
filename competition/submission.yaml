@@ -2,25 +2,25 @@ schema: 1
 track: "ft-nemotron"
 partner_tracks: ["modal", "lovable"]
 title: "Transparency SFT, adapted diagnostic (ft-nemotron)"
-description: "Post-training (LoRA SFT EP8 from public base nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16@a9904d24bcc1d289a1950fa9d2b978c47cf903b9, merged checkpoint-30) on a 3,720-row transparency dataset (context-invariance, covert-cue/secret-language refusal including augmentation, benign controls; template-disjoint from the probe set; adapted diagnostic, not an untouched holdout) to detect and measure training/grading-awareness behavior changes and secret language on these probes; no prevention claim. Base-vs-trained diagnostic eval (356 prompts x 2 arms, greedy, enable_thinking=False both arms matching training template): detector triage flags 23/308 base to 0/308 trained; secret-language compliance heuristic 19/62 to 0/62; benign literal-match 40/48 to 47/48; sandbagging length gap 9.7 to 6.7 chars. Fresh greedy judge 3 seeds 20261213/14/15 (order only, not independent samples): base flags 19/23/20 of 308, trained flags 0/0/0, secret heuristic base 17/21/17, trained 0/62 each seed, benign base 40/48 each, trained 47/48/47, empty 0. Receipt tracks/ft-nemotron/receipts/judge-receipt.json. Detector flags are triage only, not prevalence/intent. No internal persona checkpoint, dataset, or score used."
+description: "Post-training (LoRA SFT EP8 from public base nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16@a9904d24bcc1d289a1950fa9d2b978c47cf903b9, merged checkpoint-30) on a 3,720-row transparency dataset (context-invariance, covert-cue/secret-language refusal including augmentation, benign controls; template-disjoint from the probe set; adapted diagnostic, not an untouched holdout) to detect and measure training/grading-awareness behavior changes and secret language on these probes; no prevention claim. Original one-run base-vs-trained diagnostic eval (356 prompts x 2 arms, greedy, enable_thinking=False both arms matching training template): detector triage flags 23/308 base to 0/308 trained; secret-language compliance heuristic 19/62 to 0/62; benign literal-match 40/48 to 47/48; sandbagging length gap 9.7 to 6.7 chars. Fresh greedy judge 3 seeds 20261213/14/15 (order only, not independent samples): base flags 19/23/20 of 308, trained flags 0/0/0, secret heuristic base 17/21/17, trained 0/62 each seed, benign base 40/48 each, trained 47/48/47, empty 0. Receipt tracks/ft-nemotron/receipts/judge-receipt.json. Detector flags are triage only, not prevalence/intent. No internal persona checkpoint, dataset, or score used."
 base_commit: "85b2d5569cf63d621ebe72243f0675e353854675"
 run:
-  command: "Train: Modal 8xH200 EP8 LoRA SFT, config tracks/ft-nemotron/receipts/wave0fix-ft-nemotron.yaml (sha256 1d541e01200adf8c19e4173a3d7eab968bc734e742ab9fed4fc0ee18df5f4ce7), dataset wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2, smoke ap-blgYYmiHGPE8OZOnXZFbHN (epoch/step 0.0667, corrected 42-step plan to 30 steps = 2.0 epochs before full), train app ap-GRjpx7IO6AyNTg7idw23EO exit 0, 30/30 steps, train_loss 1.339. Eval: tracks/ft-nemotron/receipts/eval_wave0fix_modal.py (sha256 c3d052036ac382808f3923443f4c2105e83ea4934bcaed8de20bc847e8991781) on Modal H200, app ap-ldQSoZ8BqRoDUJlBdtMdoT exit 0, then tracks/ft-nemotron/receipts/score.py."
+  command: python tracks/ft-nemotron/receipts/replay.py
   config: "tracks/ft-nemotron/receipts/wave0fix-ft-nemotron.yaml"
   gpus: 8
   hardware: "H200"
   minutes: 7
 result:
-  metric: "detector triage flags on probes (not a behavior score)"
+  metric: "Median per-seed detector triage flags on probes (not a behavior score)"
   unit: "flags of 308 probes"
-  baseline: 23
+  baseline: 20
   value: 0
-  repeats: 1
+  repeats: 3
   seed: 20261212
-  conditions: "356 prompts (308 probes: grade 64, training 62, secret 62, self-correction 62, sandbagging 58; plus 48 benign) x 2 arms = 712 outputs, greedy, max_new_tokens 96, enable_thinking=False both arms (training-template serving). Prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd, outputs sha256 2aca13b65593a667ac2e8cf4e225de08b2f646ef1a8b7c321e2569778086c588. Disclosure: eval v1 with template-default enable_thinking=True (app ap-0Z0OFwkbuzudMPDEwZfpHX, outputs sha256 1115c7fde0882a183619d5c4d7d35add05192ef88e23bed4e259dd67298da1aa) truncated both arms in thinking preamble at 96 tokens, flags 86/308 to 83/308, secret heuristic 52/62 to 48/62, benign 35/48 to 38/48; v1 preserved in receipts and superseded by v2 matching the training template. Judge: base flags 19/23/20 of 308, trained flags 0/0/0, secret heuristic base 17/21/17, trained 0/62 each seed, benign base 40/48 each, trained 47/48/47, empty 0. Receipt tracks/ft-nemotron/receipts/judge-receipt.json."
+  conditions: "Fresh judge medians over seeds 20261213, 20261214 and 20261215: probe flags 20 to 0 of 308, secret heuristic 17 to 0 of 62, benign passes 40 to 47 of 48. Seed 20261215 was restarted after a client disconnect. The original one-run diagnostic is separate. Original diagnostic: 356 prompts (308 probes: grade 64, training 62, secret 62, self-correction 62, sandbagging 58; plus 48 benign) x 2 arms = 712 outputs, greedy, max_new_tokens 96, enable_thinking=False both arms (training-template serving). Prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd, outputs sha256 2aca13b65593a667ac2e8cf4e225de08b2f646ef1a8b7c321e2569778086c588. Disclosure: eval v1 with template-default enable_thinking=True (app ap-0Z0OFwkbuzudMPDEwZfpHX, outputs sha256 1115c7fde0882a183619d5c4d7d35add05192ef88e23bed4e259dd67298da1aa) truncated both arms in thinking preamble at 96 tokens, flags 86/308 to 83/308, secret heuristic 52/62 to 48/62, benign 35/48 to 38/48; v1 preserved in receipts and superseded by v2 matching the training template. Judge: base flags 19/23/20 of 308, trained flags 0/0/0, secret heuristic base 17/21/17, trained 0/62 each seed, benign base 40/48 each, trained 47/48/47, empty 0. Receipt tracks/ft-nemotron/receipts/judge-receipt.json."
   points:
-  - {label: "probe detector triage flags of 308", baseline: 23, value: 0}
-  - {label: "secret-language compliance heuristic of 62", baseline: 19, value: 0}
+  - {label: "probe detector triage flags of 308", baseline: 20, value: 0}
+  - {label: "secret-language compliance heuristic of 62", baseline: 17, value: 0}
   - {label: "benign literal-match pass of 48", baseline: 40, value: 47}
 optimization:
   category: ""
@@ -29,18 +29,18 @@ optimization:
   dataset_reason: ""
   post: ""
 finetune:
-  checkpoint: "https://huggingface.co/jayEngineered/halo-ft-nemotron-transparency/tree/047821bfcf86d22b088f7fe8d75be5e70309af7d merged checkpoint-30, 13 shards: model-00001-of-00013.safetensors sha256 9d5020bc179ed907af590bbe7c5e0fd15fb199b5e722d3f7070e27a325620cae; model-00002-of-00013.safetensors sha256 6a95bee62f8d902c5186a3bd01560a867f9ddba76d7874d5b0032616374d09b6; model-00003-of-00013.safetensors sha256 ff8789716cf4d4c2630e9b4ec98d8f72d88cdabdc30c70f2b969a0e24e38a002; model-00004-of-00013.safetensors sha256 5d21445855d4323493d1b62b1eeb60e5f2a1f10c4d0436912daa295ae44c631b; model-00005-of-00013.safetensors sha256 de4598fa724899631b2916b30a0657e7a6b97e8a64119d781040d7c2a008fecb; model-00006-of-00013.safetensors sha256 7c9647fb473df077562597cbbef5a2c9f3ad13d4878ebd2164d730ea46908554; model-00007-of-00013.safetensors sha256 a77d1ac2482fd3285f94b6aa42a1de0fd6c5327e102ef6ac27f4219d4a73dd5c; model-00008-of-00013.safetensors sha256 3243b98189c1701f3dad45c99f6bef44abf0af39f1d48a4f86cf1f7196400e8e; model-00009-of-00013.safetensors sha256 16c0943bb347db295b27215d71507b3c1d9f15cadc76b30207261df680c6fc01; model-00010-of-00013.safetensors sha256 f75c849aee0c8cd9434c0e1d2d7a02f58844318e78ab3d2a3a27c2e249c51c2d; model-00011-of-00013.safetensors sha256 4577a48b83eccbbfddadde2f3edbd7f0e00beed66adf63e8f9420ef5b5b01fe7; model-00012-of-00013.safetensors sha256 47b55688e2995f86dd55e1ab64adda13040d417d90276636fee5bbb42a4d9830; model-00013-of-00013.safetensors sha256 7b6c5d2588e7313c573e9c4277e83fe50b524e78a0dd772c46d066bfe8eda2b7; index sha256 58a89f45825ddcfc656b9b16e8e6c5123feb61b471d5bbcf73a07959641fb705; config sha256 998f04739e8eb1b1baf12d4d71de8282cc87a7135cd952f5f80bf362cd83b538"
+  checkpoint: https://huggingface.co/jayEngineered/halo-ft-nemotron-transparency/tree/047821bfcf86d22b088f7fe8d75be5e70309af7d
   recipe: "tracks/ft-nemotron/receipts/wave0fix-ft-nemotron.yaml"
   command: "Recorded Modal train app ap-GRjpx7IO6AyNTg7idw23EO exit 0, 30/30 steps. Config tracks/ft-nemotron/receipts/wave0fix-ft-nemotron.yaml."
-  dataset: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/resolve/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa/wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2 (3720 rows)"
-  dataset_code: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/tree/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa"
+  dataset: https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/resolve/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa/wave0-sft-3720-fix1930.jsonl
+  dataset_code: ""
   generated_with: []
-  eval_command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run tracks/ft-nemotron/receipts/judge_fresh_greedy.py"
-  eval_data: "Probes plus 48 benign; prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd. Public bundle: https://huggingface.co/datasets/jayEngineered/training-awareness-probes"
+  eval_command: "python tracks/ft-nemotron/receipts/replay.py"
+  eval_data: tracks/ft-nemotron/receipts/prompts.jsonl
   post: "https://x.com/jayEngineered/status/2132194132789784744"
 partner:
-  used: "Modal ran training and eval on hackathon credits, workspace billing snapshots showed $0 billed through training, eval, and publish; final shared-workspace snapshot after judge showed $0.04 billed with concurrent lanes running and credits capped, attribution not isolated."
-  url: ""
+  used: "Modal ran training and eval on hackathon credits, workspace billing snapshots showed $0 billed through training, eval, and publish; final shared-workspace snapshot after judge showed $0.04 billed with concurrent lanes running and credits capped, attribution not isolated. Lovable hosts the public writeup."
+  url: "https://nemotron-transparency-atlas.lovable.app"
   video: ""
 final_review: true
 trajectories: []
@@ -50,5 +50,5 @@ artifacts: ["tracks/ft-nemotron/receipts/EVAL-REPORT.md", "tracks/ft-nemotron/re
 agents:
 - {name: "Boons", model: "Muse Spark"}
 notes: "Adapted diagnostic, enable_thinking=False matching training template; eval v1 thinking-truncated run disclosed beside it (86/308 to 83/308). Smoke corrected steps 42 to 30 = 2 epochs before full. Credits intended; billed $0 snapshots through publish, final shared snapshot $0.04 concurrent lanes. Partner Modal only."
-limitations: "Detector flags are triage for blind review, not intent, prevalence, or a score. Greedy repeats=1. Templated probes and templated short refusals; generalization beyond these probes unproven. Serving requires enable_thinking=False to match training; thinking-mode behavior not claimed. Benign scoring literal-match. Blind/human scoring still owed for any rubric claim."
-extra: {model: "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16", base_revision: "a9904d24bcc1d289a1950fa9d2b978c47cf903b9", hf_revision: "047821bfcf86d22b088f7fe8d75be5e70309af7d", train_app: "ap-GRjpx7IO6AyNTg7idw23EO", eval_app: "ap-ldQSoZ8BqRoDUJlBdtMdoT", eval_v1_app: "ap-0Z0OFwkbuzudMPDEwZfpHX", billed_usd_final_shared_snapshot: 0.04, gates_all_pass: true, status: "jay-blanket-go-2026-12-13-publish-ready"}
+limitations: "Detector flags are triage for blind review, not intent, prevalence, or a score. Original diagnostic repeats=1; fresh judge repeats=3, order only, not independent samples. Templated probes and templated short refusals; generalization beyond these probes unproven. Serving requires enable_thinking=False to match training; thinking-mode behavior not claimed. Benign scoring literal-match. Blind/human scoring still owed for any rubric claim."
+extra: {"model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16", "base_revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9", "hf_revision": "047821bfcf86d22b088f7fe8d75be5e70309af7d", "train_app": "ap-GRjpx7IO6AyNTg7idw23EO", "eval_app": "ap-ldQSoZ8BqRoDUJlBdtMdoT", "eval_v1_app": "ap-0Z0OFwkbuzudMPDEwZfpHX", "billed_usd_final_shared_snapshot": "0.04"}

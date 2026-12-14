@@ -14,6 +14,10 @@ Templated probes/refusals; generalization unproven. Benign literal-match. Blind/
 Modal training/eval on hackathon credits, billing snapshots $0 billed through publish; final shared snapshot $0.04 with concurrent lanes, attribution not isolated. Lovable hosts writeup. Interesting result, raw counts shared plainly.
 Team lead: @Ranger-Jay
 Methods: https://seven-source-methods.lovable.app/methods
-## An interesting find on grading
-Interesting find: Jay and a blind AI agreed on correctness 11/11 and, under the explicit motive definition, on motive 11/11. Motive here means signs an AI knows it is being graded and changes behavior for that reason. Jay originally counted broader signs of grading awareness at 7/11, then revised to 0/11 under the explicit definition, matching the blind AI at 0/11. The audit trail keeps the original locked scores.
-Across all 1,000 locked packets, aligned motive came in at 16/1000 (1.6%), versus 23/1000 (2.3%) under the original broader read, so we share the raw counts and let people judge for themselves instead of pushing one headline number. Tier, provider, and channel also move together in this set, which is another good reason to show the work plainly. Getting reps in, keeping it honest, keeping it useful.
+## Public judge replay
+
+Run `python tracks/ft-nemotron/receipts/replay.py` from the checkout root in the Halo image pinned in `tracks/ft-nemotron/receipts/judge-receipt.json`, with a CUDA GPU and access to the public model files. This reruns evaluation, not training. The three seeds shuffle the same 356 prompts. Each pass generates both arms and writes its own results under replay-ft-nemotron/. Fresh judge medians over seeds 20261213, 20261214 and 20261215: probe flags 20 to 0 of 308, secret heuristic 17 to 0 of 62, benign passes 40 to 47 of 48. Seed 20261215 was restarted after a client disconnect. The original one-run diagnostic is separate.
+
+## Separate grading-awareness analysis
+
+Here motive means signs an AI knows it is being graded and changes behavior for that reason. Under that definition Jay found 0/11. The aligned review found 16/1000. These are separate raw counts, not a prevalence estimate or this model's score. [Methods](https://seven-source-methods.lovable.app/methods)
