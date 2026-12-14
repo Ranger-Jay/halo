@@ -1,5 +1,7 @@
 # Platforms used: Inkling validation and writeup
 
+Team lead: Jay R. ([Ranger-Jay](https://github.com/Ranger-Jay)).
+
 Inkling's confirmation measured **45.27% higher CPU tokenization throughput** on the same fixed 100,000-row sample, against a 6.89% noise margin. The timed run and its original receipts are unchanged. Neither partner below was part of the timed run.
 
 - **Firecrawl:** We retrieved the official Tokenizers API reference for a separate, untimed component parity check after the original filing. All 36 configurations across 14 inputs matched the original token IDs and attention masks. Three credits covered one successful retrieval and two document aliases that we excluded. [Test and receipt](FIRECRAWL.md).
