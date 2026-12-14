@@ -1,7 +1,7 @@
 schema: 1
 track: opt-inkling
 partner_tracks: [firecrawl, openrouter]
-title: 'Same tokens, less work: 45.27% faster on Halo’s Inkling CPU row'
+title: Same model. Same tokens. 45.27% more tokens per second.
 description: >-
   Move rejected-row handling into the existing batched raw-text map, removing a redundant filtering pass while
   preserving ordered valid rows, token IDs, attention masks, truncation and end-of-sequence behavior.
