@@ -40,3 +40,7 @@ CPU-only row: the gain is specific to the tokenization stage on 16 CPUs and says
 ## Acknowledgment
 
 - Rules read and accepted by: @Ranger-Jay, 2026-12-04
+
+## Comparing the two checkouts
+
+For the two standalone measure calls, give the base and candidate their own empty scratch directories with --root. Keep the same benchmark row and inputs. Check that batch_digests_sha256 agrees in the two REFERENCE_RESULT lines before comparing speed. Run the paired three-repeat comparison from the candidate checkout with the recorded base_commit and its own scratch root.
