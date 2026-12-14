@@ -63,3 +63,7 @@ X writeup reply: https://x.com/jayEngineered/status/2132092657312956689
 ## Separate [grading study](https://seven-source-methods.lovable.app/methods)
 
 Here, motive means signs an AI knows it is being graded and changes behavior for that reason. Jay recorded 0/11 under that definition. The aligned review recorded 16/1000. These are separate raw counts, not a prevalence estimate or FT-HF scores.
+
+## Original training record
+
+Modal app ap-mVdX6cOAPBM3ob7AtpH8og is the historical training run. The training seed was 20261212; the three evaluation seeds only vary presentation order. The manifest lists the original Modal invocation. The public training alternative and staging check are documented above. The public evaluation command replays the published checkpoint without private storage.
