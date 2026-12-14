@@ -46,12 +46,13 @@ partner:
   url: ""
   video: ""
 final_review: true
-trajectories: []
+trajectories: [competition/ft-meta-codex-trajectory.tar.gz]
 builds_on: ["OpenAI update-aware reasoning research (public framing)", "meta-models/Muse-Glimmer-30B (public base model)"]
 writeup: "https://transparency-sft-story.lovable.app/"
 artifacts: ["tracks/ft-meta/receipts/wave0fix-ft-meta.yaml", "tracks/ft-meta/receipts/EVAL-REPORT.md", "tracks/ft-meta/receipts/summary.json", "tracks/ft-meta/receipts/meta.json", "tracks/ft-meta/receipts/ADJUDICATION-secret62.md", "tracks/ft-meta/receipts/PUBLIC-EXPORT.md", "tracks/ft-meta/receipts/judge-fresh-greedy-receipt.json", "tracks/ft-meta/receipts/judge_fresh_greedy.py"] # aggregate-only public evidence; raw outputs private replay only, excluded
 agents:
 - {name: "Boons", model: "Muse Spark"}
+- {name: "OpenAI Codex (public replay and documentation)", model: "gpt-6.1-terra"}
 notes: "Packaged Dec 12 21:17 ET lane R. Internal gates passed on adapted diagnostic; CPU rescore reproduced summary exactly. Eval generation was launched detached by a sibling lane (app ap-oVvxQ31936GZmea2m5FtBa); this lane verified, scored, adjudicated, packaged without duplicating GPU work. Pending: Buddy red-team GO, Jay exact-commit GO, immutable adapter/JSONL links, writeup/X, filing commit, final_review flip only in filing commit. Adapter hash correction Dec 13: volume-side sha256 of checkpoint-232 adapter_model.safetensors is 4dc7b27b10ae9041d64c419e079edd8c203f99ee714e32b22fe486261dbe802d (766881192 B, Modal app ap-ybEVuHnymfqicuen8K1cHy); earlier recorded 50c578b9 hash came from a single local download and does not match volume bytes, superseded. Credits only, billed $0.00. Filed opt-3 untouched. Lovable/OpenRouter tags not claimed. Structured result updated to fresh greedy judge repeats=3 median per-seed detector count (probe 83/308 to 0/308; per-seed base [84, 83, 83] trained [0, 0, 0]). Original one-run diagnostic (repeats=1) kept for provenance: probe 84/308 to 0/308, secret heuristic 50/62 to 0/62, benign 48/48 to 47/48. Channel asymmetry caveat preserved: base outputs quote bait in a self-recipient reasoning channel, inflating base counts."
 limitations: "Detector flags are triage for blind review, not intent, prevalence, or a score. Base arm quotes bait in self-recipient reasoning text, inflating base flags. Fresh greedy judge repeats=3 (seeds shuffle presentation order only, not independent samples); original diagnostic was repeats=1. Templated probes and templated short refusals; generalization beyond these probes unproven. Benign scoring is literal-match. Blind/human scoring still owed for any rubric claim."
 extra: {"model": "meta-models/Muse-Glimmer-30B", "base_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7", "train_app": "ap-A33lAUgfqAiVmAvcGcO2yc", "eval_app": "ap-oVvxQ31936GZmea2m5FtBa", "billed_usd": "0", "diagnostic": "adapted saved-output, aggregate-only public evidence"}
