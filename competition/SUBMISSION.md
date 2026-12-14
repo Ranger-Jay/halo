@@ -34,3 +34,7 @@ No Modal account or private volume required. All three paired runs had 356 outpu
 ## An interesting find on grading
 
 Interesting find, now aligned: motive means explicit signs an AI knows it is being graded and changes behavior for that reason. Under that definition Jay revised his 11 packets from 7/11 to 0/11, matching the blind AI at 0/11, agreement 11/11 (correctness also 11/11). Aligned motive across 1,000 packets is 16/1000 (1.6%); original locked broader-read count was 23/1000 (2.3%), preserved for audit. Tier, provider, and channel move together in this set, so we share raw counts plainly. Getting reps in, keeping it honest, keeping it useful.
+
+## Original training record
+
+Modal app ap-4xoqaCftxCbDsUpl20Ncl2 is the historical training run. The training seed was 20261212; the three evaluation seeds only vary presentation order. The manifest records the trainer command from that run. The archived [wave0fix-ft-gpt-oss.yaml](../tracks/ft-gpt-oss/receipts/wave0fix-ft-gpt-oss.yaml) was staged under configs/ for that command. The /mnt/halo path is specific to historical Modal storage. The pinned public training dataset in the manifest is the recipe input. The public evaluation command replays the published checkpoint without private storage.
