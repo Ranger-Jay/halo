@@ -10,7 +10,6 @@
 - Team lead: @Ranger-Jay
 - Branch of the public fork that holds the final code: opt-nemotron
 - Writeup: https://mouse-cosmic-home.lovable.app/opt-writeup
-- X post: https://x.com/jayEngineered/status/2131539811115794915
 
 ## Platforms used
 
@@ -83,7 +82,6 @@ The receipts record the head as `b67ef2483a1e88277265d68bd943efa208ebd31a` with 
 
 - `run.hardware` is blank (`""`): the row ran CPU-only and no GPU type applies, no GPU type applies and filing one would be a false claim; measured host was Modal CPU, 16 pinned CPUs, 32 GiB, AMD vendor with model name masked by the host. `run.gpus: 1` is the Halo tokenization filing value despite no GPU use.
 - Writeup URL: https://mouse-cosmic-home.lovable.app/opt-writeup
-- X URL: https://x.com/jayEngineered/status/2131539811115794915
 
 ## Acknowledgment
 
