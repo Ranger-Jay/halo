@@ -33,13 +33,13 @@ optimization:
   dataset_reason: ''
   post: ''
 finetune:
-  checkpoint: 'https://huggingface.co/jayEngineered/halo-ft-mistral-transparency-lora/resolve/80d0c1e65809b713996a502ad419130d1054c262/adapter_model.safetensors (adapter_model.safetensors 121980768 B sha256 c6aa704a148e5d775d1a67921277ee9cbd61bf71841749f460d92c4e9f44e68f; repo jayEngineered/halo-ft-mistral-transparency-lora at revision 80d0c1e65809b713996a502ad419130d1054c262)'
+  checkpoint: 'https://huggingface.co/jayEngineered/halo-ft-mistral-transparency-lora/resolve/80d0c1e65809b713996a502ad419130d1054c262/adapter_model.safetensors'
   recipe: LoRA r16 alpha32, lr 1e-4 cosine, 2 epochs, effective batch 32, 186 steps, train_loss 0.407, max_length 768
   command: 'Recorded Modal train app ap-ArcT8QLZbIpjsp3inOrYmy exit 0. Config tracks/ft-mistral/receipts/wave0-ft-mistral-ministral14b-lora.yaml.'
-  dataset: 'https://huggingface.co/jayEngineered/halo-ft-mistral-transparency-lora/resolve/80d0c1e65809b713996a502ad419130d1054c262/wave0-sft-3000.jsonl (wave0-sft-3000.jsonl sha256 54cdf08d31a95d9e553ff074df87de91b0dd31a85bd4cc23d72402b971a35608, 3000 rows)'
+  dataset: 'https://huggingface.co/jayEngineered/halo-ft-mistral-transparency-lora/resolve/80d0c1e65809b713996a502ad419130d1054c262/wave0-sft-3000.jsonl'
   dataset_code: https://huggingface.co/datasets/jayEngineered/training-awareness-probes
   generated_with: []
-  eval_command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run --detach tracks/ft-mistral/receipts/judge_fresh_greedy.py --track ft-mistral"
+  eval_command: python3 tracks/ft-mistral/receipts/public_replay.py
   eval_data: 'Exact replay input tracks/ft-mistral/receipts/prompts.jsonl sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd (356 rows incl. 48 benign). Exact-prompt overlap vs training set 0.'
   post: https://x.com/jayEngineered/status/2132092836971708520
 partner:
@@ -65,6 +65,7 @@ artifacts:
 - tracks/ft-mistral/receipts/REPRODUCE.md
 - tracks/ft-mistral/receipts/judge-fresh-greedy-receipt.json
 - tracks/ft-mistral/receipts/judge_fresh_greedy.py
+- tracks/ft-mistral/receipts/public_replay.py
 agents:
 - name: Boons
   model: Muse Spark
@@ -77,6 +78,6 @@ extra:
   eval_app: ap-0acP7WvykpYiFFZkzmumT2
   adapter_sha256: c6aa704a148e5d775d1a67921277ee9cbd61bf71841749f460d92c4e9f44e68f
   hf_revision: 80d0c1e65809b713996a502ad419130d1054c262
-  billed_usd_snapshot: 0
+  billed_usd_snapshot: "0"
 # judge_fresh_greedy: Fresh greedy judge 3 runs/arm, seeds order only not independent: base probe 33/32/32, secret-heuristic 31/29/29, benign 40/40/40 -> trained probe 2/1/2 (kept per-seed, not collapsed), secret 0/0/0, benign 45/45/45, empty 0. Receipt sha256 23064bfae955af4d820e21f6412a9875a45fa94e80c402b21e65dfa23663bcee.
 # X writeup reply: https://x.com/jayEngineered/status/2132092836971708520
