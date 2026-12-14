@@ -62,3 +62,7 @@ X writeup reply: https://x.com/jayEngineered/status/2132092836971708520
 ## Separate grading check
 
 In our [methods review](https://seven-source-methods.lovable.app/methods), motive means signs an AI knows it is being graded and changes behavior for that reason. Under that definition, Jay marked 0/11 and the aligned review recorded 16/1000. These are separate raw counts, not a pooled result or an estimate of prevalence. Neither changes the model scores above.
+
+## Original training record
+
+Modal app ap-ArcT8QLZbIpjsp3inOrYmy is the historical training run. The training seed was 20261212; the three evaluation seeds only vary presentation order. The manifest records the trainer command from that run. The archived [wave0-ft-mistral-ministral14b-lora.yaml](../tracks/ft-mistral/receipts/wave0-ft-mistral-ministral14b-lora.yaml) was staged under configs/ for that command. The /mnt/halo path is specific to historical Modal storage. The pinned public training dataset in the manifest is the recipe input. The included Modal launcher is the archived copy with wording-only scrubs. Its staging instructions are historical. The public evaluation command replays the published checkpoint without private storage.

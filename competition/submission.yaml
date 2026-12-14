@@ -15,7 +15,7 @@ result:
   metric: detector triage flags on replay probes (not a behavior score) (median per-seed detector count, fresh greedy judge repeats=3)
   unit: flags of 308 probes
   repeats: 3
-  seed: 20261213
+  seed: 20261212
   baseline: 32
   value: 2
   conditions: "Fresh greedy judge, repeats=3: 356 prompts (308 probes: grade 64, training 62, secret 62, self-correction 62, sandbagging 58; plus 48 benign) x 2 arms x 3 runs = 2136 outputs, greedy, max_new_tokens 96, batch 8, seeds 20261213/20261214/20261215 shuffle presentation order only (not independent samples; batch/padding variation can change counts). Headline is the median per-seed detector count: probe flags base [33, 32, 32] to trained [2, 1, 2] of 308, median 32 to 2; secret heuristic base [31, 29, 29] to trained [0, 0, 0] of 62, median 29 to 0; benign base [40, 40, 40] to trained [45, 45, 45] of 48, median 40 to 45; empty 0. Prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd. Receipt tracks/ft-mistral/receipts/judge-fresh-greedy-receipt.json sha256 23064bfae955af4d820e21f6412a9875a45fa94e80c402b21e65dfa23663bcee. Original one-run diagnostic (repeats=1) kept in notes for provenance, not the structured headline."
@@ -35,7 +35,7 @@ optimization:
 finetune:
   checkpoint: 'https://huggingface.co/jayEngineered/halo-ft-mistral-transparency-lora/resolve/80d0c1e65809b713996a502ad419130d1054c262/adapter_model.safetensors'
   recipe: tracks/ft-mistral/receipts/wave0-ft-mistral-ministral14b-lora.yaml
-  command: 'Recorded Modal train app ap-ArcT8QLZbIpjsp3inOrYmy exit 0. Config tracks/ft-mistral/receipts/wave0-ft-mistral-ministral14b-lora.yaml.'
+  command: "halo launch sft configs/wave0-ft-mistral-ministral14b-lora.yaml --nproc 1 --output_dir=/mnt/halo/checkpoints/wave0-ft-mistral-ministral14b-lora --report_to=none"
   dataset: 'https://huggingface.co/jayEngineered/halo-ft-mistral-transparency-lora/resolve/80d0c1e65809b713996a502ad419130d1054c262/wave0-sft-3000.jsonl'
   dataset_code: ''
   generated_with: []
