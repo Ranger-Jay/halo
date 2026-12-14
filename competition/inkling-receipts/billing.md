@@ -1,0 +1,3 @@
+# Opt-Inkling billing evidence
+
+Personal Hugging Face Jobs account, CPU-XL. Dashboard read before confirmation: USD 149.48 available credits, USD 0.52 aggregate Jobs usage, no payment method, Automatic Recharge shown as a dash. Read after confirmation at approximately 2026-12-14 02:08 UTC: USD 149.18 credits, USD 0.82 aggregate Jobs usage, no payment method. Observed credit and usage deltas are USD 0.30. Confirmation job: 6b1f4b44cc12545d6567c1f2, created 01:49:56 UTC; terminal log 02:06:56 UTC. These are account-level dashboard totals, not a separately itemized job invoice. No cash charged is inferred from credit deduction and the no-payment configuration; no invoice-level attribution is claimed.

@@ -1,45 +1,32 @@
-# Submission
+# Same tokens, less work
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**Team lead:** @Ranger-Jay
 
-## Track
+We measured a 45.27% improvement in Halo’s Inkling CPU tokenization benchmark, from 1.721 million to 2.501 million text tokens per second. The result beat this run’s 6.89% noise margin. Both checkouts produced identical ordered token IDs and attention masks across the full 100,000-row sample.
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## What changed
 
-## What changed and why
+The CPU path batches raw text before tokenization. Our change rejects invalid rows inside that existing batched map instead of walking the resulting table again just to drop them. It leaves valid rows in their original order and preserves truncation and end-of-sequence behavior. The measured difference includes prior batching and Arrow-width work; the test does not isolate the last patch.
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+## Test design and result
 
-## Result
+The Halo kit ran with 16 workers on CPUs 0–15. It interleaved three timed repeats per checkout after one discarded warm-up per checkout. The independent preflight ran two required regression tests with zero skips, then checked IDs and masks for 110,427,680 tokens. Input identity, output digests, cold launches and whole-launch checks all passed. Kit and measured source were unmodified during timing.
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+| text tokens/sec | Repeat 1 | Repeat 2 | Repeat 3 | Median |
+|---|---:|---:|---:|---:|
+| Official base | 1,670,566 | 1,729,847 | 1,721,367 | 1,721,367 |
+| Candidate | 2,500,704 | 2,510,199 | 2,369,259 | 2,500,704 |
 
-## How to reproduce
+An earlier job showed +49.57% but skipped both required preflight tests because a fixture tokenizer was missing from cache. We do not use or pool that result. The confirmed gain is 45.27%.
 
-```bash
-# the one command from run.command in submission.yaml
-```
+## Reproduce
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Run from either clean checkout on the pinned public Halo image. Baseline: 85b2d5569cf63d621ebe72243f0675e353854675. Measured candidate: dcd39dc94e409a6b077a6309777537d8fb369e5a. Use the pinned FineWeb-Edu 100,000-row sample and Inkling-2-Small tokenizer as specified in the Halo reference row.
 
-## What it builds on
+    python scripts/benchmarks/reference/compare.py measure inkling2-small-tokenization-cpu16
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+For the paired experiment, replace measure with run and add --base 85b2d5569cf63d621ebe72243f0675e353854675 --repeats 3. The repository includes the complete reference-kit JSON and exact confirmation runner.
 
-## Limits
+## Platforms used and limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
-
-## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Hugging Face Jobs provided the 16-vCPU CPU-XL environment. Its dashboard showed $0.30 deducted in compute credits over the confirmation window and no payment method. The dashboard is aggregate, not a job-level invoice. The test covers CPU tokenization on one fixed corpus, not GPU performance, inference, or end-to-end training.
