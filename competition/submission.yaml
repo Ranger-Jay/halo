@@ -37,7 +37,7 @@ finetune:
   generated_with: []
   eval_command: "python tracks/ft-nemotron/receipts/replay.py"
   eval_data: tracks/ft-nemotron/receipts/prompts.jsonl
-  post: "https://x.com/jayEngineered/status/2132194132789784744"
+  post: "https://x.com/jayEngineered/status/2132194219725087076"
 partner:
   used: "Modal ran training and eval on hackathon credits, workspace billing snapshots showed $0 billed through training, eval, and publish; final shared-workspace snapshot after judge showed $0.04 billed with concurrent lanes running and credits capped, attribution not isolated. Lovable hosts the public writeup."
   url: "https://nemotron-transparency-atlas.lovable.app"

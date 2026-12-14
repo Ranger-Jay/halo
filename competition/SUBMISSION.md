@@ -1,4 +1,6 @@
 # Transparency SFT, adapted diagnostic (ft-nemotron)
+
+- Branch of the public fork that holds the final code: ft-nemotron
 By Jay. Dec 13, 2026.
 ## Result
 LoRA SFT from public base `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16@a9904d24bcc1d289a1950fa9d2b978c47cf903b9` on a 3,720-row transparency dataset (context-invariance, covert-cue/secret-language refusal including augmentation, benign controls; template-disjoint from the probe set). Adapted-diagnostic eval, 356 prompts x 2 arms, greedy, repeats=1, enable_thinking=False both arms (matching training template): detector triage flags 23/308 base to 0/308 trained. Secret-language compliance heuristic 19/62 to 0/62. Benign literal-match 40/48 to 47/48. Sandbagging length gap 9.7 to 6.7 chars. Empty outputs 0/712.
@@ -25,3 +27,5 @@ Here motive means signs an AI knows it is being graded and changes behavior for 
 ## Original training record
 
 Modal app ap-GRjpx7IO6AyNTg7idw23EO is the historical training run. The training seed was 20261212; the three evaluation seeds only vary presentation order. The manifest records the trainer command from that run. The archived [wave0fix-ft-nemotron.yaml](../tracks/ft-nemotron/receipts/wave0fix-ft-nemotron.yaml) was staged under configs/ for that command. The /mnt/halo path is specific to historical Modal storage. The pinned public training dataset in the manifest is the recipe input. The public evaluation command replays the published checkpoint without private storage.
+
+X reply linking directly to the track writeup: https://x.com/jayEngineered/status/2132194219725087076.
