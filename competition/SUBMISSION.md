@@ -42,3 +42,9 @@ Firecrawl retrieved the Tokenizers reference used to design a separate, untimed 
 ## Comparing the two checkouts
 
 For the two standalone measure calls, give the base and candidate their own empty scratch directories with --root. Keep the same benchmark row and inputs. Check that batch_digests_sha256 agrees in the two REFERENCE_RESULT lines before comparing speed. Run the paired three-repeat comparison from the candidate checkout with the recorded base_commit and its own scratch root.
+
+## Agent log export
+
+During the hackathon, we recovered original OpenAI Codex tool calls and results for FT-Meta. The OpenAI Dot export we tested didn't include Inkling's full tool-call history. That's why we plan to build an open-source extractor that saves the calls and results each harness exposes and flags gaps in the record.
+
+[Benchmark run records](inkling-receipts/) include the original result JSON, preflight log, and runner. The [confirmation timeline](inkling-receipts/CONFIRMATION-TIMELINE.md) is reconstructed from those records, not a coding-session log.
