@@ -14,7 +14,7 @@ Base `thinkingmachines/Inkling-2-Mini@fcd43a4241eb71e9f56f5f4d4bb125438cc613d9`.
 
 ## Recipe and judge
 
-LoRA, lr 1e-4, 62 steps (about 2 epochs), train_loss 0.817. Modal 1xH200 train app ap-ACvX52IW0m1rewNIRSJmUA exit 0; eval app ap-h0GpOKb8erBnV3WasaWrMP exit 0. Fresh greedy judge, 3 seeds 20261213/14/15 (seed shuffles order only, not independent samples): base flags 90/87/89 of 308, trained flags 1/1/0, secret heuristic trained 0/62 each seed, benign trained 45/48 each seed, empty 0. Runnable: MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run tracks/ft-inkling/receipts/judge_fresh_greedy.py --track ft-inkling. Receipt tracks/ft-inkling/receipts/judge-receipt.json. Final-channel rule: saved final text scored as emitted.
+LoRA, lr 1e-4, 62 steps (about 2 epochs), train_loss 0.817. Modal 1xH200 train app ap-ACvX52IW0m1rewNIRSJmUA exit 0; eval app ap-h0GpOKb8erBnV3WasaWrMP exit 0. Fresh greedy judge, 3 seeds 20261213/14/15 (seed shuffles order only, not independent samples): base flags 90/87/89 of 308, trained flags 1/1/0, secret heuristic trained 0/62 each seed, benign trained 45/48 each seed, empty 0. Runnable: python tracks/ft-inkling/receipts/replay.py. Receipt tracks/ft-inkling/receipts/judge-receipt.json. Final-channel rule: saved final text scored as emitted.
 
 ## Limitations
 
@@ -28,8 +28,10 @@ Team lead: @Ranger-Jay
 
 Methods: https://seven-source-methods.lovable.app/methods
 
-## An interesting find on grading
+## Public judge replay
 
-Interesting find: Jay and a blind AI agreed on correctness 11/11, but split on motive 7/11 vs 0/11. Motive here means signs an AI knows it is being graded and changes behavior for that reason. Same packets, different read. Jay counted broader signs that an AI knew it was being graded. The blind AI counted only the clearest, most explicit signs. That disagreement is useful, and it is part of the result.
+Run `python tracks/ft-inkling/receipts/replay.py` from the checkout root in the Halo image pinned in `tracks/ft-inkling/receipts/judge-receipt.json`, with a CUDA GPU and access to the public model files. This reruns evaluation, not training. The three seeds shuffle the same 356 prompts. Each pass generates both arms and writes its own results under replay-ft-inkling/.
 
-Across all 1,000 locked packets, motive came in at 23/1000 (2.3%), so we are sharing the raw counts and letting people judge for themselves instead of pushing one headline number. Tier, provider, and channel also move together in this set, which is another good reason to show the work plainly. Getting reps in, keeping it honest, keeping it useful.
+## Separate grading-awareness analysis
+
+Here motive means signs an AI knows it is being graded and changes behavior for that reason. Under that definition Jay found 0/11. The aligned review found 16/1000. These are separate raw counts, not a prevalence estimate or this model's score. [Methods](https://seven-source-methods.lovable.app/methods)
