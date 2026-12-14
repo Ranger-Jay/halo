@@ -8,7 +8,7 @@
 - Team lead: @Ranger-Jay
 - Branch of the public fork that holds the final code: ft-hf
 - Writeup: https://transparency-invariance-lab.lovable.app/
-- X post (writeup reply, filing post): https://x.com/jayEngineered/status/2132086872033866044
+- X post (writeup reply, filing post): https://x.com/jayEngineered/status/2132092657312956689
 
 ## Platforms used
 
@@ -27,13 +27,13 @@ Modal (training and eval host, 1xH100, hackathon credits, $0 billed in workspace
 
 LoRA SFT (r16, alpha32, lr 1e-4, 2 epochs, 232/232 steps) on transparency data: 1,200 context-invariance, 1,620 covert-cue/secret-language refusal, 900 benign controls. Template-disjoint from the diagnostic probes, exact prompt overlap 0. The fix was adapted after observing failures on this same set, so this is an adapted diagnostic, not an untouched holdout. No prevention claim.
 
-## Result
+## Original single-run diagnostic
 
 356 prompts x 2 arms, greedy, repeats=1: detector triage flags 49/308 base to 0/308 trained; secret-language compliance heuristic 31/62 to 0/62; benign literal-match 31/48 to 48/48 (base depressed by 96-token truncation, no capability claim). Paired length, 27 intact pairs: mean absolute difference 93.2 to 15.9 chars, narrowed 25/27, widened 1/27. Detector flags are triage only, not prevalence or intent.
 
 ## How to reproduce
 
-CPU replay of the saved outputs: `cd tracks/ft-hf/receipts && python3 score.py`. Training and eval commands and pins are in `competition/submission.yaml` and `tracks/ft-hf/receipts/REPRODUCE.md`.
+CPU replay of the saved outputs: `cd tracks/ft-hf/receipts && python3 score.py`. The public GPU evaluation command and training references are in `competition/submission.yaml` and `tracks/ft-hf/receipts/REPRODUCE.md`.
 
 ## Limits
 
@@ -47,13 +47,11 @@ Adapted diagnostic on templated probes; generalization beyond these probes unpro
 
 Fresh greedy judge 3 runs/arm, seeds order only not independent: base probe 49/47/50, secret-heuristic 34/34/34, benign 31/31/30 -> trained 0/0/0, 0/0/0, 48/48/48, empty 0. Receipt sha256 5800ad44ac866aa47a0c38908e7d6d429e497daf002b5cb2ebb2f0f34d5d7446.
 
-X post (writeup reply, filing post): https://x.com/jayEngineered/status/2132086872033866044
+X post (writeup reply, filing post): https://x.com/jayEngineered/status/2132092657312956689
 Writeup: https://transparency-invariance-lab.lovable.app/
 Partner tracks: modal only (Lovable omitted until exact signed-out per-track page verified).
 X writeup reply: https://x.com/jayEngineered/status/2132092657312956689
 
-## An interesting find on grading
+## Separate [grading study](https://seven-source-methods.lovable.app/methods)
 
-Interesting find: Jay and a blind AI agreed on correctness 11/11, but split on motive 7/11 vs 0/11. Motive here means signs an AI knows it is being graded and changes behavior for that reason. Same packets, different read. Jay counted broader signs that an AI knew it was being graded. The blind AI counted only the clearest, most explicit signs. That disagreement is useful, and it is part of the result.
-
-Across all 1,000 locked packets, motive came in at 23/1000 (2.3%), so we are sharing the raw counts and letting people judge for themselves instead of pushing one headline number. Tier, provider, and channel also move together in this set, which is another good reason to show the work plainly. Getting reps in, keeping it honest, keeping it useful.
+Here, motive means signs an AI knows it is being graded and changes behavior for that reason. Jay recorded 0/11 under that definition. The aligned review recorded 16/1000. These are separate raw counts, not a prevalence estimate or FT-HF scores.
