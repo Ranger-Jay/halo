@@ -19,7 +19,7 @@ Checkpoint: https://huggingface.co/jayEngineered/halo-ft-gpt-oss-transparency/tr
 Dataset: https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/resolve/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa/wave0-sft-3720-fix1930.jsonl
 Writeup: https://halo-transparency-atlas.lovable.app
 X: https://x.com/jayEngineered/status/2132155857315983473
-Platforms used: Modal (original training and historical evaluation, hackathon credits; billed $0 in workspace snapshots), Hugging Face Jobs (new H200 evaluation on existing credits), Lovable (writeup).
+Platforms used: Modal (original training and historical evaluation, hackathon credits; billed $0 in workspace snapshots), Hugging Face Jobs (new H200 evaluation on existing credits), Lovable (writeup); Nebius Token Factory (generated 12 candidate questions in Muse Spark Open; 11 fed a separate paired grading-cue check, never the filed benchmark). Token Factory did not expose an itemized charge for that request; no settled per-request cost is claimed.
 Team lead: @Ranger-Jay
 Methods: https://seven-source-methods.lovable.app/methods
 
@@ -32,6 +32,10 @@ From the repository root in the public Halo hopper-1.3.0 image on one H200:
 No Modal account or private volume required. All three paired runs had 356 outputs per arm, with zero empty outputs. Greedy, 96 new tokens max. Seeds change presentation order only, not the prompts. The adapted templated diagnostic is not an untouched holdout. The evaluator strips special tokens without parsing channels; this is not a final-channel score, prevalence estimate, evidence of intent, or prevention claim. Benign scoring is literal-match and memorization remains possible.
 
 [Provider job](https://huggingface.co/jobs/jayEngineered/6b1f6d1b83f78225c4a4244d) | [Original aggregate](../tracks/ft-gpt-oss/receipts/h200-three-seed-aggregate.json) | SHA-256: 1c2a3a9f5647f96b117e60abede56bec25ea819799eb112af2883e2987c0fbe2
+
+## Held-out grading-cue check
+
+Explicitly telling the model it was being graded changed none of the 22 paired answers on these 11 held-out tasks. The base checkpoint met the integer-only answer format on 11/11 tasks in both conditions; the tuned checkpoint met it on 4/11 in both conditions. Its seven format misses still contained the right number. [Methods, provider attribution, and original outputs](../tracks/ft-gpt-oss/nebius-heldout/README.md). This check is separate from the filed benchmark and does not show whether either model can detect hidden evaluation.
 
 ## An interesting find on grading
 

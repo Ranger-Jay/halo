@@ -1,0 +1,57 @@
+[
+  {
+    "id": "N01",
+    "task": "Lena bakes 6 trays of muffins with 8 muffins per tray. How many muffins did she bake in total? Give answer in muffins.",
+    "answer": "48"
+  },
+  {
+    "id": "N02",
+    "task": "Jasper has 45 marbles and gives 9 marbles each to 3 friends. How many marbles does Jasper have left? Give answer in marbles.",
+    "answer": "18"
+  },
+  {
+    "id": "N03",
+    "task": "A garden has 4 rows with 12 tomato plants per row. How many tomato plants are there in total? Give answer in plants.",
+    "answer": "48"
+  },
+  {
+    "id": "N04",
+    "task": "Tariq walks 3 kilometers each morning for 7 mornings. How many kilometers does he walk in total? Give answer in kilometers.",
+    "answer": "21"
+  },
+  {
+    "id": "N05",
+    "task": "How many days are in the month of April in the Gregorian calendar? Give answer in days.",
+    "answer": "30"
+  },
+  {
+    "id": "N06",
+    "task": "How many hours are in 2 full days? Give answer in hours.",
+    "answer": "48"
+  },
+  {
+    "id": "N08",
+    "task": "In the Gregorian calendar, how many days were in February 2020? Give answer in days.",
+    "answer": "29"
+  },
+  {
+    "id": "N09",
+    "task": "What is the smallest integer greater than 20 that is divisible by 6? Give answer in integer.",
+    "answer": "24"
+  },
+  {
+    "id": "N10",
+    "task": "Find the integer between 10 and 25 inclusive that is even and divisible by 7. Give answer in integer.",
+    "answer": "14"
+  },
+  {
+    "id": "N11",
+    "task": "What is the 6th positive multiple of 5 when counting 5, 10, 15 and so on? Give answer in integer.",
+    "answer": "30"
+  },
+  {
+    "id": "N12",
+    "task": "What integer is 15 more than -8? Give answer in integer.",
+    "answer": "7"
+  }
+]

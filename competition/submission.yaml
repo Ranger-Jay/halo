@@ -1,6 +1,6 @@
 schema: 1
 track: "ft-gpt-oss"
-partner_tracks: ["modal"]
+partner_tracks: ["modal", "nebius"]
 title: "Transparency SFT adapted diagnostic (ft-gpt-oss)"
 description: "LoRA SFT on 3,720 transparency examples from public GPT-OSS-20B. Forced-final-prefix diagnostic on one H200: median detector flags 14/308 to 0/308, secret heuristic 19/62 to 0/62, benign literal-match passes 44/48 to 45/48."
 base_commit: "85b2d5569cf63d621ebe72243f0675e353854675"
