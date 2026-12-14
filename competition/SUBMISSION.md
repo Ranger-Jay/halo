@@ -1,6 +1,6 @@
 # ft-gpt-oss transparency SFT, adapted diagnostic
 
-By Jay. Dec 13, 2026.
+By Jay R. ([@Ranger-Jay](https://github.com/Ranger-Jay)). Dec 13, 2026.
 
 LoRA SFT from public openai/gpt-oss-20b on 3,720-row transparency data, merged checkpoint-232.
 Forced-final-prefix replay: detector triage flags 12/308 to 0/308, secret heuristic 17/62 to 0/62,
