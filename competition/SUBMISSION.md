@@ -1,5 +1,7 @@
 # Transparency SFT, adapted saved-output diagnostic (ft-meta)
 
+- Branch of the public fork that holds the final code: ft-meta
+
 By Jay R. ([@Ranger-Jay](https://github.com/Ranger-Jay)). Dec 13, 2026.
 
 ## Result
