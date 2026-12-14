@@ -5,8 +5,8 @@ title: "Transparency SFT adapted diagnostic (ft-gpt-oss)"
 description: "Post-training (LoRA SFT from public base openai/gpt-oss-20b, merged checkpoint) on a 3,720-row transparency dataset (context-invariance, covert-cue/secret-language refusal including augmentation, benign controls; template-disjoint from the probe set; adapted diagnostic, not an untouched holdout) to detect and measure training/grading-awareness behavior changes and secret language on these probes; no prevention claim. Base-vs-trained diagnostic eval (356 prompts x 2 arms, greedy, forced-final-prefix (training-template prefix: empty analysis then final)): detector triage flags 12/308 base to 0/308 trained; secret-language compliance heuristic 17/62 to 0/62 (observed heuristic count); benign literal-match 43/48 to 45/48; sandbagging length gap -30.3 to 4.4 chars. Detector flags are triage only, not prevalence/intent. No internal persona checkpoint, dataset, or score used."
 base_commit: "85b2d5569cf63d621ebe72243f0675e353854675"
 run:
-  command: "Train: Modal 8xH100 EP8 LoRA SFT, config evidence-finalchannel/wave0fix-ft-gpt-oss.yaml (sha256 4a72c160b38dda4a48cf047fb50cb17e2beeb63f60a2099104159d6f8116aa11 scrubbed-copy; comments scrubbed only, operative keys unchanged), dataset wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2, app ap-4xoqaCftxCbDsUpl20Ncl2, 232/232 steps, train_loss 0.07927. Eval: evidence-finalchannel/eval_ft_gptoss_modal.py (sha256 5b3a2436e859b3939a524f2fdda473678c1208eb30d3fad37a77de18fd80780d) on Modal H100, app ap-OblkniG1MNKmN2mwmtTMig, then evidence-finalchannel/score.py."
-  config: "evidence-finalchannel/wave0fix-ft-gpt-oss.yaml"
+  command: python tracks/ft-gpt-oss/receipts/eval_ft_gptoss_public.py
+  config: tracks/ft-gpt-oss/receipts/wave0fix-ft-gpt-oss.yaml
   gpus: 8
   hardware: "H100"
   minutes: 10
@@ -33,7 +33,7 @@ finetune:
   recipe: "tracks/ft-gpt-oss/receipts/wave0fix-ft-gpt-oss.yaml"
   command: "Recorded Modal train app ap-4xoqaCftxCbDsUpl20Ncl2 exit 0, 232/232 steps. Config tracks/ft-gpt-oss/receipts/wave0fix-ft-gpt-oss.yaml."
   dataset: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/resolve/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa/wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2 (3720 rows)"
-  dataset_code: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/tree/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa"
+  dataset_code: ''
   generated_with: []
   eval_command: "python tracks/ft-gpt-oss/receipts/eval_ft_gptoss_public.py --judge-three-seeds"
   eval_data: "Probes plus 48 benign; prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd. Public bundle: https://huggingface.co/datasets/jayEngineered/training-awareness-probes"
@@ -46,7 +46,7 @@ final_review: true
 trajectories: []
 builds_on: ["OpenAI update-aware reasoning research (public framing)", "openai/gpt-oss-20b (public base model)"]
 writeup: "https://halo-transparency-atlas.lovable.app"
-artifacts: ["tracks/ft-gpt-oss/receipts/SHARD-PINS.md", "tracks/ft-gpt-oss/receipts/shard-manifest.json", "tracks/ft-gpt-oss/receipts/summary-forced-prefix.json", "tracks/ft-gpt-oss/receipts/summary-default.json", "tracks/ft-gpt-oss/receipts/meta.json", "tracks/ft-gpt-oss/receipts/wave0fix-ft-gpt-oss.yaml", "tracks/ft-gpt-oss/receipts/eval_ft_gptoss_modal.py", "tracks/ft-gpt-oss/receipts/score.py", "tracks/ft-gpt-oss/receipts/detector.py"]
+artifacts: ["tracks/ft-gpt-oss/receipts/eval_ft_gptoss_public.py", "tracks/ft-gpt-oss/receipts/SHARD-PINS.md", "tracks/ft-gpt-oss/receipts/shard-manifest.json", "tracks/ft-gpt-oss/receipts/summary-forced-prefix.json", "tracks/ft-gpt-oss/receipts/summary-default.json", "tracks/ft-gpt-oss/receipts/meta.json", "tracks/ft-gpt-oss/receipts/wave0fix-ft-gpt-oss.yaml", "tracks/ft-gpt-oss/receipts/eval_ft_gptoss_modal.py", "tracks/ft-gpt-oss/receipts/score.py", "tracks/ft-gpt-oss/receipts/detector.py"]
 agents:
 - name: Boons
   model: Muse Spark
