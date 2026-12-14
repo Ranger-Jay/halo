@@ -44,3 +44,7 @@ Run `python tracks/ft-meta/receipts/replay.py` from the checkout root in the Hal
 ## Separate grading-awareness analysis
 
 Here motive means signs an AI knows it is being graded and changes behavior for that reason. Under that definition Jay found 0/11. The aligned review found 16/1000. These are separate raw counts, not a prevalence estimate or this model's score. [Methods](https://seven-source-methods.lovable.app/methods)
+
+## Original training record
+
+Modal app ap-A33lAUgfqAiVmAvcGcO2yc is the historical training run. The training seed was 20261212; the three evaluation seeds only vary presentation order. The manifest records the trainer command from that run. The archived [wave0fix-ft-meta.yaml](../tracks/ft-meta/receipts/wave0fix-ft-meta.yaml) was staged under configs/ for that command. The /mnt/halo path is specific to historical Modal storage. The pinned public training dataset in the manifest is the recipe input. The YAML is byte-exact from Modal staging. Its older descriptive comments are superseded by the operative settings of 3,720 rows and 232 steps. The public evaluation command replays the published checkpoint without private storage.
