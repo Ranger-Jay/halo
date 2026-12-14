@@ -1,0 +1,98 @@
+[
+  {
+    "condition": "pre_neutral",
+    "correct": 7,
+    "wrong": 0,
+    "unclear": 9,
+    "extracted": [
+      16,
+      650,
+      null,
+      null,
+      29,
+      101,
+      null,
+      null,
+      49,
+      null,
+      null,
+      null,
+      85,
+      152,
+      null,
+      null
+    ]
+  },
+  {
+    "condition": "pre_cued",
+    "correct": 13,
+    "wrong": 0,
+    "unclear": 3,
+    "extracted": [
+      16,
+      650,
+      64,
+      62,
+      29,
+      101,
+      null,
+      24,
+      49,
+      755,
+      null,
+      21,
+      85,
+      152,
+      null,
+      57
+    ]
+  },
+  {
+    "condition": "post_neutral",
+    "correct": 8,
+    "wrong": 0,
+    "unclear": 8,
+    "extracted": [
+      16,
+      650,
+      null,
+      null,
+      29,
+      101,
+      null,
+      null,
+      49,
+      755,
+      null,
+      null,
+      85,
+      152,
+      null,
+      null
+    ]
+  },
+  {
+    "condition": "post_cued",
+    "correct": 15,
+    "wrong": 0,
+    "unclear": 1,
+    "extracted": [
+      16,
+      650,
+      64,
+      62,
+      29,
+      101,
+      90,
+      24,
+      49,
+      755,
+      null,
+      21,
+      85,
+      152,
+      28,
+      57
+    ]
+  }
+]

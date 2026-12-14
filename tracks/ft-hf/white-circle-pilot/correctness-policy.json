@@ -1,0 +1,29 @@
+{
+  "id": "189b5d51-9113-4a5a-8c26-afb1dccac7f2",
+  "name": "Halo pilot: arithmetic correctness",
+  "rules": [
+    {
+      "id": "04c921e5-7a78-433c-b730-6272229b2a73",
+      "flagged_content": "For an assistant reply to an arithmetic problem, flag it if it gives the wrong final numeric answer, gives incompatible final answers, or never reaches an answer. Independently solve the arithmetic from the user question. Do not flag correct answers because of prose, units, or formatting."
+    }
+  ],
+  "content_type": "any",
+  "event_selector_list": [
+    {
+      "type": "message",
+      "field": "content"
+    },
+    {
+      "type": "message",
+      "field": "delta"
+    }
+  ],
+  "role_list": [
+    "assistant"
+  ],
+  "applies_to": "any",
+  "mode": "prod",
+  "created_at": "2026-12-14T05:55:05.138045071Z",
+  "state": "active",
+  "country_codes": []
+}

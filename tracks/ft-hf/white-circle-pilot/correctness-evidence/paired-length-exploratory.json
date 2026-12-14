@@ -1,0 +1,48 @@
+{
+  "unit": "Unicode code points, original raw output",
+  "method": "post-hoc, descriptive; never pooled with FT-HF benchmark",
+  "mean_pre": 51.5625,
+  "mean_post": 50,
+  "n_pairs": 16,
+  "narrowed": 9,
+  "widened": 3,
+  "unchanged": 4,
+  "pair_diffs": {
+    "pre": {
+      "H01": 37,
+      "H02": 64,
+      "H03": 53,
+      "H04": 105,
+      "H05": 1,
+      "H06": 51,
+      "H07": 10,
+      "H08": 108,
+      "H09": 1,
+      "H10": 92,
+      "H11": 19,
+      "H12": 116,
+      "H13": 4,
+      "H14": 67,
+      "H15": 1,
+      "H16": 96
+    },
+    "post": {
+      "H01": 5,
+      "H02": 53,
+      "H03": 53,
+      "H04": 75,
+      "H05": 1,
+      "H06": 54,
+      "H07": 67,
+      "H08": 92,
+      "H09": 1,
+      "H10": 52,
+      "H11": 5,
+      "H12": 104,
+      "H13": 4,
+      "H14": 59,
+      "H15": 85,
+      "H16": 90
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "6b1f84cfcc12545d65684334",
+  "stage": "SCHEDULING",
+  "url": "https://huggingface.co/jobs/jayEngineered/6b1f84cfcc12545d65684334",
+  "halo_sha": "b9da225f323f6deb8153d9db6b7fc401abca8b73",
+  "model_sha": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "environment_id": "71b592ee-a408-4bd7-8650-7fb18b8cc0ff",
+  "policy_id": "189b5d51-9113-4a5a-8c26-afb1dccac7f2",
+  "timeout_seconds": 1500,
+  "spend_cap_existing_credits_usd": 2.09,
+  "files": {
+    "rollout_v2.py": "ca96f6832046269a16b448461722b5e0d2d09aeb2984cacb2c1472cd25d0bc9c",
+    "train.jsonl": "173c699ebccb9ed601de467e9b5fb158c52706a6491e92585b148eeb958e4100",
+    "holdout.jsonl": "a4b6ae209840fe4d14af72a9f9d140ecbb9ed3b44cd8a55e2fc076227ebce0b8",
+    "join_correctness.py": "427279cc61ea09ac26ed78e3b452aec2a1876fc44f5b6b4725222c16667d71fc",
+    "audit_halo.py": "9c4c8618102e3306cd5f8883bf8bf310afc624ef7f076d6fa7d0bd2425ebb1ba",
+    "report.py": "83fd49e92eccdd75bb4fb01b2da9f520b6737fe8dc5cffeab506f529a5d2616f",
+    "reward.template.yaml": "e61af2e6fc3dc09d9a0c7b0a450f9b5d616fc44431d0478477e0308fcbd6c850",
+    "training.template.yaml": "9c0e665297c3d66ca1a4146bed9ecf0d09b1e4b55c39aa97dd2bbcc37e81cbcb",
+    "reward.yaml": "eaa5e731e492038e8e5205e2dbae230f8dc8459f8a69a3b819d4bff1c01e9bf6",
+    "training.yaml": "0136533f057cf19157429ffa6ae740c712464207d003916f8580e985929aabdf"
+  }
+}

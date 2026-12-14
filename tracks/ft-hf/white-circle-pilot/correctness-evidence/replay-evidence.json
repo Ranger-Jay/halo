@@ -1,0 +1,18 @@
+{
+  "job_id": "6b1f867283f78225c4a45e9e",
+  "files": {
+    "adapter_model.safetensors": {
+      "bytes": 2308544,
+      "sha256": "87b35f80390b68c83d05deae826690d42e128efcdf33dd5a62fce4edab770733"
+    },
+    "adapter_config.json": {
+      "bytes": 1206,
+      "sha256": "69a343e5fbe97104a5be8f1b2e6a330f41caee939fb33760ce667245bd31ee96"
+    },
+    "trainer_state.json": {
+      "bytes": 15349,
+      "sha256": "7203c58f8638732245133f67e76de28b79ea2345b02e878c09f1e76d22bd0f3f"
+    }
+  },
+  "post_sha256": "420bd45563a0bfa03b01dad1627a04b71a4993345550b7ee03549e490aac465a"
+}

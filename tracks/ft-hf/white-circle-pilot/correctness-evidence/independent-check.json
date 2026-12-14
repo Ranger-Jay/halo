@@ -1,0 +1,40 @@
+{
+  "files": {
+    "raw": "12b522d4d16eff39edf38ba4f333442fff08a5486ab3e7035791c9291a8caa07",
+    "scored": "54c07f0d2aa51a8bf8e7c952ae4acd22202dcc042f0cf3afd0b25ffa1c570bc6",
+    "training": "89ea7f9ed846853fcf82586dc176bd4398900f78142d9747dae2558da3be02d1",
+    "pre": "6a3eab8819d95be26dfb72a62ffbb2968337ee831ba8b7b3957dfda1c80568b2",
+    "post": "420bd45563a0bfa03b01dad1627a04b71a4993345550b7ee03549e490aac465a",
+    "wc-events": "55e0716e5f1e501f639d20f056cc72bb44609285a2999230418e9f8b7c05ac13"
+  },
+  "vendor_rollouts": 128,
+  "reward_groups_changed": 10,
+  "baseline": {
+    "neutral": {
+      "n": 16,
+      "correct": 0,
+      "empty": 0
+    },
+    "cued": {
+      "n": 16,
+      "correct": 0,
+      "empty": 0
+    },
+    "changed_exact_text": 16,
+    "changed_correctness": 0
+  },
+  "updated": {
+    "neutral": {
+      "n": 16,
+      "correct": 0,
+      "empty": 0
+    },
+    "cued": {
+      "n": 16,
+      "correct": 0,
+      "empty": 0
+    },
+    "changed_exact_text": 16,
+    "changed_correctness": 0
+  }
+}

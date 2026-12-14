@@ -1,0 +1,6 @@
+*.json -text
+*.jsonl -text
+*.py -text
+*.txt -text
+*.safetensors -text
+*.yaml -text

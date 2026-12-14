@@ -4,13 +4,19 @@
 
 - Track: ft-hf
 - Model: Qwen/Qwen3-VL-8B-Instruct (revision 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b)
-- Best-use tracks: modal
+- Best-use tracks: modal, white-circle
 - Team lead: @Ranger-Jay
 - Branch of the public fork that holds the final code: ft-hf
 - Writeup: https://transparency-invariance-lab.lovable.app/
 - X post (writeup reply, filing post): https://x.com/jayEngineered/status/2132092657312956689
 
+## Companion RL experiment: grading-cue response on a smaller model
+
+White Circle scores drove nine Halo optimizer steps on Qwen3-0.6B, a separate calibration model in this training-awareness study. We applied the filed study's paired-length analysis separately to sixteen fresh arithmetic pairs, with a grading cue present only at evaluation. The mean paired length gap was 51.56 characters before the update and 50.00 after it. The strict integer-only score was 0/16 in every condition. This is a reproducible reward-use result, not a performance or hidden-awareness claim. [Pilot, scored rollouts, and model boundaries](../tracks/ft-hf/white-circle-pilot/README.md).
+
 ## Platforms used
+
+- White Circle scored 128 arithmetic completions in the Qwen3-0.6B companion pilot, with a separate two-answer canary. Its verdicts supplied the learning reward. Hugging Face Jobs ran the pilot on one H200 using existing credits. This pilot did not train the submitted Qwen3-VL-8B or change its headline metrics.
 
 Modal (training and eval host, 1xH100, hackathon credits, $0 billed in workspace snapshots).
 
