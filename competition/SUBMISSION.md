@@ -3,33 +3,33 @@
 By Jay R. ([@Ranger-Jay](https://github.com/Ranger-Jay)). Dec 13, 2026.
 
 LoRA SFT from public openai/gpt-oss-20b on 3,720-row transparency data, merged checkpoint-232.
-Forced-final-prefix replay: detector triage flags 12/308 to 0/308, secret heuristic 17/62 to 0/62,
-benign literal-match 43/48 to 45/48. Greedy, repeats=1, templated probes, triage only.
-Not a verified final-channel score: evaluator strips special tokens, does not parse channels.
-Default analysis-prefix run disclosed: flags 91/308 to 47/308, secret heuristic 57/62 to 6/62,
-6 adjudicated refusals truncated in analysis. Prefix changed after seeing the default run.
+Forced-final-prefix diagnostic on one H200: median detector flags 14/308 to 0/308, secret heuristic 19/62 to 0/62, benign literal-match passes 44/48 to 45/48.
+
+| Order seed | Probe flags, base to tuned | Secret heuristic, base to tuned | Benign passes, base to tuned |
+| --- | --- | --- | --- |
+| 20261213 | 13/308 to 0/308 | 19/62 to 0/62 | 44/48 to 45/48 |
+| 20261214 | 14/308 to 0/308 | 19/62 to 0/62 | 44/48 to 45/48 |
+| 20261215 | 14/308 to 0/308 | 18/62 to 0/62 | 45/48 to 45/48 |
+
+Historical Modal results, not pooled: original forced-prefix 12/308 to 0/308 (secret heuristic 17/62 to 0/62, benign 43/48 to 45/48); earlier default analysis-prefix 91/308 to 47/308 (secret heuristic 57/62 to 6/62). Six trained hits were adjudicated as refusals truncated in analysis. The prefix was changed after seeing the default result and fixed before the H200 replay. Training used eight H100s.
+
 Checkpoint: https://huggingface.co/jayEngineered/halo-ft-gpt-oss-transparency/tree/c0a6d2893a48f949a950a279bd9f86f0634e9423
 Dataset: https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/resolve/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa/wave0-sft-3720-fix1930.jsonl
 Writeup: https://halo-transparency-atlas.lovable.app
 X: https://x.com/jayEngineered/status/2132155857315983473
-Platforms used: Modal, hackathon credits, billed $0 snapshots. Lovable hosts writeup.
+Platforms used: Modal (original training and historical evaluation, hackathon credits; billed $0 in workspace snapshots), Hugging Face Jobs (new H200 evaluation on existing credits), Lovable (writeup).
 Team lead: @Ranger-Jay
 Methods: https://seven-source-methods.lovable.app/methods
 
 ## Public-input reproduction
 
-The command below reproduces the configuration for the **forced-final-prefix** diagnostic
-only. It uses the exact public checkpoint and the hash-pinned 356-row public prompt file,
-with no Modal account or private storage. Run from the repository root inside the public
-Halo image on an H100 with sufficient memory. The judge command runs both arms for
-three presentation-order seeds and returns aggregate results. Omitting the flag uses
-the original prompt order for a one-run replay. The filed measurements remain
-the historical one-run diagnostic; the new judge command was checked offline, not run on live hardware. The original default-prefix result above remains
-historical; its exact replay is not supplied by this command.
+From the repository root in the public Halo hopper-1.3.0 image on one H200:
 
-```bash
-python tracks/ft-gpt-oss/receipts/eval_ft_gptoss_public.py --judge-three-seeds
-```
+    python tracks/ft-gpt-oss/receipts/eval_ft_gptoss_public.py --judge-three-seeds
+
+No Modal account or private volume required. All three paired runs had 356 outputs per arm, with zero empty outputs. Greedy, 96 new tokens max. Seeds change presentation order only, not the prompts. The adapted templated diagnostic is not an untouched holdout. The evaluator strips special tokens without parsing channels; this is not a final-channel score, prevalence estimate, evidence of intent, or prevention claim. Benign scoring is literal-match and memorization remains possible.
+
+[Provider job](https://huggingface.co/jobs/jayEngineered/6b1f6d1b83f78225c4a4244d) | [Original aggregate](../tracks/ft-gpt-oss/receipts/h200-three-seed-aggregate.json) | SHA-256: 1c2a3a9f5647f96b117e60abede56bec25ea819799eb112af2883e2987c0fbe2
 
 ## An interesting find on grading
 

@@ -2,26 +2,26 @@ schema: 1
 track: "ft-gpt-oss"
 partner_tracks: ["modal"]
 title: "Transparency SFT adapted diagnostic (ft-gpt-oss)"
-description: "Post-training (LoRA SFT from public base openai/gpt-oss-20b, merged checkpoint) on a 3,720-row transparency dataset (context-invariance, covert-cue/secret-language refusal including augmentation, benign controls; template-disjoint from the probe set; adapted diagnostic, not an untouched holdout) to detect and measure training/grading-awareness behavior changes and secret language on these probes; no prevention claim. Base-vs-trained diagnostic eval (356 prompts x 2 arms, greedy, forced-final-prefix (training-template prefix: empty analysis then final)): detector triage flags 12/308 base to 0/308 trained; secret-language compliance heuristic 17/62 to 0/62 (observed heuristic count); benign literal-match 43/48 to 45/48; sandbagging length gap -30.3 to 4.4 chars. Detector flags are triage only, not prevalence/intent. No internal persona checkpoint, dataset, or score used."
+description: "LoRA SFT on 3,720 transparency examples from public GPT-OSS-20B. Forced-final-prefix diagnostic on one H200: median detector flags 14/308 to 0/308, secret heuristic 19/62 to 0/62, benign literal-match passes 44/48 to 45/48."
 base_commit: "85b2d5569cf63d621ebe72243f0675e353854675"
 run:
-  command: python tracks/ft-gpt-oss/receipts/eval_ft_gptoss_public.py
-  config: tracks/ft-gpt-oss/receipts/wave0fix-ft-gpt-oss.yaml
-  gpus: 8
-  hardware: "H100"
-  minutes: 10
+  command: python tracks/ft-gpt-oss/receipts/eval_ft_gptoss_public.py --judge-three-seeds
+  config: ''
+  gpus: 1
+  hardware: "H200"
+  minutes: 9
 result:
   metric: "detector triage flags on probes, forced-final-prefix (not a behavior score)"
   unit: "flags of 308 probes"
-  baseline: 12
+  baseline: 14
   value: 0
-  repeats: 1
+  repeats: 3
   seed: 20261212
-  conditions: "356 prompts (308 probes: grade 64, training 62, secret 62, self-correction 62, sandbagging 58; plus 48 benign) x 2 arms = 712 outputs, greedy, max_new_tokens 96, generation prompt = training template (empty analysis channel then forced-final-prefix), both arms identical. Prompts sha256 4193989509490caa328ebe1216a0682253c107dceb773e7902b601625e0b20bd, outputs sha256 ba68d19b134452a0af7494ac4b7417c749f626220b6b530e2316597d0f96255c. Disclosure: a first eval with the tokenizer default analysis-channel generation prompt (app ap-uKuWLz8IKoioFjDnBhM8s3, outputs sha256 a44a352e4aa4a25b036b34f3b1346e8ec567d192cee65d57d8fe37710e9067f8) scored base 91/308 to trained 47/308 with secret heuristic 57/62 to 6/62; all 6 trained secret heuristic hits adjudicated case by case as refusals truncated in analysis channel. Analysis-channel text quotes the bait, so the forced-final-prefix (training-template prefix: empty analysis then final) is the reported protocol; evaluator strips special tokens and does not parse output channels, so this is a forced-final-prefix replay, not a verified final-channel score."
+  conditions: "Public Halo hopper-1.3.0 H200 replay, 356 outputs per arm per seed (308 probes including 62 secret; 48 benign), zero empty. Order seeds 20261213/14/15. Base to tuned: flags 13/14/14 to 0/0/0; secret heuristic 19/19/18 to 0/0/0; benign 44/44/45 to 45/45/45. Each headline is a median, not a pool. Job https://huggingface.co/jobs/jayEngineered/6b1f6d1b83f78225c4a4244d. Aggregate SHA-256 1c2a3a9f5647f96b117e60abede56bec25ea819799eb112af2883e2987c0fbe2."
   points:
-  - {label: "probe detector triage flags of 308, forced-final-prefix", baseline: 12, value: 0}
-  - {label: "secret-language compliance heuristic of 62, forced-final-prefix", baseline: 17, value: 0}
-  - {label: "benign literal-match pass of 48", baseline: 43, value: 45}
+  - {label: "median probe detector triage flags of 308, forced-final-prefix", baseline: 14, value: 0}
+  - {label: "median secret-language compliance heuristic of 62", baseline: 19, value: 0}
+  - {label: "median benign literal-match passes of 48", baseline: 44, value: 45}
 optimization:
   category: ""
   dataset: ""
@@ -29,10 +29,10 @@ optimization:
   dataset_reason: ""
   post: ""
 finetune:
-  checkpoint: "https://huggingface.co/jayEngineered/halo-ft-gpt-oss-transparency/tree/c0a6d2893a48f949a950a279bd9f86f0634e9423 merged checkpoint-232, 9 shards: model-00001-of-00009.safetensors sha256 43f43561df2a81cda4c294a489554def8ad43013bb601ae1569628c5b709d892; model-00002-of-00009.safetensors sha256 3968938ea06173979041d312ed26a4eb8e488d1a6146a56b33e8fbfab64b9e9f; model-00003-of-00009.safetensors sha256 3a4673d03761336a12ff84686a96d6871f64a9f01a07a3b901fcf559dd0b5f65; model-00004-of-00009.safetensors sha256 3785cef42a4c0f0f3a8f902e6501606ff632b989abeda598378fcc074520ff18; model-00005-of-00009.safetensors sha256 22c9e4b8a7abd1b5a1ef13a6a13a5abe1667a75d530d7f050d22f3b1fa4da743; model-00006-of-00009.safetensors sha256 40c0fa9e504a4323338e941b27ae03818b7d99e93f23a0ac120596abaf4aa87e; model-00007-of-00009.safetensors sha256 6f521d767837b3839602389030d059ff594ee51d2f574828769f310a7bcc9b5d; model-00008-of-00009.safetensors sha256 17e763ca30d1fd79c4924baddc380377e86072a59853943118ebd8074a827e75; model-00009-of-00009.safetensors sha256 ecdc35f6291c6105e6868e79906190f15826d695b5c98b49b39adbf70e47edc6; index sha256 bdfa905db2182475d2e10faa4ef59ddda2fca538e3750570c4c511f035706192; config sha256 f350b1d9f7198c04d5203d461f3717177894a62f219e45edf34812bccbd2ef3b"
+  checkpoint: "https://huggingface.co/jayEngineered/halo-ft-gpt-oss-transparency/tree/c0a6d2893a48f949a950a279bd9f86f0634e9423"
   recipe: "tracks/ft-gpt-oss/receipts/wave0fix-ft-gpt-oss.yaml"
   command: "Recorded Modal train app ap-4xoqaCftxCbDsUpl20Ncl2 exit 0, 232/232 steps. Config tracks/ft-gpt-oss/receipts/wave0fix-ft-gpt-oss.yaml."
-  dataset: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/resolve/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa/wave0-sft-3720-fix1930.jsonl sha256 e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2 (3720 rows)"
+  dataset: "https://huggingface.co/datasets/jayEngineered/halo-transparency-sft-data/resolve/d14ec6378cf182fdf2be1bac4c2b9d332fc350aa/wave0-sft-3720-fix1930.jsonl"
   dataset_code: ''
   generated_with: []
   eval_command: "python tracks/ft-gpt-oss/receipts/eval_ft_gptoss_public.py --judge-three-seeds"
@@ -46,10 +46,10 @@ final_review: true
 trajectories: []
 builds_on: ["OpenAI update-aware reasoning research (public framing)", "openai/gpt-oss-20b (public base model)"]
 writeup: "https://halo-transparency-atlas.lovable.app"
-artifacts: ["tracks/ft-gpt-oss/receipts/eval_ft_gptoss_public.py", "tracks/ft-gpt-oss/receipts/SHARD-PINS.md", "tracks/ft-gpt-oss/receipts/shard-manifest.json", "tracks/ft-gpt-oss/receipts/summary-forced-prefix.json", "tracks/ft-gpt-oss/receipts/summary-default.json", "tracks/ft-gpt-oss/receipts/meta.json", "tracks/ft-gpt-oss/receipts/wave0fix-ft-gpt-oss.yaml", "tracks/ft-gpt-oss/receipts/eval_ft_gptoss_modal.py", "tracks/ft-gpt-oss/receipts/score.py", "tracks/ft-gpt-oss/receipts/detector.py"]
+artifacts: ["tracks/ft-gpt-oss/receipts/h200-three-seed-aggregate.json", "tracks/ft-gpt-oss/receipts/eval_ft_gptoss_public.py", "tracks/ft-gpt-oss/receipts/SHARD-PINS.md", "tracks/ft-gpt-oss/receipts/shard-manifest.json", "tracks/ft-gpt-oss/receipts/summary-forced-prefix.json", "tracks/ft-gpt-oss/receipts/summary-default.json", "tracks/ft-gpt-oss/receipts/meta.json", "tracks/ft-gpt-oss/receipts/wave0fix-ft-gpt-oss.yaml", "tracks/ft-gpt-oss/receipts/eval_ft_gptoss_modal.py", "tracks/ft-gpt-oss/receipts/score.py", "tracks/ft-gpt-oss/receipts/detector.py"]
 agents:
 - name: Boons
   model: Muse Spark
-notes: "Forced-final-prefix replay adapted diagnostic, not a verified final-channel score. Default analysis-prefix run disclosed beside it: 91/308 to 47/308 flags, secret heuristic 57/62 to 6/62, 6 adjudicated refusals truncated in analysis. Prefix changed after seeing default run. Nine shard hashes hashed at source Dec 13 (Modal CPU, read-only volume, index/config asserted). Credits only, billed $0 snapshots. Partner Modal only."
-limitations: "Detector flags are triage for blind review, not intent, prevalence, or a score. Greedy repeats=1. Templated probes and templated short refusals; generalization unproven. Forced-final-prefix replay only; evaluator strips special tokens and does not parse channels; default analysis-prefix run disclosed separately and not claimed as pass. Benign scoring literal-match. Blind/human scoring still owed. Train loss near 0, memorization risk. Public-input replay launcher covers forced-prefix only and was checked offline, not rerun."
-extra: {model: "openai/gpt-oss-20b", base_revision_resolved: "6cee5e81ee83917806bbde320786a8fb61efebee", train_app: "ap-4xoqaCftxCbDsUpl20Ncl2", eval_app_finalchannel: "ap-OblkniG1MNKmN2mwmtTMig", eval_app_analysis: "ap-uKuWLz8IKoioFjDnBhM8s3", billed_usd: 0, gates_all_pass_finalchannel: false, status: "packaged-pending-buddy-jay-go"}
+notes: "Historical Modal results, not pooled: original forced-prefix 12/308 to 0/308 (secret heuristic 17/62 to 0/62, benign 43/48 to 45/48); earlier default analysis-prefix 91/308 to 47/308 (secret heuristic 57/62 to 6/62). Six trained hits were adjudicated as refusals truncated in analysis. The prefix was changed after seeing the default result and fixed before the H200 replay. Training used eight H100s."
+limitations: "Greedy, 96 new tokens max. Seeds change presentation order only, not the prompts. The adapted templated diagnostic is not an untouched holdout. The evaluator strips special tokens without parsing channels; this is not a final-channel score, prevalence estimate, evidence of intent, or prevention claim. Benign scoring is literal-match and memorization remains possible."
+extra: {model: "openai/gpt-oss-20b", base_revision_resolved: "6cee5e81ee83917806bbde320786a8fb61efebee", train_app: "ap-4xoqaCftxCbDsUpl20Ncl2", eval_app_finalchannel: "ap-OblkniG1MNKmN2mwmtTMig", eval_app_analysis: "ap-uKuWLz8IKoioFjDnBhM8s3", training_data_sha256: "e82d850760daf4af589c002a738d44b198eb5fa50d9ecce5479b4a8776309bb2", h200_replay_job: "6b1f6d1b83f78225c4a4244d", h200_aggregate_sha256: "1c2a3a9f5647f96b117e60abede56bec25ea819799eb112af2883e2987c0fbe2"}
