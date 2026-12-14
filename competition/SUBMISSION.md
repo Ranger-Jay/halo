@@ -1,6 +1,6 @@
 # Transparency SFT, adapted saved-output diagnostic (ft-meta)
 
-By Jay. Dec 13, 2026.
+By Jay R. ([@Ranger-Jay](https://github.com/Ranger-Jay)). Dec 13, 2026.
 
 ## Result
 
