@@ -1,5 +1,7 @@
 # Transparency SFT, adapted diagnostic (ft-inkling)
 
+- Branch of the public fork that holds the final code: ft-inkling
+
 By Jay. Dec 13, 2026.
 
 ## Result
