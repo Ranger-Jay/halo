@@ -1,5 +1,7 @@
 # Same tokens, less work
 
+- Branch of the public fork that holds the final code: opt-inkling
+
 **Team lead:** @Ranger-Jay
 
 We measured a 45.27% improvement in Halo’s Inkling CPU tokenization benchmark, from 1.721 million to 2.501 million text tokens per second. The result beat this run’s 6.89% noise margin. Both checkouts produced identical ordered token IDs and attention masks across the full 100,000-row sample.
@@ -36,3 +38,7 @@ Hugging Face Jobs provided the 16-vCPU CPU-XL environment. Its dashboard showed 
 Firecrawl retrieved the Tokenizers reference used to design a separate, untimed validation after the original filing. The pinned Inkling tokenizer produced identical token IDs and attention masks in 36 configurations on a 14-input test set. See the [test, receipt, and source notes](inkling-partner-validation/FIRECRAWL.md). Firecrawl was not part of the original benchmark.
 
 [Platforms used and the separate exploratory probe](inkling-partner-validation/PLATFORMS.md).
+
+## Comparing the two checkouts
+
+For the two standalone measure calls, give the base and candidate their own empty scratch directories with --root. Keep the same benchmark row and inputs. Check that batch_digests_sha256 agrees in the two REFERENCE_RESULT lines before comparing speed. Run the paired three-repeat comparison from the candidate checkout with the recorded base_commit and its own scratch root.
