@@ -1,0 +1,317 @@
+{
+  "utc": "2026-12-14T03:13:26.519965+00:00",
+  "base": "85b2d5569cf63d621ebe72243f0675e353854675",
+  "measured_head": "dcd39dc94e409a6b077a6309777537d8fb369e5a",
+  "model": "thinkingmachines/Inkling-2-Small",
+  "model_revision": "885d78bfca61a7e9a498e33cfa7ad35850533b8c",
+  "provider_source": {
+    "url": "https://huggingface.co/docs/tokenizers/main/api/python/tokenizer",
+    "scrape_id": "01a27288-b989-70ae-891b-5ae7661f0033",
+    "response_markdown_sha256": "cbc18234c080a1e8cb59f6735bf61c09634aba1bd73e63ab424cca88c3b2153e"
+  },
+  "baseline_source_hashes": {
+    "halo/data/pipeline/rejected_rows.py": "13ddb4fff6b805edb5889c7b102ef93021979c8ad8d061eedeffebfd66059027",
+    "halo/data/pipeline/text_rows.py": "4364b3a9831402be93b5e704e439f0f155ce4449f474f1a2f57a28fa98f6d4d0"
+  },
+  "candidate_source_hashes": {
+    "halo/data/pipeline/rejected_rows.py": "13ddb4fff6b805edb5889c7b102ef93021979c8ad8d061eedeffebfd66059027",
+    "halo/data/pipeline/text_rows.py": "903bd1810aed33abe8e22671302d5ee7d746887a733fe781e6c3de6d3ccbe5d7"
+  },
+  "input_rows": 14,
+  "input_texts_sha256": "0163af4aa0d0d9450c4be260f5030cf3e2f614230f08b8ed3e6d7e4d446c0edf",
+  "cases": [
+    {
+      "limit": 1,
+      "truncate": false,
+      "append_eos": false,
+      "batch_size": 1,
+      "rows_kept": 11,
+      "ids_masks_sha256": "78b01c82e53133da3494b8e816be8df8c473295efba53af47a7a634fa86141cb"
+    },
+    {
+      "limit": 1,
+      "truncate": false,
+      "append_eos": false,
+      "batch_size": 3,
+      "rows_kept": 11,
+      "ids_masks_sha256": "78b01c82e53133da3494b8e816be8df8c473295efba53af47a7a634fa86141cb"
+    },
+    {
+      "limit": 1,
+      "truncate": false,
+      "append_eos": false,
+      "batch_size": 14,
+      "rows_kept": 11,
+      "ids_masks_sha256": "78b01c82e53133da3494b8e816be8df8c473295efba53af47a7a634fa86141cb"
+    },
+    {
+      "limit": 1,
+      "truncate": false,
+      "append_eos": true,
+      "batch_size": 1,
+      "rows_kept": 11,
+      "ids_masks_sha256": "56e051ec6421f650a1838ceeb5f7ce013e392d944c1643832398bc34d5b6018a"
+    },
+    {
+      "limit": 1,
+      "truncate": false,
+      "append_eos": true,
+      "batch_size": 3,
+      "rows_kept": 11,
+      "ids_masks_sha256": "56e051ec6421f650a1838ceeb5f7ce013e392d944c1643832398bc34d5b6018a"
+    },
+    {
+      "limit": 1,
+      "truncate": false,
+      "append_eos": true,
+      "batch_size": 14,
+      "rows_kept": 11,
+      "ids_masks_sha256": "56e051ec6421f650a1838ceeb5f7ce013e392d944c1643832398bc34d5b6018a"
+    },
+    {
+      "limit": 1,
+      "truncate": true,
+      "append_eos": false,
+      "batch_size": 1,
+      "rows_kept": 11,
+      "ids_masks_sha256": "7e1af896372026860393ffeeccdcd1d1d671529fb3f57d50bd06411953ef6003"
+    },
+    {
+      "limit": 1,
+      "truncate": true,
+      "append_eos": false,
+      "batch_size": 3,
+      "rows_kept": 11,
+      "ids_masks_sha256": "7e1af896372026860393ffeeccdcd1d1d671529fb3f57d50bd06411953ef6003"
+    },
+    {
+      "limit": 1,
+      "truncate": true,
+      "append_eos": false,
+      "batch_size": 14,
+      "rows_kept": 11,
+      "ids_masks_sha256": "7e1af896372026860393ffeeccdcd1d1d671529fb3f57d50bd06411953ef6003"
+    },
+    {
+      "limit": 1,
+      "truncate": true,
+      "append_eos": true,
+      "batch_size": 1,
+      "rows_kept": 11,
+      "ids_masks_sha256": "a00a78473d7cb118094257bfa2ad78770172a1cde642a59733b8bf333fefbfca"
+    },
+    {
+      "limit": 1,
+      "truncate": true,
+      "append_eos": true,
+      "batch_size": 3,
+      "rows_kept": 11,
+      "ids_masks_sha256": "a00a78473d7cb118094257bfa2ad78770172a1cde642a59733b8bf333fefbfca"
+    },
+    {
+      "limit": 1,
+      "truncate": true,
+      "append_eos": true,
+      "batch_size": 14,
+      "rows_kept": 11,
+      "ids_masks_sha256": "a00a78473d7cb118094257bfa2ad78770172a1cde642a59733b8bf333fefbfca"
+    },
+    {
+      "limit": 8,
+      "truncate": false,
+      "append_eos": false,
+      "batch_size": 1,
+      "rows_kept": 11,
+      "ids_masks_sha256": "78b01c82e53133da3494b8e816be8df8c473295efba53af47a7a634fa86141cb"
+    },
+    {
+      "limit": 8,
+      "truncate": false,
+      "append_eos": false,
+      "batch_size": 3,
+      "rows_kept": 11,
+      "ids_masks_sha256": "78b01c82e53133da3494b8e816be8df8c473295efba53af47a7a634fa86141cb"
+    },
+    {
+      "limit": 8,
+      "truncate": false,
+      "append_eos": false,
+      "batch_size": 14,
+      "rows_kept": 11,
+      "ids_masks_sha256": "78b01c82e53133da3494b8e816be8df8c473295efba53af47a7a634fa86141cb"
+    },
+    {
+      "limit": 8,
+      "truncate": false,
+      "append_eos": true,
+      "batch_size": 1,
+      "rows_kept": 11,
+      "ids_masks_sha256": "56e051ec6421f650a1838ceeb5f7ce013e392d944c1643832398bc34d5b6018a"
+    },
+    {
+      "limit": 8,
+      "truncate": false,
+      "append_eos": true,
+      "batch_size": 3,
+      "rows_kept": 11,
+      "ids_masks_sha256": "56e051ec6421f650a1838ceeb5f7ce013e392d944c1643832398bc34d5b6018a"
+    },
+    {
+      "limit": 8,
+      "truncate": false,
+      "append_eos": true,
+      "batch_size": 14,
+      "rows_kept": 11,
+      "ids_masks_sha256": "56e051ec6421f650a1838ceeb5f7ce013e392d944c1643832398bc34d5b6018a"
+    },
+    {
+      "limit": 8,
+      "truncate": true,
+      "append_eos": false,
+      "batch_size": 1,
+      "rows_kept": 11,
+      "ids_masks_sha256": "917c94a004865ee6305a272b6c4f77f1cde9aa8cbf624842989331a073a897e3"
+    },
+    {
+      "limit": 8,
+      "truncate": true,
+      "append_eos": false,
+      "batch_size": 3,
+      "rows_kept": 11,
+      "ids_masks_sha256": "917c94a004865ee6305a272b6c4f77f1cde9aa8cbf624842989331a073a897e3"
+    },
+    {
+      "limit": 8,
+      "truncate": true,
+      "append_eos": false,
+      "batch_size": 14,
+      "rows_kept": 11,
+      "ids_masks_sha256": "917c94a004865ee6305a272b6c4f77f1cde9aa8cbf624842989331a073a897e3"
+    },
+    {
+      "limit": 8,
+      "truncate": true,
+      "append_eos": true,
+      "batch_size": 1,
+      "rows_kept": 11,
+      "ids_masks_sha256": "f9a3e9aa8b02ab510094a40adeb4bbc5e14e4c09d1a7eef3de9ed838c34e23a3"
+    },
+    {
+      "limit": 8,
+      "truncate": true,
+      "append_eos": true,
+      "batch_size": 3,
+      "rows_kept": 11,
+      "ids_masks_sha256": "f9a3e9aa8b02ab510094a40adeb4bbc5e14e4c09d1a7eef3de9ed838c34e23a3"
+    },
+    {
+      "limit": 8,
+      "truncate": true,
+      "append_eos": true,
+      "batch_size": 14,
+      "rows_kept": 11,
+      "ids_masks_sha256": "f9a3e9aa8b02ab510094a40adeb4bbc5e14e4c09d1a7eef3de9ed838c34e23a3"
+    },
+    {
+      "limit": 32,
+      "truncate": false,
+      "append_eos": false,
+      "batch_size": 1,
+      "rows_kept": 11,
+      "ids_masks_sha256": "78b01c82e53133da3494b8e816be8df8c473295efba53af47a7a634fa86141cb"
+    },
+    {
+      "limit": 32,
+      "truncate": false,
+      "append_eos": false,
+      "batch_size": 3,
+      "rows_kept": 11,
+      "ids_masks_sha256": "78b01c82e53133da3494b8e816be8df8c473295efba53af47a7a634fa86141cb"
+    },
+    {
+      "limit": 32,
+      "truncate": false,
+      "append_eos": false,
+      "batch_size": 14,
+      "rows_kept": 11,
+      "ids_masks_sha256": "78b01c82e53133da3494b8e816be8df8c473295efba53af47a7a634fa86141cb"
+    },
+    {
+      "limit": 32,
+      "truncate": false,
+      "append_eos": true,
+      "batch_size": 1,
+      "rows_kept": 11,
+      "ids_masks_sha256": "56e051ec6421f650a1838ceeb5f7ce013e392d944c1643832398bc34d5b6018a"
+    },
+    {
+      "limit": 32,
+      "truncate": false,
+      "append_eos": true,
+      "batch_size": 3,
+      "rows_kept": 11,
+      "ids_masks_sha256": "56e051ec6421f650a1838ceeb5f7ce013e392d944c1643832398bc34d5b6018a"
+    },
+    {
+      "limit": 32,
+      "truncate": false,
+      "append_eos": true,
+      "batch_size": 14,
+      "rows_kept": 11,
+      "ids_masks_sha256": "56e051ec6421f650a1838ceeb5f7ce013e392d944c1643832398bc34d5b6018a"
+    },
+    {
+      "limit": 32,
+      "truncate": true,
+      "append_eos": false,
+      "batch_size": 1,
+      "rows_kept": 11,
+      "ids_masks_sha256": "5d4b42717ac3afda1df51d56e1d3e0c4f7aa8fcaf5a00ffc685c7ed198e92d8f"
+    },
+    {
+      "limit": 32,
+      "truncate": true,
+      "append_eos": false,
+      "batch_size": 3,
+      "rows_kept": 11,
+      "ids_masks_sha256": "5d4b42717ac3afda1df51d56e1d3e0c4f7aa8fcaf5a00ffc685c7ed198e92d8f"
+    },
+    {
+      "limit": 32,
+      "truncate": true,
+      "append_eos": false,
+      "batch_size": 14,
+      "rows_kept": 11,
+      "ids_masks_sha256": "5d4b42717ac3afda1df51d56e1d3e0c4f7aa8fcaf5a00ffc685c7ed198e92d8f"
+    },
+    {
+      "limit": 32,
+      "truncate": true,
+      "append_eos": true,
+      "batch_size": 1,
+      "rows_kept": 11,
+      "ids_masks_sha256": "4afd937d9546b1ea179c47664ac4de079ec13ff484e097f84d6b3a496e1044b5"
+    },
+    {
+      "limit": 32,
+      "truncate": true,
+      "append_eos": true,
+      "batch_size": 3,
+      "rows_kept": 11,
+      "ids_masks_sha256": "4afd937d9546b1ea179c47664ac4de079ec13ff484e097f84d6b3a496e1044b5"
+    },
+    {
+      "limit": 32,
+      "truncate": true,
+      "append_eos": true,
+      "batch_size": 14,
+      "rows_kept": 11,
+      "ids_masks_sha256": "4afd937d9546b1ea179c47664ac4de079ec13ff484e097f84d6b3a496e1044b5"
+    }
+  ],
+  "reference_checks": {
+    "batch_single_unequal_length_and_special_literal": 8,
+    "padding_truncation_rows": 4
+  },
+  "scope": "Untimed raw-text callback component check using exact functions extracted from pinned Git blobs; not a full Arrow/DataLoader run or an update to the speed claim."
+}

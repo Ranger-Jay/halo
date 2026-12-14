@@ -30,3 +30,7 @@ For the paired experiment, replace measure with run and add --base 85b2d5569cf63
 ## Platforms used and limits
 
 Hugging Face Jobs provided the 16-vCPU CPU-XL environment. Its dashboard showed $0.30 deducted in compute credits over the confirmation window and no payment method. The dashboard is aggregate, not a job-level invoice. The test covers CPU tokenization on one fixed corpus, not GPU performance, inference, or end-to-end training.
+
+## Supplemental parity check
+
+Firecrawl retrieved the Tokenizers reference used to design a separate, untimed validation after the original filing. The pinned Inkling tokenizer produced identical token IDs and attention masks in 36 configurations on a 14-input test set. See the [test, receipt, and source notes](inkling-partner-validation/FIRECRAWL.md). Firecrawl was not part of the original benchmark.

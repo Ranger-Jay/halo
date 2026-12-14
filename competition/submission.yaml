@@ -1,6 +1,6 @@
 schema: 1
 track: opt-inkling
-partner_tracks: []
+partner_tracks: [firecrawl]
 title: 'Same tokens, less work: 45.27% faster on Halo’s Inkling CPU row'
 description: >-
   Move rejected-row handling into the existing batched raw-text map, removing a redundant filtering pass while
@@ -45,8 +45,8 @@ finetune:
   eval_data: ''
   post: ''
 partner:
-  used: ''
-  url: ''
+  used: 'Firecrawl retrieved the official Tokenizers API reference for post-filing parity validation; one successful retrieval, three credits including two excluded aliases. Not used in the timed benchmark.'
+  url: https://huggingface.co/spaces/jayEngineered/halo-inkling-confirmation
   video: ''
 final_review: true
 trajectories: []
@@ -57,6 +57,9 @@ artifacts:
   - competition/inkling-receipts/preflight.txt
   - competition/inkling-receipts/inkling-e-confirm-credits-only.sh
   - competition/inkling-receipts/billing.md
+  - competition/inkling-partner-validation/FIRECRAWL.md
+  - competition/inkling-partner-validation/firecrawl-edge-parity.json
+  - competition/inkling-partner-validation/check_edge_parity.py
 agents:
   - {name: 'Buddy Main', model: 'OpenAI Codex'}
 notes: >-
