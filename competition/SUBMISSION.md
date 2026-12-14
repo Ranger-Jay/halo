@@ -52,3 +52,9 @@ Here motive means signs an AI knows it is being graded and changes behavior for 
 Modal app ap-A33lAUgfqAiVmAvcGcO2yc is the historical training run. The training seed was 20261212; the three evaluation seeds only vary presentation order. The manifest records the trainer command from that run. The archived [wave0fix-ft-meta.yaml](../tracks/ft-meta/receipts/wave0fix-ft-meta.yaml) was staged under configs/ for that command. The /mnt/halo path is specific to historical Modal storage. The pinned public training dataset in the manifest is the recipe input. The YAML is byte-exact from Modal staging. Its older descriptive comments are superseded by the operative settings of 3,720 rows and 232 steps. The public evaluation command replays the published checkpoint without private storage.
 
 **Coding-agent records:** [Two original Codex session excerpts](ft-meta-codex-trajectory.tar.gz) document the public replay patch and its documentation. These redacted records are from GPT-6.1 Terra. They cover the replay work, not original training or the full development history. Archive SHA-256: `fb9e119bcd26697899697ca8671cab79a94b8706da6b8c041f8eb6c57d0b58ab`.
+
+## Agent log export
+
+During the hackathon, we recovered original OpenAI Codex tool calls and results for FT-Meta. The OpenAI Dot export we tested didn't include Inkling's full tool-call history. That's why we plan to build an open-source extractor that saves the calls and results each harness exposes and flags gaps in the record.
+
+[Original, redacted Codex session excerpts](ft-meta-codex-trajectory.tar.gz) cover the public replay patch and documentation. [Public replay and evaluation receipts](../tracks/ft-meta/receipts/) are separate from the coding-session excerpts.
